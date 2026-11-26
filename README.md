@@ -127,7 +127,9 @@ Money is integer cents in USD. An error is `{ "error": { "code": "...", "message
 - **MCP.** An error is a tool result with `isError: true` and one text block. An invalid argument
   shows in two forms: `Input validation error: ...` from the MCP SDK when the tool's input schema
   refuses it, and `invalid_request: ...` for a rule the service checks, such as an unknown cursor
-  or a cart line past 99. Other errors read `<code>: <message>`.
+  or a cart line past 99. Other errors read `<code>: <message>`. `acme-mcp` exits when its stdin
+  closes, and a tool call still in flight then gets no answer, as the MCP stdio transport
+  specifies: a client keeps stdin open until it has read its responses.
 
 ## Seed data
 
