@@ -5,7 +5,7 @@ HTTP API, a TypeScript SDK, a CLI and an MCP server, all over the same operation
 snippets of an eval tool run coding agents against these surfaces, and graders check the results.
 It is not deployed.
 
-`acme/` is its own pnpm workspace with its own lockfile. Run pnpm from this directory.
+This repository is a pnpm workspace. Run pnpm from its root.
 
 ## Packages
 
@@ -25,6 +25,8 @@ import each other with no build step.
 
 ```bash
 pnpm install
+pnpm format      # Biome rewrites the formatting; pnpm lint fails on any it would change
+pnpm lint
 pnpm typecheck   # tsc --noEmit in every package and in test/
 pnpm build       # tsdown: one self-contained dist/*.mjs for each bin
 pnpm test        # build, then every package's tests, the Worker tests in a local workerd, and test:e2e
