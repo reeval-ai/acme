@@ -6,3 +6,4 @@ worker-configuration.d.ts
 *.tsbuildinfo
 evals/.artifacts/
 .reeval/
+.env*

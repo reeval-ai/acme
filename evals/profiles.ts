@@ -19,8 +19,9 @@ export const oracle = fakeAgent({
 })
 
 /**
- * Real-agent profiles, each in Docker (`--profile <name>`), `canary`, whose fake agent passes the
- * idempotency key as a second argument and must fail, and `track`, which records every run.
+ * Every profile but `track` runs in Docker. `oracle` and `canary` check the graders with fake
+ * agents: the oracle writes the right solution, and the canary passes the idempotency key as a
+ * second argument. `track` records every run.
  */
 export const profiles = {
   // ANTHROPIC_API_KEY, for the agent and the judge
@@ -29,12 +30,16 @@ export const profiles = {
   cursor: inDocker(cursor({ model: 'composer-2.5' }), 'google/gemini-3.8-flash'),
   // OPENAI_API_KEY, for the agent and the judge
   codex: inDocker(codex({ model: 'gpt-5.6-luna' }), 'openai/gpt-6-luna'),
+  // Docker, no key: every grader must pass
+  oracle: { defaults: { agents: oracle, sandbox: docker() } },
+  // Docker, no key: `succeeded:npm test` must fail
   canary: {
     defaults: {
       agents: fakeAgent({
         files: { 'src/checkout.ts': fakeFile('checkout-route-canary/src/checkout.ts') },
         text: 'I implemented POST /api/checkout in src/checkout.ts.',
       }),
+      sandbox: docker(),
     },
   },
   track: { record: 'always' },
