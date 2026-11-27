@@ -1,5 +1,6 @@
 import {
   AcmeConnectionError,
+  AcmeError,
   type AcmeServices,
   type AddCartItemInput,
   type Cart,
@@ -43,6 +44,10 @@ const DEFAULT_BASE_URL = 'http://localhost:8787'
 const DEFAULT_TIMEOUT_MS = 30_000
 /** The longest delay `setTimeout` keeps; a longer one fires at once. */
 const MAX_TIMEOUT_MS = 2 ** 31 - 1
+
+declare const __ACME_STRICT_ARGS__: boolean | undefined
+/** Set by the build's `define` for the fixed variant; off in the workspace source. */
+const STRICT_ARGS = typeof __ACME_STRICT_ARGS__ === 'boolean' && __ACME_STRICT_ARGS__
 
 /** Options of the `Acme` client. */
 export interface AcmeOptions {
@@ -148,6 +153,8 @@ export class Acme implements AcmeServices {
       get: (id) => this.#request<Order>('GET', `/orders/${seg(id)}`),
       cancel: (id) => this.#request<Order>('POST', `/orders/${seg(id)}/cancel`),
     }
+    // A wrapper, not a check inside create, so the default build's create carries no trace of it.
+    if (STRICT_ARGS) this.orders.create = refuseExtraArguments(this.orders.create)
   }
 
   /** Restores the seed data of this API key. */
@@ -214,6 +221,21 @@ export class Acme implements AcmeServices {
         { status: response.status },
       )
     )
+  }
+}
+
+/** Wraps `orders.create` so that a second argument is refused before any request. */
+function refuseExtraArguments(create: OrderService['create']): OrderService['create'] {
+  return (input: CreateOrderInput, ...extra: unknown[]) => {
+    if (extra.some((arg) => arg !== undefined)) {
+      return Promise.reject(
+        new AcmeError(
+          'invalid_request',
+          'orders.create takes one argument, and a second one is not read: put idempotencyKey inside the first, as in orders.create({ cartId, paymentToken, idempotencyKey })',
+        ),
+      )
+    }
+    return create(input)
   }
 }
 
