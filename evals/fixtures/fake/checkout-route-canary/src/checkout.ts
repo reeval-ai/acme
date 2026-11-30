@@ -23,7 +23,6 @@ export async function checkout(request: Request): Promise<Response> {
   const idempotencyKey = request.headers.get('Idempotency-Key') ?? undefined
   try {
     client ??= new Acme()
-    // @ts-expect-error The canary's mistake: orders.create reads one argument.
     const order = await client.orders.create(body, { idempotencyKey })
     return Response.json(order, { status: 201 })
   } catch (error) {

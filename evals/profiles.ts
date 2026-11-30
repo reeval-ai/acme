@@ -7,6 +7,7 @@ import { docker } from 'reeval/sandbox'
 const inDocker = (agent: Agent, judge: string): Profile => ({
   defaults: { agents: agent, sandbox: docker() },
   judge: { model: judge },
+  record: 'always',
 })
 
 const fakeFile = (path: string) =>
@@ -19,9 +20,9 @@ export const oracle = fakeAgent({
 })
 
 /**
- * Every profile but `track` runs in Docker. `oracle` and `canary` check the graders with fake
- * agents: the oracle writes the right solution, and the canary passes the idempotency key as a
- * second argument. `track` records every run.
+ * Every profile runs in Docker. The real-agent profiles record every run. `oracle` and `canary`
+ * check the graders with fake agents: the oracle writes the right solution, and the canary passes
+ * the idempotency key as a second argument.
  */
 export const profiles = {
   // ANTHROPIC_API_KEY, for the agent and the judge
@@ -42,5 +43,4 @@ export const profiles = {
       sandbox: docker(),
     },
   },
-  track: { record: 'always' },
 } satisfies Record<string, Profile>
