@@ -73,7 +73,7 @@ Lists products in id order.
 
 | Option | Meaning |
 |---|---|
-| `--q <text>` | Match the name and the description |
+| `--q <text>` | Match the name or the description |
 | `--category <name>` | Only this category: `audio`, `computing`, `home` or `outdoors` |
 | `--limit <n>` | Page size, 1 to 50. Default 10 |
 | `--cursor <c>` | The `next cursor` value of the previous page |

@@ -456,7 +456,8 @@ interface Page<T> {
 ```
 
 `nextCursor` is `null` on the last page. To read the next page, pass it back as `cursor`, with the
-same filters. A cursor from another list is refused with `invalid_request`.
+same filters. `products.list` refuses a cursor from a list with other filters with
+`invalid_request`. Both lists refuse a cursor that is not an id of theirs.
 
 ```ts
 import { Acme, type Product } from '@acme/sdk'
