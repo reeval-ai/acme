@@ -84,11 +84,13 @@ packages and writes `evals/vendor/`, which they copy. `evals/vendor/` is not com
   `withSdkFix` extends it with `@acme/sdk` 2.1.0.
 - `cliEnv` (traits `{ surface: 'cli' }`): `acme` and `acme-server` installed in `node_modules`.
   - Run them as `npx acme` and `npx acme-server`. They are not on the PATH.
-  - Start the server with `c.serve('npx acme-server')`, with no port. Fake-sandbox trials share
-    the host's network, so a fixed port collides.
-  - Give `ACME_BASE_URL` (`http://127.0.0.1:<port>`) and `ACME_API_KEY` (any `acme_test_` key)
-    in the prompt and in `c.exec(..., { env })`. reeval refuses a literal `*_KEY` in an
-    environment's `env`.
+  - On the fake sandbox, start the server with `c.serve('npx acme-server')`, with no port: its
+    trials share the host's network, so a fixed port collides. An eval with its own `docker()`
+    sandbox may use `c.serve('npx acme-server', 8787)`, the CLI default, and then needs no
+    `ACME_BASE_URL`.
+  - Give `ACME_API_KEY` (any `acme_test_` key), and `ACME_BASE_URL` (`http://127.0.0.1:<port>`)
+    when the port is not 8787, in the prompt and in `c.exec(..., { env })`. reeval refuses a
+    literal `*_KEY` in an environment's `env`.
 - `mcpEnv` (traits `{ surface: 'mcp' }`): the MCP server `acme` (`mcp/acme.mjs`). Each MCP
   session starts its own `acme-server` with fresh seed data. The state ends with the session, so
   grade the reply or `c.observe` values, not the server's state.
