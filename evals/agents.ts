@@ -3,11 +3,13 @@ import type { ReevalConfig } from 'reeval'
 import type { Agent } from 'reeval/agent'
 import { claudeCode, codex, cursor, fakeAgent } from 'reeval/agent'
 import { docker } from 'reeval/sandbox'
+import { explain } from './explain.ts'
 
 const inDocker = (agent: Agent, judge: string): Partial<ReevalConfig> => ({
   agents: agent,
   sandbox: docker(),
   judge: { model: judge },
+  explain: { ...explain, model: judge },
   record: 'always',
 })
 
