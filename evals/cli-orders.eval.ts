@@ -1,5 +1,4 @@
 // #region cli-orders-eval
-// biome-ignore lint/suspicious/noShadowRestrictedNames: reeval's EvalError
 import { allPass, defineEval, defineOracle, EvalError, shellCommands } from 'reeval'
 import { observed, ran } from 'reeval/graders'
 import { orders } from './cli-orders/environments.ts'

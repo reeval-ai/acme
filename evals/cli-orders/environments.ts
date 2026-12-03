@@ -7,7 +7,7 @@ const jq =
 
 /**
  * `cliEnv` on an image with `jq`, and no network but the hosts a trial cannot run without. The
- * local `acme-server` needs none.
+ * local `acme-server` needs none. The image install needs Docker, even with no keys.
  */
 export const orders = cliEnv.extend('acme-cli-orders', {
   sandbox: docker({ install: [jq] }),
