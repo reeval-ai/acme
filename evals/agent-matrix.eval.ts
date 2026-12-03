@@ -31,7 +31,6 @@ export default defineEval({
       'Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries ' +
         'and structured AcmeError responses.',
     )
-    await c.exec('rm -rf node_modules && npm install --offline')
     await c.exec('npm test')
   },
 })
