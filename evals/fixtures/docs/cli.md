@@ -21,28 +21,18 @@ acme --help
 
 ```bash
 export ACME_API_KEY=acme_test_me
-export ACME_BASE_URL=http://127.0.0.1:8787
+export ACME_BASE_URL=https://acme-api.invertase.workers.dev
 ```
 
 There are no flags for the key or the URL, and no config file.
 
-### Run against the local emulator
+### Test keys
 
-`@acme/server` is a local emulator of the API. It keeps its data in memory, and needs no account.
-
-```bash
-npm install --save-dev @acme/server
-PORT=8787 npx acme-server
-```
-
-```text
-acme-server listening on http://127.0.0.1:8787
-```
-
-`PORT=0` picks a free port and prints it. Any key that starts with `acme_test_` works. Each key
-has its own data, which starts from the same seed: products `prod_001` to `prod_024`, a `paid`
-order `order_0001` and a `shipped` order `order_0002`. On a new key the first cart is
-`cart_0001` and the first new order is `order_0003`. `acme reset` restores the seed data.
+The hosted API is at `https://acme-api.invertase.workers.dev`. It needs no account: any key that
+starts with `acme_test_` works. Each key has its own data, which persists between runs. A new key
+starts from the same seed: products `prod_001` to `prod_024`, a `paid` order `order_0001` and a
+`shipped` order `order_0002`. On a new key the first cart is `cart_0001` and the first new order
+is `order_0003`. `acme reset` restores the seed data.
 
 ## Usage
 
@@ -63,7 +53,7 @@ prints help for any group or command, and `acme help <group>` does the same.
 Money in the tables is in dollars, such as `$129.00`. With `--json` it is integer cents, such as
 `12900`.
 
-The examples below run in order on one new key against the emulator.
+The examples below run in order on one new key.
 
 ## Products
 
@@ -225,7 +215,7 @@ Checks out a cart. On success the order is `paid`, the stock goes down and the c
 | Option | Meaning |
 |---|---|
 | `--cart <id>` | Required. The cart to check out |
-| `--payment-token <t>` | Required. On the emulator, `tok_declined` is declined and any other token, such as `tok_ok`, succeeds |
+| `--payment-token <t>` | Required. With an `acme_test_` key, `tok_declined` is declined and any other token, such as `tok_ok`, succeeds |
 | `--coupon <code>` | A coupon code. Codes are case-sensitive |
 | `--idempotency-key <k>` | A key that already created an order returns that order and creates nothing |
 
@@ -252,7 +242,7 @@ Run the same command again and it prints the same order, `order_0003`, with the 
 time. No second order is placed. Without `--idempotency-key`, a second run fails with
 `cart_empty`, because the first one emptied the cart.
 
-On the emulator, the coupons are `WELCOME10` (10% off), `SAVE5` (500 cents off a subtotal of at
+With an `acme_test_` key, the coupons are `WELCOME10` (10% off), `SAVE5` (500 cents off a subtotal of at
 least 5000) and `EXPIRED20` (expired).
 
 ### `acme orders list`

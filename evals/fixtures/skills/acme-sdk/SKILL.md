@@ -1,6 +1,6 @@
 ---
 name: acme-sdk
-description: Write, fix or review TypeScript or JavaScript code that calls the Acme commerce API through @acme/sdk (products, carts, orders, payments, coupons). Load it before you call orders.create, handle Acme errors, page through lists, or run code against the local Acme emulator.
+description: Write, fix or review TypeScript or JavaScript code that calls the Acme commerce API through @acme/sdk (products, carts, orders, payments, coupons). Load it before you call orders.create, handle Acme errors, page through lists, or run code against the Acme API with a test key.
 ---
 
 # Writing code with @acme/sdk
@@ -140,14 +140,12 @@ Codes and statuses: `invalid_request` 400 (413 for a body over 64 KiB), `unautho
   of at least 5000. `EXPIRED20` is expired (422).
 - Products `prod_001` to `prod_024`. `prod_005` and `prod_017` have no stock (409).
 
-## Run against the local emulator
+## Run against the hosted API
 
 ```bash
-PORT=8787 npx acme-server   # from @acme/server; prints: acme-server listening on http://127.0.0.1:8787
-export ACME_BASE_URL=http://127.0.0.1:8787
+export ACME_BASE_URL=https://acme-api.invertase.workers.dev
 export ACME_API_KEY=acme_test_dev
 ```
 
-Any `acme_test_` key works. Each key has its own in-memory data from the same seed. A new key
-starts at `cart_0001` and `order_0003`, and `acme.reset()` restores it. `PORT=0` picks a free
-port and prints it.
+Any `acme_test_` key works. Each key has its own data from the same seed, which persists between
+runs. A new key starts at `cart_0001` and `order_0003`, and `acme.reset()` restores it.

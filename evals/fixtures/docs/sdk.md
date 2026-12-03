@@ -59,7 +59,7 @@ It also throws when the key holds a character that an HTTP header cannot carry, 
 not an `http` or `https` URL with no query or fragment, and when `timeoutMs` is not an integer
 from 0 to 2147483647. A trailing `/` on `baseUrl` is removed.
 
-Keys for the local emulator start with `acme_test_`. See [Local development](#local-development).
+Test keys start with `acme_test_`. See [Test keys](#test-keys).
 
 ## Quick start
 
@@ -83,7 +83,7 @@ const order = await acme.orders.create({
 console.log(order.id, order.status, order.totalCents)
 ```
 
-Output, on a new key against the emulator:
+Output, on a new key:
 
 ```text
 [
@@ -489,7 +489,7 @@ Each request, including its response body, may take `timeoutMs` milliseconds. Th
 30000. After that the call rejects with an `AcmeConnectionError`:
 
 ```text
-GET http://127.0.0.1:61684/v1/products timed out after 1 ms
+GET https://acme-api.invertase.workers.dev/v1/products timed out after 1 ms
 ```
 
 Set `timeoutMs: 0` to turn the timeout off. The SDK does not retry by itself. To retry
@@ -511,32 +511,17 @@ The package exports the types of every input and result: `Product`, `Cart`, `Car
 import type { CreateOrderInput, Order } from '@acme/sdk'
 ```
 
-## Local development
+## Test keys
 
-`@acme/server` is a local emulator of the Acme API. It needs no account and no network.
-
-```bash
-npm install --save-dev @acme/server
-PORT=8787 npx acme-server
-```
-
-```text
-acme-server listening on http://127.0.0.1:8787
-```
-
-- `PORT` sets the port. `PORT=0` picks a free port, which the line above then prints.
-- The server listens on `127.0.0.1` unless `HOST` is set.
-- It keeps its data in memory until it stops.
-
-Point the SDK at it:
+The hosted Acme API is at `https://acme-api.invertase.workers.dev`. Point the SDK at it:
 
 ```bash
-export ACME_BASE_URL=http://127.0.0.1:8787
+export ACME_BASE_URL=https://acme-api.invertase.workers.dev
 export ACME_API_KEY=acme_test_me
 ```
 
 Any key that starts with `acme_test_` works, with no signup. Each key has its own data, which
-starts from the same seed. `acme.reset()` restores the seed data of the key and returns
+starts from the same seed and persists between runs. `acme.reset()` restores the seed data of the key and returns
 `{ ok: true }`.
 
 On a new key, ids are predictable: the first cart is `cart_0001` and the first new order is
