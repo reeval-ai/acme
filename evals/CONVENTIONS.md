@@ -10,7 +10,7 @@ one agent can write each eval without touching another's files.
   `evals/<name>/environments.ts`.
 - `fixtures/`, `hidden/`, `oracle/` and `canary/` hold the files the trial sees, so the root
   typecheck skips them. Keep their real extensions (`.ts`, not `.ts.txt`).
-- `checkout-route` stays where it is. Its oracle files are in `evals/fixtures/fake/`.
+- `checkout-route` stays where it is.
 
 ## Region markers
 
@@ -20,26 +20,65 @@ one agent can write each eval without touching another's files.
 // #endregion
 ```
 
-- A name is kebab-case and unique across the repository. Regions do not nest.
-- A region reads on its own: it starts at its imports, so the docs can show it as a whole file.
-- `pnpm docs:regions` lists every region, and `pnpm docs:regions --print <name>` prints one.
+A region is the excerpt a docs page shows. A pinned link is a GitHub link to fixed lines of a
+file at a pinned commit.
+
+1. A region is the excerpt a page needs. Several sibling regions may sit in one file. A region
+   need not start at its imports. Regions do not nest.
+2. A region is contiguous and closes every bracket it opens: a whole file, a whole statement, a
+   whole property, or a run of whole list items.
+3. No `// ...`. No source file contains it, and the docs writer adds none. When a page needs two
+   parts of a file, it shows two blocks.
+4. A file has either one whole-file region (when a page shows the whole file) or sibling regions.
+   A page that needs a few lines from inside a whole-file region gets a pinned link to those
+   lines.
+5. A one-line point has no region. It gets a pinned link.
+6. Names are kebab-case and unique in the repository. A whole-file region keeps its current name.
+   A sibling region is `<prefix>-<point>`, for example `tdd-first-turn`.
+7. Imports: a whole-file region starts at the imports, and the file imports only what a reader
+   needs. Other regions show no imports. A statement fragment must not use a module-level name
+   that it does not bind, so inline prompt strings.
+8. Test plumbing lives in files that hold no region: oracles, reply parsing, helpers that read
+   files, server start-up, setup for keyless runs.
+9. A detail that exists only for testing stays in an excerpt only when the page needs the line,
+   with one comment that states the true reason. The standard one:
+   `// weight: 0 records the grade without scoring it: an oracle makes no tool calls, so it cannot pass this.`
+10. A comment in a region states a reeval rule the reader needs. Build notes and keyless notes go
+    in this file.
+
+`pnpm docs:regions` lists every region, and `pnpm docs:regions --print <name>` prints one.
+
+## Helper files
+
+- `evals/<name>/oracles.ts`, `graders.ts` and other helpers hold no region, unless a docs page
+  shows that file.
+- Oracles load host files with `c.file()` only. Its path is relative to the file that defines the
+  oracle.
 
 ## Oracles, gate and keys
 
 - Every eval has a `defineOracle` reference that passes every grader, and a canary that fails.
   The canary's `expect: { fail: [...] }` names the grader that must catch it.
 - Set the gate in the eval: `gate: allPass()`, unless the eval needs another.
-- With no keys, the agent is the neutral fake agent in `evals/agents.ts`. It changes nothing, so
-  an eval passes only through its oracles. The sandbox is `fakeSandbox()` and the judge is
-  `fakeJudge`. Oracles run on the config's sandbox. Real agents run only with `REEVAL_AGENT`.
+- The reader's config is `reeval.project.config.ts`. It holds real values: the real agent, judge
+  and explain model. `reeval.config.ts` wraps it, and `runMode()` in `evals/agents.ts` lays the
+  run mode over it.
+- With `REEVAL_AGENT` unset, `runMode()` swaps in the fakes, so a run needs no keys. The agent is
+  the neutral fake agent. It changes nothing, so an eval passes only through its oracles. The
+  sandbox is `fakeSandbox()`, the judge is `fakeJudge` and the explain model is `fakeExplain`.
+  Oracles run on the config's sandbox.
+- Real agents run only with `REEVAL_AGENT`. `claude-code` runs the project config's agent and
+  judge in Docker. `cursor` and `codex` also swap the agent, the judge and the explain model.
+- No oracle can pass `ran`, `withinLimits`, `calledMcp` or `usedSkill`: an oracle makes no tool
+  calls. Give them `weight: 0` with the standard comment of rule 9 under "Region markers".
 - Do not add an agent to an eval or to `evals/agents.ts`. The one exception is `agent-matrix`,
   which pins real agents with `pin: ['agents']` to show a harness comparison. Without keys it is
   checked with `--dry-run` and `--oracle` only.
 
 ## Shared environments
 
-Import them from `evals/environments.ts`. Run `pnpm evals:artifacts` first: it writes
-`evals/vendor/`, which they copy.
+Import them from `evals/environments.ts`. Run `pnpm evals:artifacts` first: it builds the
+packages and writes `evals/vendor/`, which they copy. `evals/vendor/` is not committed.
 
 - `baseline`: the starter project, with `@acme/sdk` 2.0.0 and `acme-server` in `vendor/`.
   `withSdkFix` extends it with `@acme/sdk` 2.1.0.
@@ -69,7 +108,7 @@ Run from the repository root. Each step must pass.
 
 Edit only `evals/<name>.eval.ts` and `evals/<name>/`. Everything else is shared, including:
 
-- `reeval.config.ts`, `evals/agents.ts`, `evals/environments.ts`, `evals/surfaces.ts`,
+- `reeval.config.ts`, `reeval.project.config.ts`, `evals/agents.ts`, `evals/environments.ts`, `evals/surfaces.ts`,
   `evals/shared.ts`, `evals/suites.ts`, `evals/explain.ts` and this file
 - `evals/fixtures/**` and other evals
 - `scripts/**`, `test/**`, `packages/**`, `package.json` and `pnpm-lock.yaml`
