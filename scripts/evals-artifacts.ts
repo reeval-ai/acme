@@ -32,6 +32,18 @@ const manifests: Record<string, object> = {
     type: 'module',
     bin: { 'acme-server': './dist/node.mjs' },
   },
+  'cli/package.json': {
+    name: '@acme/cli',
+    version: '1.0.0',
+    type: 'module',
+    bin: { acme: './dist/bin.mjs' },
+  },
+  'mcp/package.json': {
+    name: '@acme/mcp',
+    version: '1.0.0',
+    type: 'module',
+    bin: { 'acme-mcp': './dist/bin.mjs' },
+  },
 }
 
 /** Artifact path to its built source, relative to the repository root. */
@@ -41,8 +53,8 @@ const copies: Record<string, string> = {
   'sdk-fixed/dist/index.js': 'packages/sdk/dist/fixed/index.js',
   'sdk-fixed/dist/index.d.ts': 'packages/sdk/dist/fixed/index.d.ts',
   'server/dist/node.mjs': 'packages/api/dist/node.mjs',
-  'bin/acme.mjs': 'packages/cli/dist/bin.mjs',
-  'bin/acme-mcp.mjs': 'packages/mcp/dist/bin.mjs',
+  'cli/dist/bin.mjs': 'packages/cli/dist/bin.mjs',
+  'mcp/dist/bin.mjs': 'packages/mcp/dist/bin.mjs',
 }
 
 const missing = Object.values(copies).filter((source) => !existsSync(join(root, source)))
