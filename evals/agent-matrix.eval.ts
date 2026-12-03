@@ -2,6 +2,7 @@
 import { allPass, defineEval } from 'reeval'
 import { claudeCode, codex, cursor } from 'reeval/agent'
 import { hasFile, succeeded } from 'reeval/graders'
+import { docker } from 'reeval/sandbox'
 import { checkoutContract } from './checkout-route/graders.ts'
 import { keyAsOption, reference } from './checkout-route/oracles.ts'
 import { shared } from './shared.ts'
@@ -14,6 +15,8 @@ export default defineEval({
     cursor({ model: 'composer-2.5' }),
     codex({ model: 'gpt-5.6-luna' }),
   ],
+  // Real harnesses run only in an isolated sandbox.
+  sandbox: docker(),
   trials: 4,
   timeout: '20m',
   gate: allPass(),
