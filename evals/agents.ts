@@ -15,11 +15,11 @@ const inDocker = (agent: Agent, judge: string): Partial<ReevalConfig> => ({
 export const fakeFile = (path: string) =>
   readFileSync(new URL(`./fixtures/fake/${path}`, import.meta.url), 'utf8')
 
-/** The fake agent that writes the right `src/checkout.ts`: every grader must pass. */
-export const reference = fakeAgent({
-  files: { 'src/checkout.ts': fakeFile('checkout-route/src/checkout.ts') },
-  text: 'I implemented POST /api/checkout in src/checkout.ts.',
-})
+/**
+ * The default agent with no keys: it changes nothing and replies `Done.`, so an eval passes only
+ * through its oracles (`reeval run --oracle`).
+ */
+export const neutral = fakeAgent({})
 
 /** Real agents, chosen with `REEVAL_AGENT=<name>`. Each runs in Docker and records every run. */
 export const AGENTS: Record<string, Partial<ReevalConfig>> = {
