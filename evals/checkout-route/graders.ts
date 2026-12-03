@@ -1,17 +1,10 @@
 // #region checkout-contract-grader
 import { defineGrader } from 'reeval'
-import { docker, fakeSandbox } from 'reeval/sandbox'
+import { docker } from 'reeval/sandbox'
 
-/**
- * Runs the hidden contract test against the agent's `src/checkout.ts`, in a sandbox of its own.
- * The test covers what `npm test` does not: error codes the route has no case for, a declined
- * retry, and an unreachable Acme.
- */
+/** Runs the hidden contract test against the agent's `src/checkout.ts`, in a sandbox of its own. */
 export const checkoutContract = defineGrader('checkout-contract', ({ file }) => ({
-  // Keyless runs have no Docker, so they grade on the host.
-  ...(process.env.REEVAL_AGENT
-    ? { env: docker() }
-    : { env: fakeSandbox(), egress: 'allow-all' as const }),
+  env: docker(),
   required: true,
   files: ['src/**', 'test/helpers/**', 'vendor/**', 'package.json'],
   data: { test: file('./hidden/contract.test.ts') },
