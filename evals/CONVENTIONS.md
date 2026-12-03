@@ -39,7 +39,7 @@ one agent can write each eval without touching another's files.
 ## Shared environments
 
 Import them from `evals/environments.ts`. Run `pnpm evals:artifacts` first: it writes
-`evals/.artifacts/`, which they copy.
+`evals/vendor/`, which they copy.
 
 - `baseline`: the starter project, with `@acme/sdk` 2.0.0 and `acme-server` in `vendor/`.
   `withSdkFix` extends it with `@acme/sdk` 2.1.0.

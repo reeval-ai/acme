@@ -5,7 +5,7 @@ import { cliEnv } from '../environments.ts'
 export const withAcmeMcp = cliEnv.extend('with-acme-mcp', ({ file, directory, mcp }) => ({
   files: {
     'mcp/acme.mjs': file('../fixtures/mcp/acme.mjs'),
-    ...directory('../.artifacts/mcp', { into: 'vendor/acme-mcp', defaultIgnores: false }),
+    ...directory('../vendor/acme-mcp', { into: 'vendor/acme-mcp', defaultIgnores: false }),
   },
   mcp: { acme: mcp.stdio('node', ['mcp/acme.mjs']) },
   traits: { surface: 'mcp' },

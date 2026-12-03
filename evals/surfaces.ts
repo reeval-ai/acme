@@ -9,8 +9,8 @@ import { defineEnvironment } from 'reeval'
 export const cliEnv = defineEnvironment('acme-cli', ({ directory }) => ({
   files: {
     ...directory('./fixtures/cli'),
-    ...directory('./.artifacts/cli', { into: 'vendor/acme-cli', defaultIgnores: false }),
-    ...directory('./.artifacts/server', { into: 'vendor/acme-server', defaultIgnores: false }),
+    ...directory('./vendor/acme-cli', { into: 'vendor/acme-cli', defaultIgnores: false }),
+    ...directory('./vendor/acme-server', { into: 'vendor/acme-server', defaultIgnores: false }),
     '.gitignore': 'node_modules/\n',
   },
   setup: ['npm install --offline'],
@@ -21,8 +21,8 @@ export const cliEnv = defineEnvironment('acme-cli', ({ directory }) => ({
 export const mcpEnv = defineEnvironment('acme-mcp', ({ directory, file, mcp }) => ({
   files: {
     'mcp/acme.mjs': file('./fixtures/mcp/acme.mjs'),
-    ...directory('./.artifacts/mcp', { into: 'vendor/acme-mcp', defaultIgnores: false }),
-    ...directory('./.artifacts/server', { into: 'vendor/acme-server', defaultIgnores: false }),
+    ...directory('./vendor/acme-mcp', { into: 'vendor/acme-mcp', defaultIgnores: false }),
+    ...directory('./vendor/acme-server', { into: 'vendor/acme-server', defaultIgnores: false }),
   },
   mcp: { acme: mcp.stdio('node', ['mcp/acme.mjs']) },
   traits: { surface: 'mcp' },

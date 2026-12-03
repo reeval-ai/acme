@@ -4,7 +4,7 @@ dist/
 .dev.vars
 worker-configuration.d.ts
 *.tsbuildinfo
-evals/.artifacts/
+evals/vendor/
 .reeval/
 .env*
 docs-snippets/.generated/

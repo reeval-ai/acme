@@ -1,5 +1,5 @@
 /**
- * Assembles `evals/.artifacts/`: the package folders and bins the evals copy into their sandboxes.
+ * Assembles `evals/vendor/`: the package folders and bins the evals copy into their sandboxes.
  * Run after `pnpm build`.
  */
 import { chmodSync, copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -7,38 +7,38 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const out = join(root, 'evals', '.artifacts')
+const out = join(root, 'evals', 'vendor')
 
 const sdkExports = { '.': { types: './dist/index.d.ts', default: './dist/index.js' } }
 
 const manifests: Record<string, object> = {
-  'sdk/package.json': {
+  'acme-sdk/package.json': {
     name: '@acme/sdk',
     version: '2.0.0',
     type: 'module',
     types: './dist/index.d.ts',
     exports: sdkExports,
   },
-  'sdk-fixed/package.json': {
+  'acme-sdk-fixed/package.json': {
     name: '@acme/sdk',
     version: '2.1.0',
     type: 'module',
     types: './dist/index.d.ts',
     exports: sdkExports,
   },
-  'server/package.json': {
+  'acme-server/package.json': {
     name: '@acme/server',
     version: '1.0.0',
     type: 'module',
     bin: { 'acme-server': './dist/node.mjs' },
   },
-  'cli/package.json': {
+  'acme-cli/package.json': {
     name: '@acme/cli',
     version: '1.0.0',
     type: 'module',
     bin: { acme: './dist/bin.mjs' },
   },
-  'mcp/package.json': {
+  'acme-mcp/package.json': {
     name: '@acme/mcp',
     version: '1.0.0',
     type: 'module',
@@ -48,13 +48,13 @@ const manifests: Record<string, object> = {
 
 /** Artifact path to its built source, relative to the repository root. */
 const copies: Record<string, string> = {
-  'sdk/dist/index.js': 'packages/sdk/dist/index.js',
-  'sdk/dist/index.d.ts': 'packages/sdk/dist/index.d.ts',
-  'sdk-fixed/dist/index.js': 'packages/sdk/dist/fixed/index.js',
-  'sdk-fixed/dist/index.d.ts': 'packages/sdk/dist/fixed/index.d.ts',
-  'server/dist/node.mjs': 'packages/api/dist/node.mjs',
-  'cli/dist/bin.mjs': 'packages/cli/dist/bin.mjs',
-  'mcp/dist/bin.mjs': 'packages/mcp/dist/bin.mjs',
+  'acme-sdk/dist/index.js': 'packages/sdk/dist/index.js',
+  'acme-sdk/dist/index.d.ts': 'packages/sdk/dist/index.d.ts',
+  'acme-sdk-fixed/dist/index.js': 'packages/sdk/dist/fixed/index.js',
+  'acme-sdk-fixed/dist/index.d.ts': 'packages/sdk/dist/fixed/index.d.ts',
+  'acme-server/dist/node.mjs': 'packages/api/dist/node.mjs',
+  'acme-cli/dist/bin.mjs': 'packages/cli/dist/bin.mjs',
+  'acme-mcp/dist/bin.mjs': 'packages/mcp/dist/bin.mjs',
 }
 
 const missing = Object.values(copies).filter((source) => !existsSync(join(root, source)))
@@ -83,5 +83,5 @@ for (const [path, source] of Object.entries(copies)) {
   written.push(path)
 }
 
-console.log(`Wrote evals/.artifacts/ (${written.length} files):`)
+console.log(`Wrote evals/vendor/ (${written.length} files):`)
 for (const path of written.sort()) console.log(`  ${path}`)

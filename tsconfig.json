@@ -3,7 +3,7 @@
   "include": ["test", "reeval.config.ts", "evals", "scripts"],
   "exclude": [
     "evals/fixtures",
-    "evals/.artifacts",
+    "evals/vendor",
     "evals/*/fixtures",
     "evals/*/hidden",
     "evals/*/oracle",
