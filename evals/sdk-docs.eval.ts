@@ -6,33 +6,19 @@ import { usesSdk } from './sdk-docs/graders.ts'
 import { canary, reference } from './sdk-docs/oracles.ts'
 
 const helpers = [
-  {
-    key: 'products',
-    ask: 'listProducts(): Promise<Product[]> that returns every product in the catalog',
-  },
-  {
-    key: 'orders',
-    ask: 'listOrders(): Promise<Order[]> that returns every order',
-  },
-  {
-    key: 'carts',
-    ask: 'createCart(lines: { productId: string; quantity: number }[]): Promise<Cart> that creates a cart holding those lines',
-  },
+  { key: 'products', ask: 'listProducts(), which returns every product' },
+  { key: 'orders', ask: 'listOrders(), which returns every order' },
+  { key: 'carts', ask: 'createCart(lines), which makes a cart of { productId, quantity } lines' },
 ]
 
 export default defineEval({
   cases: helpers,
   compare: { baseline: plain, variants: [withRules, withDocs] },
+  questions: [{ question: 'Which helper handles a failed request more clearly?', pairwise: true }],
   trials: 4,
   gate: allPass(),
   oracles: [reference, canary],
   graders: [succeeded('npm test'), usesSdk],
-  questions: [
-    {
-      question: 'Which helper handles a failed request more clearly?',
-      pairwise: true,
-    },
-  ],
   task: async (c, { key, ask }) => {
     await c.send(
       `Add src/${key}.ts for the shop backend. It exports ${ask}. Check it with npm test.`,
