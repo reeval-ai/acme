@@ -1,5 +1,5 @@
 import { allPass, defineEval } from 'reeval'
-import { hasFile, observed, succeeded } from 'reeval/graders'
+import { hasFile, observed, ran, succeeded, withinLimits, wrote } from 'reeval/graders'
 import { canary, reference } from './checkout-tdd/oracles.ts'
 import { tdd } from './checkout-tdd/shared.ts'
 
@@ -11,6 +11,10 @@ export default defineEval({
     succeeded('npm test'),
     hasFile('test/declined.test.ts', /tok_declined/),
     observed('turn-1-failed', (failed) => failed === true),
+    wrote('test/declined.test.ts'),
+    // weight: 0 records the grade without scoring it: an oracle makes no tool calls, so it cannot pass these.
+    ran(/npm (test|t)\b/, { weight: 0 }),
+    withinLimits({ tokens: 200_000, toolCalls: 60 }, { weight: 0 }),
   ],
   task: async (c) => {
     await c.writeFile('NOTES.md', 'Cover the declined payment case first.\n')
