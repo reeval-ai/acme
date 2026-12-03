@@ -66,7 +66,7 @@ file at a pinned commit.
 - With `REEVAL_AGENT` unset, `runMode()` swaps in the fakes, so a run needs no keys. The agent is
   the neutral fake agent. It changes nothing, so an eval passes only through its oracles. The
   sandbox is `fakeSandbox()`, the judge is `fakeJudge` and the explain model is `fakeExplain`.
-  Oracles run on the config's sandbox.
+  Oracles run on the config's sandbox. A run still needs the network, to reach the Acme API.
 - Real agents run only with `REEVAL_AGENT`. `claude-code` runs the project config's agent and
   judge in Docker. `cursor` and `codex` also swap the agent, the judge and the explain model.
 - No oracle can pass `ran`, `withinLimits`, `calledMcp` or `usedSkill`: an oracle makes no tool
@@ -80,20 +80,25 @@ file at a pinned commit.
 Import them from `evals/environments.ts`. Run `pnpm evals:artifacts` first: it builds the
 packages and writes `evals/vendor/`, which they copy. `evals/vendor/` is not committed.
 
-- `baseline`: the starter project, with `@acme/sdk` 2.0.0 and `acme-server` in `vendor/`.
-  `withSdkFix` extends it with `@acme/sdk` 2.1.0.
-- `cliEnv` (traits `{ surface: 'cli' }`): `acme` and `acme-server` installed in `node_modules`.
-  - Run them as `npx acme` and `npx acme-server`. They are not on the PATH.
-  - On the fake sandbox, start the server with `c.serve('npx acme-server')`, with no port: its
-    trials share the host's network, so a fixed port collides. An eval with its own `docker()`
-    sandbox may use `c.serve('npx acme-server', 8787)`, the CLI default, and then needs no
-    `ACME_BASE_URL`.
-  - Give `ACME_API_KEY` (any `acme_test_` key), and `ACME_BASE_URL` (`http://127.0.0.1:<port>`)
-    when the port is not 8787, in the prompt and in `c.exec(..., { env })`. reeval refuses a
-    literal `*_KEY` in an environment's `env`.
-- `mcpEnv` (traits `{ surface: 'mcp' }`): the MCP server `acme` (`mcp/acme.mjs`). Each MCP
-  session starts its own `acme-server` with fresh seed data. The state ends with the session, so
-  grade the reply or `c.observe` values, not the server's state.
+Every eval uses the deployed Acme API. `ACME_BASE_URL` in `evals/acme-api.ts` is its origin. No
+eval installs or starts a local server. Each `acme_test_` key has its own data, which starts from
+the seed and persists across runs, so every trial uses a new key:
+`acme_test_${crypto.randomUUID()}`. Never share a key between trials.
+
+- `baseline`: the starter project, with `@acme/sdk` 2.0.0 in `vendor/`. `withSdkFix` extends it
+  with `@acme/sdk` 2.1.0. Its tests make a new key for each test file with
+  `test/helpers/acme.ts`, on `ACME_BASE_URL` or the deployed API.
+- `cliEnv` (traits `{ surface: 'cli' }`): `acme` installed in `node_modules`.
+  - Run it as `npx acme`. It is not on the PATH.
+  - Give `ACME_BASE_URL` and a new `ACME_API_KEY` in the prompt and in `c.exec(..., { env })`.
+    The CLI's default base URL is `http://localhost:8787`. reeval refuses a literal `*_KEY` in an
+    environment's `env`.
+- `mcpEnv` (traits `{ surface: 'mcp' }`): the MCP server `acme` (`mcp/acme.mjs`), the stdio
+  `acme-mcp` on `ACME_BASE_URL`. Each MCP session makes its own new key, so it starts from the
+  seed data. The key is not the prompt's, so grade the reply or `c.observe` values, not the API's
+  state.
+- An eval with a restricted egress policy allows the API host:
+  `{ allow: [new URL(ACME_BASE_URL).hostname] }`.
 - `shared` in `evals/shared.ts`: `{ environment: baseline, tags: ['sdk'] }`, for the SDK evals.
 
 ## Definition of done
@@ -110,8 +115,9 @@ Run from the repository root. Each step must pass.
 
 Edit only `evals/<name>.eval.ts` and `evals/<name>/`. Everything else is shared, including:
 
-- `reeval.config.ts`, `reeval.project.config.ts`, `evals/agents.ts`, `evals/environments.ts`, `evals/surfaces.ts`,
-  `evals/shared.ts`, `evals/suites.ts`, `evals/explain.ts` and this file
+- `reeval.config.ts`, `reeval.project.config.ts`, `evals/agents.ts`, `evals/acme-api.ts`,
+  `evals/environments.ts`, `evals/surfaces.ts`, `evals/shared.ts`, `evals/suites.ts`,
+  `evals/explain.ts` and this file
 - `evals/fixtures/**` and other evals
 - `scripts/**`, `test/**`, `packages/**`, `package.json` and `pnpm-lock.yaml`
 - `README.md`, `biome.json` and the `tsconfig` files
