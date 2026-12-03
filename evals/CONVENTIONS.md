@@ -30,7 +30,9 @@ one agent can write each eval without touching another's files.
 - With no keys, the agent is the neutral fake agent in `evals/agents.ts`. It changes nothing, so
   an eval passes only through its oracles. The sandbox is `fakeSandbox()` and the judge is
   `fakeJudge`. Oracles run on the config's sandbox. Real agents run only with `REEVAL_AGENT`.
-- Do not add an agent to an eval or to `evals/agents.ts`.
+- Do not add an agent to an eval or to `evals/agents.ts`. The one exception is `agent-matrix`,
+  which pins real agents with `pin: ['agents']` to show a harness comparison. Without keys it is
+  checked with `--dry-run` and `--oracle` only.
 
 ## Shared environments
 

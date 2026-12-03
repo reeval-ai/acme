@@ -1,3 +1,4 @@
+// #region baseline-environment
 import { defineEnvironment } from 'reeval'
 
 /**
@@ -14,6 +15,7 @@ export const baseline = defineEnvironment('baseline', ({ directory }) => ({
   },
   setup: ['npm install --offline'],
 }))
+// #endregion
 
 /** The baseline with `@acme/sdk` 2.1.0, which refuses a second argument to `orders.create`. */
 export const withSdkFix = baseline.extend('with-sdk-fix', ({ directory }) => ({
