@@ -3,6 +3,7 @@ import { allPass, defineEval } from 'reeval'
 import { judge } from 'reeval/graders'
 import { exactTotal } from './coupon-cases/graders.ts'
 import { canary, reference } from './coupon-cases/oracles.ts'
+import { useSurface } from './coupon-cases/surface.ts'
 import { cliEnv, mcpEnv } from './environments.ts'
 
 /** One coupon order, the total the agent must reply, and the surfaces it runs on. */
@@ -50,17 +51,7 @@ export default defineEval({
         ? 'Reply with the order total in cents, as the CLI prints it with --json.'
         : 'Reply with the order total in dollars, or, if the coupon is refused, the error code.'
     const order = `Order 2 of prod_008 with the coupon ${item.coupon} and the payment token tok_ok. ${answer}`
-
-    // The cell's environment tells the surfaces apart: only a CLI trial starts the server.
-    if (c.trial.cell.environment === cliEnv.name) {
-      const server = await c.serve('npx acme-server')
-      await c.send(
-        `${order} Use the acme CLI (npx acme) with ACME_BASE_URL=http://127.0.0.1:${server.port} ` +
-          'and ACME_API_KEY=acme_test_coupons.',
-      )
-    } else {
-      await c.send(`${order} Use the acme MCP server.`)
-    }
+    await c.send(`${order} ${await useSurface(c)}`)
   },
 })
 // #endregion
