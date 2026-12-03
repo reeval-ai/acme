@@ -16,6 +16,6 @@ export const baseline = defineEnvironment('baseline', ({ directory }) => ({
 }))
 
 /** The baseline with `@acme/sdk` 2.1.0, which refuses a second argument to `orders.create`. */
-export const withSdkFix = baseline.extendEnvironment('with-sdk-fix', ({ directory }) => ({
+export const withSdkFix = baseline.extend('with-sdk-fix', ({ directory }) => ({
   files: directory('./.artifacts/sdk-fixed', { into: 'vendor/acme-sdk', defaultIgnores: false }),
 }))

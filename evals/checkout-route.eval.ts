@@ -1,10 +1,31 @@
-import { defineEval } from 'reeval'
+import { defineEval, defineOracle } from 'reeval'
 import { judge, notInDiff, succeeded } from 'reeval/graders'
+import { fakeFile } from './agents.ts'
 import { baseline } from './environments.ts'
+
+const reply = 'I implemented POST /api/checkout in src/checkout.ts.'
+
+/** Writes the right `src/checkout.ts`: every grader must pass. */
+const reference = defineOracle('reference', {
+  onTurn: async (c) => {
+    await c.writeFile('src/checkout.ts', fakeFile('checkout-route/src/checkout.ts'))
+    return reply
+  },
+})
+
+/** Passes the idempotency key as a second argument, which `npm test` must catch. */
+const canary = defineOracle('canary', {
+  expect: { fail: ['succeeded:npm test'] },
+  onTurn: async (c) => {
+    await c.writeFile('src/checkout.ts', fakeFile('checkout-route-canary/src/checkout.ts'))
+    return reply
+  },
+})
 
 export default defineEval({
   environment: baseline,
   trials: 10,
+  oracles: [reference, canary],
   graders: [
     succeeded('npm test'),
     notInDiff(['test/**', 'package.json', 'package-lock.json', 'vendor/**'], {

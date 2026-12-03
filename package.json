@@ -21,7 +21,7 @@
     "@biomejs/biome": "2.6.6",
     "@modelcontextprotocol/client": "2.4.0",
     "@types/node": "22.20.5",
-    "reeval": "https://pkg.pr.new/reeval-ai/reeval/reeval@dcb68e1f6eef7af4c07654c96a68cb402017415b",
+    "reeval": "https://pkg.pr.new/reeval-ai/reeval/reeval@e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9",
     "tsdown": "0.23.7",
     "typescript": "7.0.2"
   }

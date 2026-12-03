@@ -18,8 +18,8 @@ importers:
         specifier: 22.20.5
         version: 22.20.5
       reeval:
-        specifier: https://pkg.pr.new/reeval-ai/reeval/reeval@dcb68e1f6eef7af4c07654c96a68cb402017415b
-        version: https://pkg.pr.new/reeval-ai/reeval/reeval@dcb68e1f6eef7af4c07654c96a68cb402017415b
+        specifier: https://pkg.pr.new/reeval-ai/reeval/reeval@e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9
+        version: https://pkg.pr.new/reeval-ai/reeval/reeval@e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9
       tsdown:
         specifier: 0.23.7
         version: 0.23.7(typescript@7.0.2)
@@ -1818,18 +1818,21 @@ packages:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
-  reeval@https://pkg.pr.new/reeval-ai/reeval/reeval@dcb68e1f6eef7af4c07654c96a68cb402017415b:
-    resolution: {integrity: sha512-Ja0GErEmFlyEQhtr+YVR78gz8YPRLavwDh91WJxYPNtlLeOoUpEZuhCn+my6zycqy0db46why2O66GwlexVcLQ==, tarball: https://pkg.pr.new/reeval-ai/reeval/reeval@dcb68e1f6eef7af4c07654c96a68cb402017415b}
-    version: 0.0.0-preview-dcb68e1f6eef7af4c07654c96a68cb402017415b
+  reeval@https://pkg.pr.new/reeval-ai/reeval/reeval@e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9:
+    resolution: {integrity: sha512-U5oPJXaJqTpvyjv8gtrP/00CSXa7VwBr2feZ2MU16ZnSTEdAjaCPYlWWd6pGQ9S70Rg/HJjCKThu5n/8TOar/g==, tarball: https://pkg.pr.new/reeval-ai/reeval/reeval@e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9}
+    version: 0.0.0-preview-e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9
     engines: {node: '>=22.16'}
     hasBin: true
     peerDependencies:
       '@boatdev/sdk': ^1.13.2
       '@daytona/sdk': '>=0.231.0 <1'
+      '@vercel/sandbox': ^5.1.0
     peerDependenciesMeta:
       '@boatdev/sdk':
         optional: true
       '@daytona/sdk':
+        optional: true
+      '@vercel/sandbox':
         optional: true
 
   resolve-pkg-maps@1.0.0:
@@ -3570,7 +3573,7 @@ snapshots:
 
   react@19.3.1: {}
 
-  reeval@https://pkg.pr.new/reeval-ai/reeval/reeval@dcb68e1f6eef7af4c07654c96a68cb402017415b:
+  reeval@https://pkg.pr.new/reeval-ai/reeval/reeval@e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9:
     dependencies:
       '@ai-sdk/anthropic': 4.0.95(zod@4.6.7)
       '@ai-sdk/gateway': 4.0.134(zod@4.6.7)
