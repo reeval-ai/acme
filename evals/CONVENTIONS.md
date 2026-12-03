@@ -8,6 +8,8 @@ one agent can write each eval without touching another's files.
 - The eval is `evals/<name>.eval.ts`. Its own files go in `evals/<name>/`: `fixtures/`, `hidden/`,
   `oracle/` and `canary/`, as needed. An environment that only this eval uses goes in
   `evals/<name>/environments.ts`.
+- `fixtures/`, `hidden/`, `oracle/` and `canary/` hold the files the trial sees, so the root
+  typecheck skips them. Keep their real extensions (`.ts`, not `.ts.txt`).
 - `checkout-route` stays where it is. Its oracle files are in `evals/fixtures/fake/`.
 
 ## Region markers
