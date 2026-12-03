@@ -26,12 +26,6 @@ const manifests: Record<string, object> = {
     types: './dist/index.d.ts',
     exports: sdkExports,
   },
-  'acme-server/package.json': {
-    name: '@acme/server',
-    version: '1.0.0',
-    type: 'module',
-    bin: { 'acme-server': './dist/node.mjs' },
-  },
   'acme-cli/package.json': {
     name: '@acme/cli',
     version: '1.0.0',
@@ -52,7 +46,6 @@ const copies: Record<string, string> = {
   'acme-sdk/dist/index.d.ts': 'packages/sdk/dist/index.d.ts',
   'acme-sdk-fixed/dist/index.js': 'packages/sdk/dist/fixed/index.js',
   'acme-sdk-fixed/dist/index.d.ts': 'packages/sdk/dist/fixed/index.d.ts',
-  'acme-server/dist/node.mjs': 'packages/api/dist/node.mjs',
   'acme-cli/dist/bin.mjs': 'packages/cli/dist/bin.mjs',
   'acme-mcp/dist/bin.mjs': 'packages/mcp/dist/bin.mjs',
 }
