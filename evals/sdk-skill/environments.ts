@@ -15,9 +15,4 @@ export const catalog = baseline.extend('catalog', ({ file }) => ({
 export const withSkill = catalog.extend('catalog-skill', ({ skill }) => ({
   skills: [skill.local('../fixtures/skills/acme-sdk')],
 }))
-
-/** `withSkill` plus `CI=true`. */
-export const withCi = withSkill.extend('catalog-skill-ci', {
-  env: { CI: 'true' },
-})
 // #endregion
