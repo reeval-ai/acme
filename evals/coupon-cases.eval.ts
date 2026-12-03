@@ -32,7 +32,8 @@ const cases: CouponCase[] = [
 const exactTotal = defineGrader<CouponCase>('exact-total', {
   grade: (c) => {
     const reply = c.turns.at(-1)?.text.replaceAll(/[$,]/g, '') ?? ''
-    return reply.includes(c.case.total)
+    const total = c.case.total.replaceAll('.', '\\.')
+    return new RegExp(`(?<![\\d.])${total}(?!\\d)`).test(reply)
   },
 })
 
