@@ -1,15 +1,11 @@
 import assert from 'node:assert/strict'
-import { after, before, test } from 'node:test'
+import { before, test } from 'node:test'
 import { startApp, type TestApp } from './helpers/app.ts'
 
 let app: TestApp
 
 before(async () => {
   app = await startApp()
-})
-
-after(async () => {
-  await app?.emulator.stop()
 })
 
 // prod_005 and prod_017 are out of stock in the seed data.

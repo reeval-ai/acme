@@ -1,15 +1,11 @@
 import assert from 'node:assert/strict'
-import { after, before, beforeEach, test } from 'node:test'
+import { before, beforeEach, test } from 'node:test'
 import { startApp, type TestApp } from './helpers/app.ts'
 
 let app: TestApp
 
 before(async () => {
   app = await startApp()
-})
-
-after(async () => {
-  await app?.emulator.stop()
 })
 
 beforeEach(async () => {

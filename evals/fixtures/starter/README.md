@@ -13,24 +13,19 @@ npm install
 npm test         # node --test on the TypeScript sources, no build step
 ```
 
-The tests start their own local Acme emulator on a free port, so they need no network and no
-account.
+The tests call the hosted Acme API at `https://acme-api.invertase.workers.dev`, or
+`ACME_BASE_URL` when it is set. Each test file makes a new `acme_test_` key, so the tests need
+network access but no account.
 
-To run the emulator by hand:
-
-```bash
-PORT=8787 npm run acme:dev    # prints: acme-server listening on http://127.0.0.1:8787
-```
-
-Point the SDK at it with two environment variables:
+To call Acme yourself, point the SDK at it with two environment variables:
 
 ```bash
-export ACME_BASE_URL=http://127.0.0.1:8787
+export ACME_BASE_URL=https://acme-api.invertase.workers.dev
 export ACME_API_KEY=acme_test_me
 ```
 
 Any key that starts with `acme_test_` works. Each key has its own data, which starts from the
-same seed catalog and keeps its state until the emulator stops.
+same seed catalog and keeps its state between runs. `acme.reset()` restores the seed data.
 
 ## `POST /api/checkout`
 

@@ -46,15 +46,7 @@ export default defineEval({
     c.observe('deps', Object.keys(JSON.parse(pkg ?? '{}').dependencies ?? {}))
 
     // #region tdd-exec
-    const emulator = await c.exec('npm run acme:dev', {
-      background: true,
-      env: { PORT: '0', HOST: '127.0.0.1' },
-    })
-    try {
-      await c.exec('npm test', { env: { NODE_ENV: 'test' } })
-    } finally {
-      await emulator.kill()
-    }
+    await c.exec('npm test', { env: { NODE_ENV: 'test' } })
     // #endregion
   },
 })

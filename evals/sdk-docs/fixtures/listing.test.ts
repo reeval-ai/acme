@@ -1,24 +1,15 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { after, before, beforeEach, test } from 'node:test'
+import { before, beforeEach, test } from 'node:test'
 import { Acme } from '@acme/sdk'
-import { type Emulator, startEmulator } from './helpers/emulator.ts'
+import { useNewTestKey } from './helpers/acme.ts'
 
-const API_KEY = 'acme_test_listing'
 const exists = (key: string) => existsSync(new URL(`../src/${key}.ts`, import.meta.url))
 
-let emulator: Emulator
 let acme: Acme
 
-before(async () => {
-  emulator = await startEmulator()
-  process.env.ACME_BASE_URL = emulator.url
-  process.env.ACME_API_KEY = API_KEY
-  acme = new Acme({ apiKey: API_KEY, baseUrl: emulator.url })
-})
-
-after(async () => {
-  await emulator?.stop()
+before(() => {
+  acme = new Acme(useNewTestKey())
 })
 
 beforeEach(async () => {

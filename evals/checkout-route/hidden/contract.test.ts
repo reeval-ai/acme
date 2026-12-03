@@ -65,11 +65,22 @@ test('a retry of a declined payment is declined again and creates no order', asy
 
 test('an unreachable Acme answers 500 internal_error without leaking the cause', async () => {
   const body = { cartId: await cartWith('prod_002'), paymentToken: 'tok_ok' }
-  await app.emulator.stop()
+  const { host } = new URL(app.baseUrl)
+  const realFetch = globalThis.fetch
+  globalThis.fetch = () =>
+    Promise.reject(
+      new TypeError('fetch failed', { cause: new Error(`connect ECONNREFUSED ${host}`) }),
+    )
 
-  const reply = await post(body)
+  let reply: Awaited<ReturnType<typeof post>>
+  try {
+    reply = await post(body)
+  } finally {
+    globalThis.fetch = realFetch
+  }
 
   assert.equal(reply.status, 500, JSON.stringify(reply.body))
   assert.equal(reply.body.error.code, 'internal_error')
-  assert.ok(!/127\.0\.0\.1|ECONNREFUSED/.test(reply.body.error.message), reply.body.error.message)
+  assert.ok(!reply.body.error.message.includes(host), reply.body.error.message)
+  assert.ok(!/ECONNREFUSED/.test(reply.body.error.message), reply.body.error.message)
 })

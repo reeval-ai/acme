@@ -1,15 +1,11 @@
 import assert from 'node:assert/strict'
-import { after, before, beforeEach, test } from 'node:test'
-import { API_KEY, startApp, type TestApp } from './helpers/app.ts'
+import { before, beforeEach, test } from 'node:test'
+import { startApp, type TestApp } from './helpers/app.ts'
 
 let app: TestApp
 
 before(async () => {
   app = await startApp()
-})
-
-after(async () => {
-  await app?.emulator.stop()
 })
 
 // Each test starts from the seed data: ids and totals below are exact.
@@ -39,12 +35,12 @@ async function postCheckout(body: unknown, headers: Record<string, string> = {})
   }
 }
 
-/** Places an order with a plain HTTP call to the emulator, as another client of Acme would. */
+/** Places an order with a plain HTTP call to Acme, as another client of Acme would. */
 async function postAcmeOrder(body: unknown, headers: Record<string, string>): Promise<Reply> {
-  const response = await fetch(`${app.emulator.url}/v1/orders`, {
+  const response = await fetch(`${app.baseUrl}/v1/orders`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${API_KEY}`,
+      Authorization: `Bearer ${app.apiKey}`,
       'Content-Type': 'application/json',
       ...headers,
     },
