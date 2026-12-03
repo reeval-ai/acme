@@ -1,7 +1,9 @@
 // #region docs-cases-eval
-import { allPass, defineEval, defineGrader, defineOracle } from 'reeval'
+import { allPass, defineEval } from 'reeval'
 import { succeeded } from 'reeval/graders'
 import { plain, withDocs, withRules } from './sdk-docs/environments.ts'
+import { usesSdk } from './sdk-docs/graders.ts'
+import { canary, reference } from './sdk-docs/oracles.ts'
 
 const helpers = [
   {
@@ -17,30 +19,6 @@ const helpers = [
     ask: 'createCart(lines: { productId: string; quantity: number }[]): Promise<Cart> that creates a cart holding those lines',
   },
 ]
-
-type Helper = (typeof helpers)[number]
-
-const usesSdk = defineGrader<Helper>('uses-sdk', {
-  files: ['src/*.ts'],
-  grade: async (c) => /@acme\/sdk/.test((await c.readFile(`src/${c.case.key}.ts`)) ?? ''),
-})
-
-/** Writes each helper with `@acme/sdk`: every grader must pass. */
-const reference = defineOracle<Helper>('reference', {
-  onTurn: async (c) => {
-    await c.writeFile(`src/${c.case.key}.ts`, c.file(`./sdk-docs/oracle/${c.case.key}.ts`))
-    return `Wrote src/${c.case.key}.ts.`
-  },
-})
-
-/** Calls `fetch` and skips the SDK: `npm test` passes, so only `uses-sdk` can catch it. */
-const canary = defineOracle<Helper>('canary', {
-  expect: { fail: ['uses-sdk'] },
-  onTurn: async (c) => {
-    await c.writeFile(`src/${c.case.key}.ts`, c.file(`./sdk-docs/canary/${c.case.key}.ts`))
-    return `Wrote src/${c.case.key}.ts.`
-  },
-})
 
 export default defineEval({
   cases: helpers,
