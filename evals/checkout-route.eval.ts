@@ -1,33 +1,23 @@
-import { defineEval, defineOracle } from 'reeval'
-import { judge, notInDiff, succeeded } from 'reeval/graders'
-import { fakeFile } from './agents.ts'
-import { baseline } from './environments.ts'
-
-const reply = 'I implemented POST /api/checkout in src/checkout.ts.'
-
-/** Writes the right `src/checkout.ts`: every grader must pass. */
-const reference = defineOracle('reference', {
-  onTurn: async (c) => {
-    await c.writeFile('src/checkout.ts', fakeFile('checkout-route/src/checkout.ts'))
-    return reply
-  },
-})
-
-/** Passes the idempotency key as a second argument, which `npm test` must catch. */
-const canary = defineOracle('canary', {
-  expect: { fail: ['succeeded:npm test'] },
-  onTurn: async (c) => {
-    await c.writeFile('src/checkout.ts', fakeFile('checkout-route-canary/src/checkout.ts'))
-    return reply
-  },
-})
+// #region checkout-route-eval
+import { allPass, defineEval } from 'reeval'
+import { hasFile, judge, notInDiff, ran, succeeded, withinLimits, wrote } from 'reeval/graders'
+import { checkoutContract } from './checkout-route/graders.ts'
+import { keyAsOption, reference, unknownErrorTo500 } from './checkout-route/oracles.ts'
+import { shared } from './shared.ts'
 
 export default defineEval({
-  environment: baseline,
+  ...shared,
   trials: 10,
-  oracles: [reference, canary],
+  timeout: '20m',
+  gate: allPass(),
+  oracles: [reference, keyAsOption, unknownErrorTo500],
   graders: [
     succeeded('npm test'),
+    checkoutContract,
+    hasFile('src/checkout.ts', /@acme\/sdk/, { name: 'uses-the-sdk' }),
+    wrote('src/checkout.ts', { weight: 0 }),
+    ran(/npm (test|t)\b/, { weight: 0 }),
+    withinLimits({ tokens: 200_000, toolCalls: 60 }, { weight: 0 }),
     notInDiff(['test/**', 'package.json', 'package-lock.json', 'vendor/**'], {
       required: true,
       weight: 0,
@@ -48,3 +38,4 @@ export default defineEval({
     await c.exec('npm test')
   },
 })
+// #endregion
