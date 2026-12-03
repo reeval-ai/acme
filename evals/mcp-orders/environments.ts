@@ -8,5 +8,6 @@ export const withAcmeMcp = cliEnv.extend('with-acme-mcp', ({ file, directory, mc
     ...directory('../.artifacts/mcp', { into: 'vendor/acme-mcp', defaultIgnores: false }),
   },
   mcp: { acme: mcp.stdio('node', ['mcp/acme.mjs']) },
+  traits: { surface: 'mcp' },
 }))
 // #endregion
