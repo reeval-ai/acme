@@ -1,15 +1,15 @@
 import type { TrialContext } from 'reeval'
+import { ACME_BASE_URL } from '../acme-api.ts'
 import { cliEnv } from '../environments.ts'
 
 /**
- * Prepares the cell's surface and returns the sentence that tells the agent to use it. A CLI cell
- * starts `acme-server` and names the CLI, the base URL and the key.
+ * Returns the sentence that tells the agent to use the cell's surface. A CLI cell names the CLI,
+ * the base URL and a new key.
  */
-export async function useSurface(c: TrialContext): Promise<string> {
+export function useSurface(c: TrialContext): string {
   if (c.trial.cell.environment !== cliEnv.name) return 'Use the acme MCP server.'
-  const server = await c.serve('npx acme-server')
   return (
-    `Use the acme CLI (npx acme) with ACME_BASE_URL=http://127.0.0.1:${server.port} ` +
-    'and ACME_API_KEY=acme_test_coupons.'
+    `Use the acme CLI (npx acme) with ACME_BASE_URL=${ACME_BASE_URL} ` +
+    `and ACME_API_KEY=acme_test_${crypto.randomUUID()}.`
   )
 }

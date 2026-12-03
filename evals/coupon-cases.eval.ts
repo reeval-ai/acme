@@ -51,7 +51,7 @@ export default defineEval({
         ? 'Reply with the order total in cents, as the CLI prints it with --json.'
         : 'Reply with the order total in dollars, or, if the coupon is refused, the error code.'
     const order = `Order 2 of prod_008 with the coupon ${item.coupon} and the payment token tok_ok. ${answer}`
-    await c.send(`${order} ${await useSurface(c)}`)
+    await c.send(`${order} ${useSurface(c)}`)
   },
 })
 // #endregion

@@ -1,10 +1,9 @@
 // #region cli-orders-eval
 import { allPass, defineEval, EvalError, shellCommands } from 'reeval'
 import { observed, ran } from 'reeval/graders'
+import { ACME_BASE_URL } from './acme-api.ts'
 import { orders } from './cli-orders/environments.ts'
 import { canary, reference } from './cli-orders/oracles.ts'
-
-const apiKey = 'acme_test_cli_orders'
 
 export default defineEval({
   environment: orders,
@@ -19,16 +18,16 @@ export default defineEval({
     if ((await c.exec('jq --version')).exitCode !== 0) {
       throw new EvalError({ reason: 'the image has no jq' })
     }
-    await c.serve('npx acme-server', 8787)
+    const env = { ACME_BASE_URL, ACME_API_KEY: `acme_test_${crypto.randomUUID()}` }
 
     await c.send(
-      'The acme CLI is installed in this project, and acme-server is running. ' +
-        `Use ACME_API_KEY=${apiKey}. ` +
+      'The acme CLI is installed in this project. ' +
+        `Use ACME_BASE_URL=${env.ACME_BASE_URL} and ACME_API_KEY=${env.ACME_API_KEY}. ` +
         'Write out-of-stock.sh, a bash script that prints how many products are out of stock, ' +
         'with `npx acme products list --json` and jq.',
     )
 
-    const script = await c.exec('bash out-of-stock.sh', { env: { ACME_API_KEY: apiKey } })
+    const script = await c.exec('bash out-of-stock.sh', { env })
     c.observe('count', script.stdout.trim())
     c.observe('acme-runs', shellCommands(c).filter((r) => r.program === 'acme').length)
   },

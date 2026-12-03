@@ -3,7 +3,6 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@acme/cli": "file:./vendor/acme-cli",
-    "@acme/server": "file:./vendor/acme-server"
+    "@acme/cli": "file:./vendor/acme-cli"
   }
 }
