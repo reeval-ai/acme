@@ -1,0 +1,9 @@
+{
+  "name": "acme-cli-project",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@acme/cli": "file:./vendor/acme-cli",
+    "@acme/server": "file:./vendor/acme-server"
+  }
+}

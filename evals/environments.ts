@@ -19,3 +19,5 @@ export const baseline = defineEnvironment('baseline', ({ directory }) => ({
 export const withSdkFix = baseline.extend('with-sdk-fix', ({ directory }) => ({
   files: directory('./.artifacts/sdk-fixed', { into: 'vendor/acme-sdk', defaultIgnores: false }),
 }))
+
+export { cliEnv, mcpEnv } from './surfaces.ts'
