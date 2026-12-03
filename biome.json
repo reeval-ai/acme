@@ -5,5 +5,11 @@
   "markdown": { "formatter": { "enabled": false } },
   "yaml": { "formatter": { "enabled": false } },
   "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },
-  "linter": { "enabled": true, "rules": { "preset": "recommended" } }
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } },
+  "overrides": [
+    {
+      "includes": ["evals/**"],
+      "linter": { "rules": { "suspicious": { "noShadowRestrictedNames": "off" } } }
+    }
+  ]
 }
