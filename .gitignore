@@ -7,3 +7,4 @@ worker-configuration.d.ts
 evals/.artifacts/
 .reeval/
 .env*
+docs-snippets/.generated/
