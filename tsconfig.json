@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": ["test", "reeval.config.ts", "evals", "scripts"],
+  "include": ["test", "reeval.config.ts", "reeval.project.config.ts", "evals", "scripts"],
   "exclude": [
     "evals/fixtures",
     "evals/vendor",

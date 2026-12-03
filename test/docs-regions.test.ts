@@ -92,7 +92,7 @@ test('prints a region dedented, without blank edges or trailing spaces', () => {
 test('the repository has valid regions, and --print writes one', () => {
   const list = run()
   assert.equal(list.status, 0, list.stderr)
-  assert.match(list.stdout, /^config +reeval\.config\.ts:1$/m)
+  assert.match(list.stdout, /^config +reeval\.project\.config\.ts:1$/m)
 
   const print = run('--print', 'config')
   assert.equal(print.status, 0, print.stderr)
