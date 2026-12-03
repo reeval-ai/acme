@@ -15,6 +15,7 @@
     "openapi": "pnpm --filter @acme/api openapi",
     "evals:artifacts": "pnpm build && node --experimental-strip-types --no-warnings scripts/evals-artifacts.ts",
     "evals:plan": "reeval run --dry-run",
+    "docs:regions": "node --experimental-strip-types --no-warnings scripts/docs-regions.ts",
     "test:e2e": "node --test --experimental-strip-types --no-warnings --test-timeout=60000 \"test/**/*.test.ts\""
   },
   "devDependencies": {

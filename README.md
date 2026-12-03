@@ -30,7 +30,8 @@ pnpm lint
 pnpm typecheck   # tsc --noEmit in every package and in test/
 pnpm build       # tsdown: one self-contained dist/*.mjs for each bin
 pnpm test        # build, then every package's tests, the Worker tests in a local workerd, and test:e2e
-pnpm test:e2e    # test/: the built bins, through the SDK, the CLI, stdio MCP and /mcp. Build first
+pnpm test:e2e    # test/: the built bins, through the SDK, the CLI, stdio MCP and /mcp, and the
+                 # docs-regions script. Build first
 pnpm openapi     # write openapi.json from the code; a test fails while it is stale
 pnpm --filter @acme/core test   # one package; @acme/api's tests also need pnpm build first
 ```
