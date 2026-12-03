@@ -1,10 +1,7 @@
 // #region baseline-environment
 import { defineEnvironment } from 'reeval'
 
-/**
- * The starter project with `@acme/sdk` 2.0.0 and the emulator in `vendor/`, installed.
- * `pnpm evals:artifacts` writes `evals/vendor/` first.
- */
+/** The starter project, with `@acme/sdk` 2.0.0 and the `acme-server` emulator installed. */
 export const baseline = defineEnvironment('baseline', ({ directory }) => ({
   files: {
     ...directory('./fixtures/starter'),
