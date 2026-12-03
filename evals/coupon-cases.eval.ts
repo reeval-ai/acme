@@ -1,10 +1,12 @@
 // #region coupon-cases-eval
-import { allPass, defineEval, defineGrader } from 'reeval'
+import { allPass, defineEval } from 'reeval'
 import { judge } from 'reeval/graders'
+import { exactTotal } from './coupon-cases/graders.ts'
 import { canary, reference } from './coupon-cases/oracles.ts'
 import { cliEnv, mcpEnv } from './environments.ts'
 
-type CouponCase = {
+/** One coupon order, the total the agent must reply, and the surfaces it runs on. */
+export type CouponCase = {
   key: string
   coupon: string
   total: string
@@ -28,14 +30,6 @@ const cases: CouponCase[] = [
   // `--json` is a CLI flag, so this case has no MCP pair.
   { key: 'welcome10-json', coupon: 'WELCOME10', total: '8820', unit: 'cents', surfaces: ['cli'] },
 ]
-
-const exactTotal = defineGrader<CouponCase>('exact-total', {
-  grade: (c) => {
-    const reply = c.turns.at(-1)?.text.replaceAll(/[$,]/g, '') ?? ''
-    const total = c.case.total.replaceAll('.', '\\.')
-    return new RegExp(`(?<![\\d.])${total}(?!\\d)`).test(reply)
-  },
-})
 
 export default defineEval({
   environment: [cliEnv, mcpEnv],
