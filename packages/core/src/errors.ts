@@ -10,6 +10,7 @@ export const ERROR_STATUS = {
   payment_declined: 402,
   coupon_invalid: 422,
   order_not_cancelable: 409,
+  rate_limited: 429,
   internal_error: 500,
 } as const
 

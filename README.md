@@ -101,6 +101,7 @@ Money is integer cents in USD. An error is `{ "error": { "code": "...", "message
 | `payment_declined` | 402 | The payment token is `tok_declined` |
 | `coupon_invalid` | 422 | An unknown or expired coupon, or a subtotal below its minimum |
 | `order_not_cancelable` | 409 | Canceling a `shipped` or `canceled` order |
+| `rate_limited` | 429 | More than 600 requests a minute from one IP address on the hosted API |
 | `internal_error` | 500 | An unexpected server fault |
 
 ## Surfaces

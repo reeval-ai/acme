@@ -405,7 +405,7 @@ function buildDocument() {
         'Every API key is its own tenant with its own copy of the seed data, and there is no signup.',
         'Money is integer cents in USD (1999 is $19.99).',
         'Bodies are JSON. Inputs are strict: an unknown query or body field is `invalid_request`.',
-        'Every error is an `ErrorEnvelope`. An unknown route is 404 `not_found`, and an unexpected fault is 500 `internal_error`.',
+        'Every error is an `ErrorEnvelope`. An unknown route is 404 `not_found`, an unexpected fault is 500 `internal_error`, and the hosted API answers 429 `rate_limited` to more than 600 requests a minute from one IP address.',
         `Seed data: ${products}, in the categories ${CATEGORIES.map((c) => `\`${c}\``).join(', ')}; ${soldOut.join(' and ')} have stock 0. Orders ${orders.join(' and ')}.`,
         '`POST /v1/reset` restores it.',
         'The same operations are also an MCP server (Streamable HTTP) at `/mcp`, with the same key.',

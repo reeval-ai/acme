@@ -1,3 +1,4 @@
+import { AcmeError } from '@acme/core'
 import { type Context, Hono } from 'hono'
 import { createApp, tenantKeyFrom } from './app.ts'
 
@@ -12,9 +13,15 @@ const keyless = createApp({
 
 type WorkerEnv = { Bindings: Env }
 
-function toTenant(c: Context<WorkerEnv>): Promise<Response> | Response {
+async function toTenant(c: Context<WorkerEnv>): Promise<Response> {
   const key = tenantKeyFrom(c.req.raw)
   if (key === null) return keyless.fetch(c.req.raw)
+  // By client IP, not by key: a new key costs nothing to make.
+  const { success } = await c.env.LIMITER.limit({ key: c.req.header('cf-connecting-ip') ?? '' })
+  if (!success) {
+    const error = new AcmeError('rate_limited', 'Too many requests: try again in a minute')
+    return c.json(error.toEnvelope(), 429, { 'retry-after': '60' })
+  }
   return c.env.TENANT.get(c.env.TENANT.idFromName(key)).fetch(c.req.raw)
 }
 

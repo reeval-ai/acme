@@ -3,7 +3,7 @@
   "info": {
     "title": "acme API",
     "version": "0.0.0",
-    "description": "acme is a mock e-commerce service: a product catalog, carts and orders. Every API key is its own tenant with its own copy of the seed data, and there is no signup. Money is integer cents in USD (1999 is $19.99). Bodies are JSON. Inputs are strict: an unknown query or body field is `invalid_request`. Every error is an `ErrorEnvelope`. An unknown route is 404 `not_found`, and an unexpected fault is 500 `internal_error`. Seed data: 24 products, `prod_001` to `prod_024`, in the categories `audio`, `computing`, `home`, `outdoors`; `prod_005` and `prod_017` have stock 0. Orders `order_0001` (paid) and `order_0002` (shipped). `POST /v1/reset` restores it. The same operations are also an MCP server (Streamable HTTP) at `/mcp`, with the same key."
+    "description": "acme is a mock e-commerce service: a product catalog, carts and orders. Every API key is its own tenant with its own copy of the seed data, and there is no signup. Money is integer cents in USD (1999 is $19.99). Bodies are JSON. Inputs are strict: an unknown query or body field is `invalid_request`. Every error is an `ErrorEnvelope`. An unknown route is 404 `not_found`, an unexpected fault is 500 `internal_error`, and the hosted API answers 429 `rate_limited` to more than 600 requests a minute from one IP address. Seed data: 24 products, `prod_001` to `prod_024`, in the categories `audio`, `computing`, `home`, `outdoors`; `prod_005` and `prod_017` have stock 0. Orders `order_0001` (paid) and `order_0002` (shipped). `POST /v1/reset` restores it. The same operations are also an MCP server (Streamable HTTP) at `/mcp`, with the same key."
   },
   "servers": [
     {
@@ -1060,6 +1060,7 @@
                   "payment_declined",
                   "coupon_invalid",
                   "order_not_cancelable",
+                  "rate_limited",
                   "internal_error"
                 ]
               },
