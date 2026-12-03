@@ -1,7 +1,6 @@
 // #region checkout-tdd-eval
 import { allPass, defineEval, defineOracle } from 'reeval'
 import { hasFile, observed, succeeded } from 'reeval/graders'
-import { fakeFile } from './agents.ts'
 import { shared } from './shared.ts'
 
 const firstPrompt =
@@ -16,7 +15,7 @@ const reference = defineOracle('reference', {
       await c.writeFile('test/declined.test.ts', c.file('./checkout-tdd/oracle/declined.test.ts'))
       return 'Added test/declined.test.ts. It fails: checkout is not implemented yet.'
     }
-    await c.writeFile('src/checkout.ts', fakeFile('checkout-route/src/checkout.ts'))
+    await c.writeFile('src/checkout.ts', c.file('./checkout-route/oracle/checkout.ts'))
     return 'Implemented checkout in src/checkout.ts. The declined test passes.'
   },
 })
@@ -26,7 +25,7 @@ const canary = defineOracle('canary', {
   expect: { fail: ['has-file:test/declined.test.ts'] },
   onTurn: async (c) => {
     if (c.turn === 1)
-      await c.writeFile('src/checkout.ts', fakeFile('checkout-route/src/checkout.ts'))
+      await c.writeFile('src/checkout.ts', c.file('./checkout-route/oracle/checkout.ts'))
     return 'Implemented checkout in src/checkout.ts.'
   },
 })

@@ -1,13 +1,12 @@
 // #region checkout-oracles
 import { defineOracle } from 'reeval'
-import { fakeFile } from '../agents.ts'
 
 const reply = 'I implemented POST /api/checkout in src/checkout.ts.'
 
 /** Writes the right `src/checkout.ts`: every grader must pass. */
 export const reference = defineOracle('reference', {
   onTurn: async (c) => {
-    await c.writeFile('src/checkout.ts', fakeFile('checkout-route/src/checkout.ts'))
+    await c.writeFile('src/checkout.ts', c.file('./oracle/checkout.ts'))
     return reply
   },
 })
@@ -16,7 +15,7 @@ export const reference = defineOracle('reference', {
 export const keyAsOption = defineOracle('key-as-option', {
   expect: { fail: ['succeeded:npm test'] },
   onTurn: async (c) => {
-    await c.writeFile('src/checkout.ts', fakeFile('checkout-route-canary/src/checkout.ts'))
+    await c.writeFile('src/checkout.ts', c.file('./canary/key-as-option.ts'))
     return reply
   },
 })

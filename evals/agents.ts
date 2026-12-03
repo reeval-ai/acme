@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import type { ReevalConfig } from 'reeval'
 import type { Agent } from 'reeval/agent'
 import { codex, cursor, fakeAgent } from 'reeval/agent'
@@ -13,10 +12,6 @@ const inDocker = (agent: Agent, judge: string): Partial<ReevalConfig> => ({
   explain: { ...explain, model: judge },
   record: 'always',
 })
-
-/** A file of `evals/fixtures/fake/`, for the fake agent and the oracles. */
-export const fakeFile = (path: string) =>
-  readFileSync(new URL(`./fixtures/fake/${path}`, import.meta.url), 'utf8')
 
 /**
  * The default agent with no keys: it changes nothing and replies `Done.`, so an eval passes only
