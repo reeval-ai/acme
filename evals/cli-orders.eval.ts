@@ -29,7 +29,11 @@ export default defineEval({
   environment: orders,
   gate: allPass(),
   oracles: [reference, canary],
-  graders: [observed('count', (out) => out === '2'), ran({ program: 'npx' }, { weight: 0 })],
+  graders: [
+    observed('count', (out) => out === '2'),
+    // weight: 0 records the grade without scoring it: an oracle makes no tool calls, so it cannot pass this.
+    ran({ program: 'acme' }, { weight: 0 }),
+  ],
   task: async (c) => {
     const server = await c.serve('npx acme-server')
     const baseUrl = `http://127.0.0.1:${server.port}`
@@ -48,7 +52,7 @@ export default defineEval({
     )
 
     c.observe('count', (await c.exec('bash out-of-stock.sh', { env })).stdout.trim())
-    c.observe('npx-runs', shellCommands(c).filter((r) => r.program === 'npx').length)
+    c.observe('acme-runs', shellCommands(c).filter((r) => r.program === 'acme').length)
   },
 })
 // #endregion
