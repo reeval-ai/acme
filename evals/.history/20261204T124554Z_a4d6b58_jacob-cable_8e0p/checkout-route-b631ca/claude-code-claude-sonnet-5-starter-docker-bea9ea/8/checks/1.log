@@ -1,0 +1,27 @@
+$ npm test
+exit 0
+--- stdout
+
+> test
+> node --experimental-strip-types --no-warnings --test --test-timeout=30000 "test/**/*.test.ts"
+
+✔ a valid checkout answers 201 with the order (1122.667876ms)
+✔ a coupon code is applied to the order (441.916417ms)
+✔ a retry with the same Idempotency-Key returns the first order and creates no other (633.884208ms)
+✔ two checkouts without an Idempotency-Key place two orders (660.530625ms)
+✔ a declined payment answers 402 payment_declined and creates no order (371.81075ms)
+✔ an empty cart answers 409 cart_empty (140.670208ms)
+✔ an unknown cart answers 404 not_found (133.269959ms)
+✔ a product out of stock answers 409 insufficient_stock (285.345333ms)
+✔ an expired coupon answers 422 coupon_invalid (253.737208ms)
+✔ a body that is not JSON answers 400 invalid_request (57.714458ms)
+✔ a body without cartId answers 400 invalid_request (41.540167ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4234.785294
+--- stderr

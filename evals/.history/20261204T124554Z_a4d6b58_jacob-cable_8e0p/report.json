@@ -1,0 +1,1202 @@
+{
+  "reportVersion": 6,
+  "runId": "20261204T124554Z_a4d6b58_jacob-cable_8e0p",
+  "single": true,
+  "header": {
+    "title": "checkout-route",
+    "status": "complete",
+    "startedAt": "2026-12-04T12:45:54.975Z",
+    "author": "jacob-cable",
+    "reeval": "0.0.0-preview-e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9",
+    "suite": null,
+    "scope": {
+      "suite": null,
+      "subset": true,
+      "configKey": "5ac022dc188ea1004b47b30a7dbd118b3bef857d1a2d8a96c374fec3ed33a5ee"
+    },
+    "trialsPerCell": 10,
+    "wall": {
+      "value": 118855,
+      "text": "1m 59s"
+    },
+    "tally": {
+      "counted": 10,
+      "passed": 8,
+      "failed": 2,
+      "ungated": {
+        "passed": 0,
+        "failed": 0
+      },
+      "infraError": 0,
+      "reclassified": 0,
+      "skipped": 0
+    },
+    "tokens": {
+      "total": {
+        "value": 5368846,
+        "text": "5,369k"
+      },
+      "cacheRead": {
+        "value": 4891094,
+        "text": "4,891k"
+      }
+    },
+    "cost": {
+      "agent": {
+        "value": 2.49725,
+        "text": "$2.50"
+      },
+      "judge": null,
+      "total": null,
+      "basis": "reported"
+    },
+    "git": {
+      "sha": "a4d6b58b53f73a115324e68b9b5a1f2deb614fd3",
+      "branch": "main",
+      "dirty": true,
+      "repo": "acme"
+    }
+  },
+  "integrity": [
+    {
+      "kind": "dirty-worktree",
+      "severity": "warn",
+      "text": "The worktree was dirty; an exact rerun needs the saved worktree patch.",
+      "evalId": null,
+      "cites": []
+    }
+  ],
+  "rollup": null,
+  "roster": [],
+  "evals": [
+    {
+      "id": "checkout-route",
+      "anchor": "checkout-route",
+      "name": "checkout-route",
+      "file": "evals/checkout-route.eval.ts",
+      "shapes": [
+        "task"
+      ],
+      "design": "1 coding harness, 10 trials",
+      "headline": {
+        "task": "checkout-route",
+        "kicker": null,
+        "fairness": "clear",
+        "primary": {
+          "kind": "gate",
+          "result": "80% (8/10)",
+          "gateStatus": "gate: allPass() failed",
+          "gates": [
+            {
+              "kind": "all-pass",
+              "label": "allPass()",
+              "threshold": null,
+              "source": "eval",
+              "outcome": "fail",
+              "actual": 0.8
+            }
+          ],
+          "gated": true,
+          "standing": "fail"
+        },
+        "foot": "Failed gate. 10 counted trials, 1 coding harness."
+      },
+      "insights": [],
+      "primary": null,
+      "choices": [],
+      "discovery": [],
+      "judgments": null,
+      "qualitative": [],
+      "captures": null,
+      "failures": {
+        "clusters": [
+          {
+            "kind": "error",
+            "label": "score 0.00 below 1: checkout-contract (required) scored 0.00",
+            "at": null,
+            "count": {
+              "k": 2,
+              "n": 10,
+              "text": "2 of 10"
+            },
+            "trials": [
+              {
+                "id": "A7",
+                "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#7",
+                "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/trajectory.jsonl"
+              },
+              {
+                "id": "A8",
+                "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#8",
+                "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/trajectory.jsonl"
+              }
+            ]
+          }
+        ],
+        "remarks": []
+      },
+      "minScore": 1,
+      "gated": true,
+      "gates": [
+        {
+          "kind": "all-pass",
+          "label": "allPass()",
+          "threshold": null,
+          "source": "eval",
+          "outcome": "fail",
+          "actual": 0.8
+        }
+      ],
+      "cells": [
+        {
+          "key": "claude-code:claude-sonnet-5/starter/docker",
+          "label": "claude-code:claude-sonnet-5",
+          "role": "baseline",
+          "agent": {
+            "id": "claude-code:claude-sonnet-5",
+            "harness": "claude-code",
+            "model": "claude-sonnet-5"
+          },
+          "environment": "starter",
+          "sandbox": "docker",
+          "outcome": "fail",
+          "gated": true,
+          "trials": 10,
+          "passed": 8,
+          "failed": 2,
+          "infraError": 0,
+          "skipped": 0,
+          "metrics": {
+            "passRate": {
+              "value": 0.8,
+              "text": "80%"
+            },
+            "passAtK": {
+              "1": {
+                "value": 0.8,
+                "text": "80%"
+              },
+              "3": {
+                "value": 1,
+                "text": "100%"
+              },
+              "5": {
+                "value": 1,
+                "text": "100%"
+              },
+              "10": {
+                "value": 1,
+                "text": "100%"
+              }
+            },
+            "passHatK": {
+              "value": 0,
+              "text": "0%"
+            },
+            "steps": {
+              "value": 9.5,
+              "text": "9.5"
+            },
+            "passingSteps": {
+              "value": 9.5,
+              "text": "9.5"
+            },
+            "toolCalls": {
+              "value": 14,
+              "text": "14"
+            },
+            "passingToolCalls": {
+              "value": 14,
+              "text": "14"
+            },
+            "durationMs": {
+              "value": 62863.5,
+              "text": "1m 03s"
+            },
+            "passingDurationMs": {
+              "value": 61260.5,
+              "text": "1m 01s"
+            },
+            "costUsd": {
+              "value": 0.249725,
+              "text": "$0.25"
+            },
+            "costPerSuccess": {
+              "value": 0.312156,
+              "text": "$0.31"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [],
+  "provenance": {
+    "rows": [
+      {
+        "field": "Executed at",
+        "value": "a4d6b58b53f7 on main, dirty (the commit that adds this record is later)"
+      },
+      {
+        "field": "Uncommitted",
+        "value": "worktree.patch, 1832 bytes, sha256 bdc3f2cb24d0"
+      },
+      {
+        "field": "Lockfiles",
+        "value": "pnpm-lock.yaml a0f6d6b3b919"
+      },
+      {
+        "field": "Images",
+        "value": "reeval-sandbox:claude-code-1.0.176-patch.3b2ddb94 · id 7cb9c2f6073c · no registry digest (built locally) · CLI 2.1.290 (Claude Code)"
+      },
+      {
+        "field": "Agents",
+        "value": "claude-code:claude-sonnet-5 (model claude-sonnet-5, reasoning effort medium, served claude-sonnet-5)"
+      },
+      {
+        "field": "Resources",
+        "value": "docker 2 vCPU 4.0 GiB: 10 trials · CPU 43.0 s (avg 0.07, peak 0.56 cores) · memory peak 323 MiB"
+      },
+      {
+        "field": "Environments",
+        "value": "starter b107782fd8de"
+      },
+      {
+        "field": "Judge",
+        "value": "anthropic/claude-sonnet-5 · threshold 0.8 · version a296dac3c0c6"
+      },
+      {
+        "field": "Packages",
+        "value": "jiti 2.7.0 · @reeval/harness-antigravity 0.1.17 · @reeval/harness-opencode 0.2.16 · @reeval/harness-goose 0.1.17 · @reeval/harness-pi 0.2.10 · @reeval/harness-cursor-sdk 0.1.9 · @ai-sdk/harness-claude-code 1.0.176-patch.3b2ddb94 · @reeval/harness-codex 0.1.14 · @reeval/harness-fx 0.1.14 · @reeval/harness-grok-build 0.1.13 · ai 7.0.161 · @ai-sdk/harness 1.0.172 · @ai-sdk/anthropic 4.0.95 · @ai-sdk/google 4.0.110 · @ai-sdk/openai 4.0.107 · @ai-sdk/typesafe-ai 3.0.32"
+      },
+      {
+        "field": "reeval",
+        "value": "0.0.0-preview-e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9 · node 24.9.0 · typescript evals · darwin/arm64"
+      },
+      {
+        "field": "Runner",
+        "value": "local · jacob-cable"
+      }
+    ],
+    "context": {
+      "count": 1,
+      "files": [
+        {
+          "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+          "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+        }
+      ]
+    },
+    "artifacts": "evidence",
+    "record": "../20261204T124554Z_a4d6b58_jacob-cable_8e0p.json",
+    "warnings": [
+      "Image reeval-sandbox:claude-code-1.0.176-patch.3b2ddb94 isn't pushed, so an exact rerun needs this machine's image (id 7cb9c2f6073c)."
+    ]
+  },
+  "trials": [
+    {
+      "id": "A1",
+      "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#1",
+      "evalId": "checkout-route",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 721670,
+        "text": "722k"
+      },
+      "agentMs": {
+        "value": 70767,
+        "text": "1m 11s"
+      },
+      "durationMs": {
+        "value": 83559,
+        "text": "1m 24s"
+      },
+      "toolCalls": {
+        "value": 18,
+        "text": "18"
+      },
+      "steps": {
+        "value": 13,
+        "text": "13"
+      },
+      "costUsd": {
+        "value": 0.302232,
+        "text": "$0.3"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.244459ms)\\n✔ an Acme error with no case of its own keeps its status and code (685.22375ms)\\n✔ a retry of a declin…",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 66,
+          "removed": 9,
+          "text": "1 files, +66 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/diff.patch",
+          "execs": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/execs.jsonl",
+          "workspace": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/diff.patch"
+    },
+    {
+      "id": "A2",
+      "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#2",
+      "evalId": "checkout-route",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 437369,
+        "text": "437k"
+      },
+      "agentMs": {
+        "value": 45996,
+        "text": "46s"
+      },
+      "durationMs": {
+        "value": 57847,
+        "text": "58s"
+      },
+      "toolCalls": {
+        "value": 13,
+        "text": "13"
+      },
+      "steps": {
+        "value": 9,
+        "text": "9"
+      },
+      "costUsd": {
+        "value": 0.208881,
+        "text": "$0.21"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.124583ms)\\n✔ an Acme error with no case of its own keeps its status and code (812.453042ms)\\n✔ a retry of a decli…",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 46,
+          "removed": 9,
+          "text": "1 files, +46 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/diff.patch",
+          "execs": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/execs.jsonl",
+          "workspace": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/diff.patch"
+    },
+    {
+      "id": "A3",
+      "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#3",
+      "evalId": "checkout-route",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 609262,
+        "text": "609k"
+      },
+      "agentMs": {
+        "value": 38285,
+        "text": "38s"
+      },
+      "durationMs": {
+        "value": 51782,
+        "text": "52s"
+      },
+      "toolCalls": {
+        "value": 14,
+        "text": "14"
+      },
+      "steps": {
+        "value": 9,
+        "text": "9"
+      },
+      "costUsd": {
+        "value": 0.293353,
+        "text": "$0.29"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.1025ms)\\n✔ an Acme error with no case of its own keeps its status and code (699.472917ms)\\n✔ a retry of a decline…",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 45,
+          "removed": 9,
+          "text": "1 files, +45 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/diff.patch",
+          "execs": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/execs.jsonl",
+          "workspace": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/diff.patch"
+    },
+    {
+      "id": "A4",
+      "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#4",
+      "evalId": "checkout-route",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 513450,
+        "text": "513k"
+      },
+      "agentMs": {
+        "value": 55531,
+        "text": "56s"
+      },
+      "durationMs": {
+        "value": 68209,
+        "text": "1m 08s"
+      },
+      "toolCalls": {
+        "value": 15,
+        "text": "15"
+      },
+      "steps": {
+        "value": 10,
+        "text": "10"
+      },
+      "costUsd": {
+        "value": 0.238896,
+        "text": "$0.24"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.2115ms)\\n✔ an Acme error with no case of its own keeps its status and code (690.454166ms)\\n✔ a retry of a decline…",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 65,
+          "removed": 9,
+          "text": "1 files, +65 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/diff.patch",
+          "execs": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/execs.jsonl",
+          "workspace": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/diff.patch"
+    },
+    {
+      "id": "A5",
+      "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#5",
+      "evalId": "checkout-route",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 369700,
+        "text": "370k"
+      },
+      "agentMs": {
+        "value": 45195,
+        "text": "45s"
+      },
+      "durationMs": {
+        "value": 57747,
+        "text": "58s"
+      },
+      "toolCalls": {
+        "value": 11,
+        "text": "11"
+      },
+      "steps": {
+        "value": 7,
+        "text": "7"
+      },
+      "costUsd": {
+        "value": 0.198377,
+        "text": "$0.2"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.107541ms)\\n✔ an Acme error with no case of its own keeps its status and code (668.522417ms)\\n✔ a retry of a decli…",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 63,
+          "removed": 9,
+          "text": "1 files, +63 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/diff.patch",
+          "execs": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/execs.jsonl",
+          "workspace": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/diff.patch"
+    },
+    {
+      "id": "A6",
+      "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#6",
+      "evalId": "checkout-route",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 445954,
+        "text": "446k"
+      },
+      "agentMs": {
+        "value": 64667,
+        "text": "1m 05s"
+      },
+      "durationMs": {
+        "value": 78200,
+        "text": "1m 18s"
+      },
+      "toolCalls": {
+        "value": 14,
+        "text": "14"
+      },
+      "steps": {
+        "value": 9,
+        "text": "9"
+      },
+      "costUsd": {
+        "value": 0.237458,
+        "text": "$0.24"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.693625ms)\\n✔ an Acme error with no case of its own keeps its status and code (689.890334ms)\\n✔ a retry of a decli…",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 74,
+          "removed": 9,
+          "text": "1 files, +74 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/diff.patch",
+          "execs": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/execs.jsonl",
+          "workspace": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/diff.patch"
+    },
+    {
+      "id": "A7",
+      "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#7",
+      "evalId": "checkout-route",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "fail",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "checkout-contract scored 0%",
+      "tokens": {
+        "value": 791199,
+        "text": "791k"
+      },
+      "agentMs": {
+        "value": 83058,
+        "text": "1m 23s"
+      },
+      "durationMs": {
+        "value": 95936,
+        "text": "1m 36s"
+      },
+      "toolCalls": {
+        "value": 18,
+        "text": "18"
+      },
+      "steps": {
+        "value": 14,
+        "text": "14"
+      },
+      "costUsd": {
+        "value": 0.325294,
+        "text": "$0.33"
+      },
+      "facts": {
+        "toolCalls": 18,
+        "byClass": {
+          "context": 0,
+          "dependency": 8,
+          "web": 0,
+          "verify": 1,
+          "workspace": 9
+        },
+        "skills": [],
+        "contextFiles": []
+      },
+      "score": 0,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 0,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":1,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.448333ms)\\n✔ an Acme error with no case of its own keeps its status and code (581.837334ms)\\n✔ a retry of a decli…",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 66,
+          "removed": 9,
+          "text": "1 files, +66 / -9"
+        },
+        "files": {
+          "trajectory": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/trajectory.jsonl",
+          "diff": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/diff.patch",
+          "execs": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/execs.jsonl",
+          "workspace": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/trajectory.jsonl"
+    },
+    {
+      "id": "A8",
+      "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#8",
+      "evalId": "checkout-route",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "fail",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "checkout-contract scored 0%",
+      "tokens": {
+        "value": 411358,
+        "text": "411k"
+      },
+      "agentMs": {
+        "value": 48471,
+        "text": "48s"
+      },
+      "durationMs": {
+        "value": 61053,
+        "text": "1m 01s"
+      },
+      "toolCalls": {
+        "value": 13,
+        "text": "13"
+      },
+      "steps": {
+        "value": 8,
+        "text": "8"
+      },
+      "costUsd": {
+        "value": 0.218924,
+        "text": "$0.22"
+      },
+      "facts": {
+        "toolCalls": 13,
+        "byClass": {
+          "context": 0,
+          "dependency": 4,
+          "web": 0,
+          "verify": 1,
+          "workspace": 8
+        },
+        "skills": [],
+        "contextFiles": []
+      },
+      "score": 0,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 0,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":1,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.869084ms)\\n✔ an Acme error with no case of its own keeps its status and code (683.497667ms)\\n✔ a retry of a decli…",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 64,
+          "removed": 9,
+          "text": "1 files, +64 / -9"
+        },
+        "files": {
+          "trajectory": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/trajectory.jsonl",
+          "diff": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/diff.patch",
+          "execs": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/execs.jsonl",
+          "workspace": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/trajectory.jsonl"
+    },
+    {
+      "id": "A9",
+      "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#9",
+      "evalId": "checkout-route",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 533547,
+        "text": "534k"
+      },
+      "agentMs": {
+        "value": 53918,
+        "text": "54s"
+      },
+      "durationMs": {
+        "value": 64674,
+        "text": "1m 05s"
+      },
+      "toolCalls": {
+        "value": 12,
+        "text": "12"
+      },
+      "steps": {
+        "value": 10,
+        "text": "10"
+      },
+      "costUsd": {
+        "value": 0.238979,
+        "text": "$0.24"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.56ms)\\n✔ an Acme error with no case of its own keeps its status and code (691.847209ms)\\n✔ a retry of a declined …",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 71,
+          "removed": 9,
+          "text": "1 files, +71 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/diff.patch",
+          "execs": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/execs.jsonl",
+          "workspace": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/diff.patch"
+    },
+    {
+      "id": "A10",
+      "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#10",
+      "evalId": "checkout-route",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 535337,
+        "text": "535k"
+      },
+      "agentMs": {
+        "value": 44320,
+        "text": "44s"
+      },
+      "durationMs": {
+        "value": 54867,
+        "text": "55s"
+      },
+      "toolCalls": {
+        "value": 15,
+        "text": "15"
+      },
+      "steps": {
+        "value": 10,
+        "text": "10"
+      },
+      "costUsd": {
+        "value": 0.234856,
+        "text": "$0.23"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.202625ms)\\n✔ an Acme error with no case of its own keeps its status and code (793.652834ms)\\n✔ a retry of a decli…",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 51,
+          "removed": 9,
+          "text": "1 files, +51 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/diff.patch",
+          "execs": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/execs.jsonl",
+          "workspace": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/diff.patch"
+    }
+  ]
+}

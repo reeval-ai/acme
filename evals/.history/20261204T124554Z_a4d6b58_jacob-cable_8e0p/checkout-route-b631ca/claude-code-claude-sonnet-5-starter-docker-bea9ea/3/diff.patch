@@ -1,0 +1,67 @@
+diff --git a/src/checkout.ts b/src/checkout.ts
+index e4ad037..9b060c5 100644
+--- a/src/checkout.ts
++++ b/src/checkout.ts
+@@ -1,3 +1,11 @@
++import { Acme, AcmeError } from '@acme/sdk'
++
++const acme = new Acme()
++
++function invalidRequest(message: string): Response {
++  return Response.json({ error: { code: 'invalid_request', message } }, { status: 400 })
++}
++
+ /**
+  * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.
+  *
+@@ -5,13 +13,41 @@
+  * @returns The response.
+  */
+ export async function checkout(request: Request): Promise<Response> {
+-  return Response.json(
+-    {
+-      error: {
+-        code: 'not_implemented',
+-        message: `${request.method} /api/checkout is not implemented yet`,
+-      },
+-    },
+-    { status: 501 },
+-  )
++  let body: unknown
++  try {
++    body = await request.json()
++  } catch {
++    return invalidRequest('The request body is not valid JSON.')
++  }
++
++  if (typeof body !== 'object' || body === null) {
++    return invalidRequest('The request body must be a JSON object.')
++  }
++  const { cartId, paymentToken, couponCode } = body as Record<string, unknown>
++  if (typeof cartId !== 'string' || typeof paymentToken !== 'string') {
++    return invalidRequest('cartId and paymentToken are required.')
++  }
++  if (couponCode !== undefined && typeof couponCode !== 'string') {
++    return invalidRequest('couponCode must be a string.')
++  }
++
++  const idempotencyKey = request.headers.get('Idempotency-Key') ?? undefined
++
++  try {
++    const order = await acme.orders.create({
++      cartId,
++      paymentToken,
++      couponCode,
++      idempotencyKey,
++    })
++    return Response.json(order, { status: 201 })
++  } catch (error) {
++    if (error instanceof AcmeError) {
++      return Response.json(error.toEnvelope(), { status: error.status })
++    }
++    return Response.json(
++      { error: { code: 'internal_error', message: 'Something went wrong.' } },
++      { status: 500 },
++    )
++  }
+ }

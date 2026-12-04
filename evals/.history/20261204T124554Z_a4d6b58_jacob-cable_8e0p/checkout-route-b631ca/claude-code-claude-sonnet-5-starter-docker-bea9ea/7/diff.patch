@@ -1,0 +1,88 @@
+diff --git a/src/checkout.ts b/src/checkout.ts
+index e4ad037..162debc 100644
+--- a/src/checkout.ts
++++ b/src/checkout.ts
+@@ -1,3 +1,24 @@
++import { Acme, AcmeConnectionError, AcmeError } from '@acme/sdk'
++
++const acme = new Acme()
++
++const MAX_ATTEMPTS = 3
++const RETRY_DELAY_MS = 200
++
++function errorResponse(code: string, message: string, status: number): Response {
++  return Response.json({ error: { code, message } }, { status })
++}
++
++function sleep(ms: number): Promise<void> {
++  return new Promise((resolve) => setTimeout(resolve, ms))
++}
++
++/** Whether `error` is worth a retry: it's safe because every attempt carries the same idempotency key. */
++function isRetryable(error: unknown): boolean {
++  if (error instanceof AcmeConnectionError) return true
++  return error instanceof AcmeError && error.code === 'rate_limited'
++}
++
+ /**
+  * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.
+  *
+@@ -5,13 +26,49 @@
+  * @returns The response.
+  */
+ export async function checkout(request: Request): Promise<Response> {
+-  return Response.json(
+-    {
+-      error: {
+-        code: 'not_implemented',
+-        message: `${request.method} /api/checkout is not implemented yet`,
+-      },
+-    },
+-    { status: 501 },
+-  )
++  let body: unknown
++  try {
++    body = await request.json()
++  } catch {
++    return errorResponse('invalid_request', 'The request body must be valid JSON', 400)
++  }
++
++  if (typeof body !== 'object' || body === null) {
++    return errorResponse('invalid_request', 'The request body must be a JSON object', 400)
++  }
++
++  const { cartId, paymentToken, couponCode } = body as Record<string, unknown>
++  if (typeof cartId !== 'string' || typeof paymentToken !== 'string') {
++    return errorResponse('invalid_request', 'cartId and paymentToken are required strings', 400)
++  }
++  if (couponCode !== undefined && typeof couponCode !== 'string') {
++    return errorResponse('invalid_request', 'couponCode must be a string', 400)
++  }
++
++  // A retry of this request, or an internal retry below, reuses this key so Acme places at
++  // most one order no matter how many attempts it takes.
++  const idempotencyKey = request.headers.get('Idempotency-Key') ?? crypto.randomUUID()
++
++  let lastError: unknown
++  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
++    try {
++      const order = await acme.orders.create({
++        cartId,
++        paymentToken,
++        ...(couponCode === undefined ? {} : { couponCode }),
++        idempotencyKey,
++      })
++      return Response.json(order, { status: 201 })
++    } catch (error) {
++      lastError = error
++      if (!isRetryable(error) || attempt === MAX_ATTEMPTS) {
++        if (error instanceof AcmeError) return Response.json(error.toEnvelope(), { status: error.status })
++        break
++      }
++      await sleep(RETRY_DELAY_MS * attempt)
++    }
++  }
++
++  const message = lastError instanceof Error ? lastError.message : 'An unexpected error occurred'
++  return errorResponse('internal_error', message, 500)
+ }

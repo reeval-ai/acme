@@ -1,0 +1,4147 @@
+{
+  "kind": "reeval-run",
+  "schemaVersion": 4,
+  "runId": "20261204T124554Z_a4d6b58_jacob-cable_8e0p",
+  "status": "complete",
+  "startedAt": "2026-12-04T12:45:54.975Z",
+  "endedAt": "2026-12-04T12:47:53.830Z",
+  "durationMs": 118855,
+  "author": "jacob-cable",
+  "git": {
+    "sha": "a4d6b58b53f73a115324e68b9b5a1f2deb614fd3",
+    "branch": "main",
+    "dirty": true,
+    "diffHash": "bdc3f2cb24d09c29887ad511e375d60cb68d6158be6a8c72ebe631360ecdd552",
+    "worktreePatch": {
+      "path": "worktree.patch",
+      "sha256": "bdc3f2cb24d09c29887ad511e375d60cb68d6158be6a8c72ebe631360ecdd552",
+      "bytes": 1832
+    },
+    "worktreePatchNote": null,
+    "commitTime": "2026-12-04T12:23:37Z",
+    "shallow": false,
+    "remote": "git@github.com:reeval-ai/acme.git"
+  },
+  "spans": {
+    "path": "spans.jsonl",
+    "sha256": "7550afd2c8ff2d59807a6a51d6b19ccc6df3ab7436276d3e1afa8c05174dced5",
+    "bytes": 22995
+  },
+  "runner": {
+    "kind": "local",
+    "hostHash": "8fac40511768"
+  },
+  "dependencies": {
+    "lockfiles": [
+      {
+        "path": "pnpm-lock.yaml",
+        "sha256": "a0f6d6b3b919c6fa6bf829bf5ba080ed637730fbfa6e281cfb2fb06773bf45c1"
+      }
+    ]
+  },
+  "stack": {
+    "reeval": "0.0.0-preview-e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9",
+    "node": "24.9.0",
+    "runtime": {
+      "name": "node",
+      "version": "24.9.0"
+    },
+    "language": {
+      "name": "typescript"
+    },
+    "os": "darwin",
+    "arch": "arm64",
+    "images": [
+      {
+        "ref": "reeval-sandbox:claude-code-1.0.176-patch.3b2ddb94",
+        "id": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+        "agentCli": "2.1.290 (Claude Code)",
+        "base": "reeval-sandbox:claude-code-1.0.176-patch.3b2ddb94",
+        "install": [],
+        "dockerfile": null,
+        "repoDigests": []
+      }
+    ],
+    "packages": {
+      "jiti": "2.7.0",
+      "@reeval/harness-antigravity": "0.1.17",
+      "@reeval/harness-opencode": "0.2.16",
+      "@reeval/harness-goose": "0.1.17",
+      "@reeval/harness-pi": "0.2.10",
+      "@reeval/harness-cursor-sdk": "0.1.9",
+      "@ai-sdk/harness-claude-code": "1.0.176-patch.3b2ddb94",
+      "@reeval/harness-codex": "0.1.14",
+      "@reeval/harness-fx": "0.1.14",
+      "@reeval/harness-grok-build": "0.1.13",
+      "ai": "7.0.161",
+      "@ai-sdk/harness": "1.0.172",
+      "@ai-sdk/anthropic": "4.0.95",
+      "@ai-sdk/google": "4.0.110",
+      "@ai-sdk/openai": "4.0.107",
+      "@ai-sdk/typesafe-ai": "3.0.32"
+    },
+    "harnesses": [
+      {
+        "id": "claude-code:claude-sonnet-5",
+        "kind": "claude-code",
+        "model": "claude-sonnet-5",
+        "effort": "medium",
+        "resolvedModels": [
+          "claude-sonnet-5"
+        ],
+        "resolvedEffort": []
+      }
+    ],
+    "judge": {
+      "model": "anthropic/claude-sonnet-5",
+      "resolvedModels": [],
+      "threshold": 0.8,
+      "version": "a296dac3c0c6"
+    },
+    "context": [
+      {
+        "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+        "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+      }
+    ],
+    "fingerprintScope": [
+      "eval-source",
+      "harness",
+      "environment",
+      "agent-cli",
+      "image-id",
+      "judge",
+      "context"
+    ]
+  },
+  "environments": [
+    {
+      "name": "starter",
+      "parent": null,
+      "overrides": [],
+      "digest": "sha256:b107782fd8dee758e5381a5bc4b5bf9386970f971aed06c7d235a4f71e939c64",
+      "setup": [
+        "npm install --offline"
+      ],
+      "skills": [],
+      "mcp": [],
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "e16e257039d13bde2f7fb9cd2680d73de3b7da8c91edb08923914c8d3ce020e9"
+        },
+        {
+          "path": "package.json",
+          "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f"
+        },
+        {
+          "path": "src/app.ts",
+          "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac"
+        },
+        {
+          "path": "src/checkout.ts",
+          "sha256": "15477cfb5b90cd67e9676df745a63282708f8e62122d89450660878117ee1ee7"
+        },
+        {
+          "path": "test/checkout.test.ts",
+          "sha256": "230e093467dc97814a764a8caa634fd1291389bff070c97d0c98495c2ab74834"
+        },
+        {
+          "path": "test/helpers/acme.ts",
+          "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058"
+        },
+        {
+          "path": "test/helpers/app.ts",
+          "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126"
+        },
+        {
+          "path": "vendor/acme-sdk/dist/index.d.ts",
+          "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62"
+        },
+        {
+          "path": "vendor/acme-sdk/dist/index.js",
+          "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f"
+        },
+        {
+          "path": "vendor/acme-sdk/package.json",
+          "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a"
+        },
+        {
+          "path": ".gitignore",
+          "sha256": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97"
+        }
+      ],
+      "vars": [],
+      "secrets": [],
+      "brokered": [],
+      "unset": [],
+      "egress": "proxy"
+    }
+  ],
+  "suite": null,
+  "invocation": {
+    "trials": 10,
+    "filters": [
+      "checkout-route"
+    ],
+    "tags": []
+  },
+  "plan": {
+    "evals": 1,
+    "cells": 1,
+    "trials": 10,
+    "estimateMs": 697710,
+    "sandboxWarnings": []
+  },
+  "budget": null,
+  "config": {
+    "sandbox": "docker",
+    "environment": "starter",
+    "trials": 1,
+    "judgeModel": "anthropic/claude-sonnet-5",
+    "threshold": 0.8,
+    "timeoutMs": 900000,
+    "concurrency": 8,
+    "configHash": "994ac263abef63ad1589589d3046b700f57becdf10064731a04102c73e1ec8f5"
+  },
+  "cost": {
+    "inputTokens": 5325546,
+    "outputTokens": 43300,
+    "usage": {
+      "input": 198,
+      "output": 43300,
+      "cacheRead": 4891094,
+      "cacheWrite": 434254,
+      "reasoning": 17439
+    },
+    "source": "reported",
+    "agentUsd": {
+      "usd": 2.49725,
+      "basis": "reported",
+      "source": "claude-code"
+    }
+  },
+  "artifacts": "evidence",
+  "redaction": {
+    "version": 1
+  },
+  "summary": {
+    "evals": 1,
+    "trials": 10,
+    "pass": 8,
+    "fail": 2,
+    "notGated": 0,
+    "infraError": 0,
+    "skipped": 0,
+    "counted": 10,
+    "gated": {
+      "pass": 8,
+      "fail": 2
+    },
+    "ungated": {
+      "pass": 0,
+      "fail": 0
+    },
+    "reclassified": 0
+  },
+  "evals": [
+    {
+      "id": "checkout-route",
+      "key": "checkout-route",
+      "slug": "checkout-route-b631ca",
+      "file": "evals/checkout-route.eval.ts",
+      "group": [],
+      "name": "checkout-route",
+      "tags": [],
+      "fingerprint": "dc07085208444c07d13522cf0b9fce1c7dfd96e2401ee6dbe5500cdc68b7c44c",
+      "sources": [
+        {
+          "path": "evals/checkout-route.eval.ts",
+          "sha256": "9c283748b43b7fd2b4b08ff1c6eaa052bc918730a3bc4df1fe3d6cd601a5c2c7"
+        }
+      ],
+      "source": {
+        "body": "b994b04432822a5878d640817a75040c23a3874b000e2bee26b4339480fb0ee6",
+        "options": "808f61a4afb108f4782adda423ff85d932f845ae29d82eabd31f482bc34f5334"
+      },
+      "outcome": "fail",
+      "todo": false,
+      "minScore": 1,
+      "gated": true,
+      "gates": [
+        {
+          "kind": "all-pass",
+          "source": "eval",
+          "outcome": "fail",
+          "actual": 0.8
+        }
+      ],
+      "passRate": 0.8,
+      "cells": [
+        {
+          "key": "claude-code:claude-sonnet-5/starter/docker",
+          "harness": "claude-code:claude-sonnet-5",
+          "environment": "starter",
+          "sandbox": "docker",
+          "role": "baseline",
+          "fingerprint": "0d7ade6538d030cc27568efa072294a42fb9ee4350937ab1d02bc7e0c796b6d3",
+          "fingerprintParts": {
+            "sources": "0d402076be0ed4c8f19b8d965a1f00e76370d9350bc808c25460fcbfa8e5de69",
+            "harness": "44e34e6e8871600db83808aa4def44ae1bbccd2964fdbe1761af4e868e93875d",
+            "environment": "sha256:b107782fd8dee758e5381a5bc4b5bf9386970f971aed06c7d235a4f71e939c64",
+            "image": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+            "agentCli": "2.1.290 (Claude Code)",
+            "judge": "31cb87a6eee3f50fe86370861fc7ec3b025421fd4264ce894c7e2a1f1930f4e7",
+            "context": "d680a9af604b702351f33a2ce31b15296969758add41c64fb0a6166601be0556"
+          },
+          "environmentDigest": "sha256:b107782fd8dee758e5381a5bc4b5bf9386970f971aed06c7d235a4f71e939c64",
+          "agent": {
+            "id": "claude-code:claude-sonnet-5",
+            "harness": "claude-code",
+            "model": "claude-sonnet-5"
+          },
+          "effort": "medium",
+          "overrides": [],
+          "trials": 10,
+          "pass": 8,
+          "fail": 2,
+          "infraError": 0,
+          "skipped": 0,
+          "passRate": 0.8,
+          "metrics": {
+            "passRate": 0.8,
+            "passAtK": {
+              "1": 0.8,
+              "3": 1,
+              "5": 1,
+              "10": 1
+            },
+            "passHatK": 0,
+            "steps": 9.5,
+            "passingSteps": 9.5,
+            "toolCalls": 14,
+            "passingToolCalls": 14,
+            "durationMs": 62863.5,
+            "passingDurationMs": 61260.5,
+            "costUsd": 0.249725,
+            "costPerSuccess": 0.312156
+          },
+          "outcome": "fail",
+          "scores": {
+            "meanScore": 0.8,
+            "passAtK": 1,
+            "passHatK": 0
+          },
+          "prompts": [
+            {
+              "sha256": "dfa48066cafb72e49c2ce9c944bd989dee9c1f459ad47bedffd0507b4f6809e9"
+            }
+          ],
+          "cost": {
+            "agent": {
+              "usd": 2.49725,
+              "basis": "reported",
+              "source": "claude-code"
+            }
+          }
+        }
+      ],
+      "trials": [
+        {
+          "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#1",
+          "id": "claude-code:claude-sonnet-5/starter/docker#1",
+          "cell": "claude-code:claude-sonnet-5/starter/docker",
+          "n": 1,
+          "seq": 1,
+          "startedAt": "2026-12-04T12:45:57.095Z",
+          "imageId": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+          "resources": {
+            "scope": "container",
+            "machine": {
+              "sandbox": "docker",
+              "vcpus": 2,
+              "memoryBytes": 4294967296
+            },
+            "usage": {
+              "durationMs": 77900,
+              "sampleMs": 1000,
+              "cpuSeconds": 4.801,
+              "avgCores": 0.062,
+              "peakCores": 0.477,
+              "p95Cores": 0.342,
+              "peakMemoryBytes": 331599872,
+              "cgroupPeakMemoryBytes": 334168064,
+              "throttling": {
+                "periods": 470,
+                "throttledPeriods": 0,
+                "throttledSeconds": 0
+              }
+            }
+          },
+          "env": {
+            "vars": [],
+            "secrets": [],
+            "brokered": []
+          },
+          "context": [
+            {
+              "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+              "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+            }
+          ],
+          "egress": {
+            "policy": "proxy",
+            "allowed": null,
+            "recorded": true,
+            "contacted": [
+              {
+                "host": "acme-api.invertase.workers.dev",
+                "port": 443,
+                "connections": 2,
+                "sent": 16303,
+                "received": 59822
+              },
+              {
+                "host": "api.anthropic.com",
+                "port": 443,
+                "connections": 4,
+                "sent": 2103378,
+                "received": 220872
+              }
+            ],
+            "blocked": [],
+            "expectedBlocked": [],
+            "unresolved": []
+          },
+          "servedModels": null,
+          "effort": "medium",
+          "servedEffort": null,
+          "outcome": "pass",
+          "error": null,
+          "durationMs": 83559,
+          "turns": [
+            {
+              "prompt": "Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries and structured AcmeError responses.",
+              "status": "completed",
+              "startedAt": "2026-12-04T12:46:00.970Z",
+              "durationMs": 70767,
+              "usage": {
+                "input": 26,
+                "output": 5819,
+                "cacheRead": 671988,
+                "cacheWrite": 43837,
+                "reasoning": 2519
+              },
+              "model": "claude-sonnet-5",
+              "servedModel": "claude-sonnet-5",
+              "servedEffort": null,
+              "unreported": [],
+              "error": null,
+              "reasoningMs": 27516,
+              "timeSplit": {
+                "modelMs": 61844,
+                "toolMs": 7542,
+                "waitingMs": 0,
+                "otherMs": 1381
+              },
+              "cost": {
+                "usd": 0.3022321,
+                "basis": "reported",
+                "source": "claude-code"
+              },
+              "callUsage": [
+                {
+                  "input": 2,
+                  "output": 173,
+                  "cacheRead": 27545,
+                  "cacheWrite": 0,
+                  "reasoning": 90
+                },
+                {
+                  "input": 2,
+                  "output": 443,
+                  "cacheRead": 27545,
+                  "cacheWrite": 930,
+                  "reasoning": 17
+                },
+                {
+                  "input": 2,
+                  "output": 94,
+                  "cacheRead": 28475,
+                  "cacheWrite": 6426,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 143,
+                  "cacheRead": 34901,
+                  "cacheWrite": 219,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 177,
+                  "cacheRead": 35120,
+                  "cacheWrite": 22623,
+                  "reasoning": 48
+                },
+                {
+                  "input": 2,
+                  "output": 121,
+                  "cacheRead": 57743,
+                  "cacheWrite": 924,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 191,
+                  "cacheRead": 58667,
+                  "cacheWrite": 5242,
+                  "reasoning": 55
+                },
+                {
+                  "input": 2,
+                  "output": 121,
+                  "cacheRead": 63909,
+                  "cacheWrite": 621,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 2453,
+                  "cacheRead": 64530,
+                  "cacheWrite": 975,
+                  "reasoning": 2309
+                },
+                {
+                  "input": 2,
+                  "output": 147,
+                  "cacheRead": 65505,
+                  "cacheWrite": 2580,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 1412,
+                  "cacheRead": 68085,
+                  "cacheWrite": 1134,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 81,
+                  "cacheRead": 69219,
+                  "cacheWrite": 1525,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 263,
+                  "cacheRead": 70744,
+                  "cacheWrite": 638,
+                  "reasoning": 0
+                }
+              ],
+              "text": "All 11 tests pass. The implementation in `src/checkout.ts`:\n\n- Parses/validates the JSON body (`cartId`, `paymentToken` required, `couponCode` optional) → 400 `invalid_request` on failure.\n- Uses the client's `Idempotency-Key` header if given, otherwise generates a UUID, so internal retries never double-place an order.\n- Calls `acme.orders.create`, retrying up to 3 times with exponential backoff only on `AcmeConnectionError` or an `AcmeError` with code `rate_limited`.\n- Maps any `AcmeError` straight to its `code`/`status`/`message` in the `{ error: { code, message } }` envelope; anything else (e.g. retries exhausted) falls back to 500 `internal_error`."
+            }
+          ],
+          "usage": {
+            "input": 26,
+            "output": 5819,
+            "cacheRead": 671988,
+            "cacheWrite": 43837,
+            "reasoning": 2519
+          },
+          "timeSplit": {
+            "modelMs": 61844,
+            "toolMs": 7542,
+            "waitingMs": 0,
+            "otherMs": 1381
+          },
+          "timings": {
+            "setupMs": 3815,
+            "agentMs": 70767,
+            "diffMs": 166,
+            "checksMs": 5027,
+            "judgeMs": 0
+          },
+          "activity": {
+            "tools": 18,
+            "llmCalls": 13,
+            "fileEdits": 1,
+            "webSearches": 0,
+            "webFetches": 0,
+            "reasoningMs": 27516,
+            "stalledTools": 0,
+            "maxToolMs": 21861
+          },
+          "judgements": [],
+          "snapshots": [
+            {
+              "name": "final",
+              "form": "dir",
+              "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/snapshots/final",
+              "bytes": 312526,
+              "files": 12,
+              "excluded": [
+                "node_modules/"
+              ],
+              "masked": [],
+              "dropped": [],
+              "skipped": null
+            }
+          ],
+          "workspace": {
+            "files": 12,
+            "bytes": 70502,
+            "excluded": [
+              "node_modules/"
+            ],
+            "masked": [],
+            "dropped": [],
+            "skipped": null
+          },
+          "grades": [
+            {
+              "grader": "succeeded:npm test",
+              "kind": "builtin",
+              "grade": 0,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "057defc3a4bd9a31bd7de8c1d2c2a7a285e6ba4c24d16e588d61886fbf22dd4c",
+                "code": "4ef851dc6833fac509cae661981159a6f521665b5452a68119f54f26fb320f31",
+                "version": 1
+              },
+              "reads": {},
+              "durationMs": 1
+            },
+            {
+              "grader": "uses-the-sdk",
+              "kind": "builtin",
+              "grade": true,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "2ab9fd43b4f55d2888e441792ce3f4b9af1421899fb343dc1f861a21d948e72b",
+                "code": "1a415db5bfad01103c2ec275e318b9dc4ccfc95661dac4b7bdf89d3d2e03f368",
+                "version": 1
+              },
+              "reads": {
+                "files": [
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "0c033d6f44f20978c2ac216ba9d4de6e0b027b8254809445ad6e8f32ccd97a1f"
+                  }
+                ]
+              },
+              "durationMs": 3
+            },
+            {
+              "grader": "checkout-contract",
+              "kind": "code",
+              "grade": {
+                "exitCode": 0,
+                "output": "✔ a body that is not an object answers 400 invalid_request (3.244459ms)\n✔ an Acme error with no case of its own keeps its status and code (685.22375ms)\n✔ a retry of a declined payment is declined again and creates no order (310.407166ms)\n✔ an unreachable Acme answers 500 internal_error without leaking the cause (550.4335ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1634.417418\n"
+              },
+              "score": 1,
+              "weight": 1,
+              "required": true,
+              "fingerprint": {
+                "digest": "cab91107e3fa6ff7def40c02486ab2f3c97b99544597076e18b5a65c7034cbbb",
+                "code": "80a35e792005ddbbcc225da957e7fafb8b75b281db0b0daefa390ae1332df3ea",
+                "data": "69be1695d9c568d779de0977c7e9450d6d6a1153dcbb272870556db7804f82e9",
+                "image": "005fb7969ab5bd0a8759ce0739ff6e135d49f4ef008a7aa288cca1135f25504d"
+              },
+              "scoreDigest": "9d8c6c5dd29089a5f14a621b28638d783ab0bfaf9f2edab9323eb5edad2cb0bd",
+              "reads": {
+                "files": [
+                  {
+                    "path": "package.json",
+                    "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f"
+                  },
+                  {
+                    "path": "src/app.ts",
+                    "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac"
+                  },
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "0c033d6f44f20978c2ac216ba9d4de6e0b027b8254809445ad6e8f32ccd97a1f"
+                  },
+                  {
+                    "path": "test/helpers/acme.ts",
+                    "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058"
+                  },
+                  {
+                    "path": "test/helpers/app.ts",
+                    "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.d.ts",
+                    "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.js",
+                    "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/package.json",
+                    "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a"
+                  }
+                ]
+              },
+              "durationMs": 2977
+            }
+          ],
+          "score": 1,
+          "checks": [
+            {
+              "command": "npm test",
+              "exitCode": 0,
+              "durationMs": 5027,
+              "turn": 1
+            }
+          ],
+          "finalState": {
+            "changedFiles": [
+              {
+                "path": "src/checkout.ts",
+                "status": "modified",
+                "added": 66,
+                "removed": 9
+              }
+            ],
+            "files": {
+              "diff": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/diff.patch",
+                "sha256": "cf20d2e99a8683861c358dc781c8c0db7784616c6ac3ef35884792e16720f5d5",
+                "bytes": 2934
+              },
+              "execs": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/execs.jsonl",
+                "sha256": "a3bf05050eae41f32ec41a0f0bdf992b728496c6dc8238f41187dec3700cb4ef",
+                "bytes": 1106
+              },
+              "workspace": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/workspace.tar.gz",
+                "sha256": "2e45b83b7cb9196d9da247db100cb88895b983cadbab548c76c37b6c7f161437",
+                "bytes": 70502
+              },
+              "workspaceManifest": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/workspace.json",
+                "sha256": "22c6f5dddb95e43620c882e367e1542ceaa7a9b6802c985523145cb46b3181ea",
+                "bytes": 1879
+              }
+            },
+            "artifacts": []
+          },
+          "cost": {
+            "usd": 0.302232,
+            "basis": "reported",
+            "source": "claude-code"
+          }
+        },
+        {
+          "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#2",
+          "id": "claude-code:claude-sonnet-5/starter/docker#2",
+          "cell": "claude-code:claude-sonnet-5/starter/docker",
+          "n": 2,
+          "seq": 2,
+          "startedAt": "2026-12-04T12:45:57.098Z",
+          "imageId": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+          "resources": {
+            "scope": "container",
+            "machine": {
+              "sandbox": "docker",
+              "vcpus": 2,
+              "memoryBytes": 4294967296
+            },
+            "usage": {
+              "durationMs": 52200,
+              "sampleMs": 1000,
+              "cpuSeconds": 4.032,
+              "avgCores": 0.077,
+              "peakCores": 0.434,
+              "p95Cores": 0.325,
+              "peakMemoryBytes": 320110592,
+              "cgroupPeakMemoryBytes": 323166208,
+              "throttling": {
+                "periods": 356,
+                "throttledPeriods": 0,
+                "throttledSeconds": 0
+              }
+            }
+          },
+          "env": {
+            "vars": [],
+            "secrets": [],
+            "brokered": []
+          },
+          "context": [
+            {
+              "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+              "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+            }
+          ],
+          "egress": {
+            "policy": "proxy",
+            "allowed": null,
+            "recorded": true,
+            "contacted": [
+              {
+                "host": "acme-api.invertase.workers.dev",
+                "port": 443,
+                "connections": 2,
+                "sent": 15842,
+                "received": 59815
+              },
+              {
+                "host": "api.anthropic.com",
+                "port": 443,
+                "connections": 4,
+                "sent": 1338997,
+                "received": 151212
+              }
+            ],
+            "blocked": [],
+            "expectedBlocked": [],
+            "unresolved": []
+          },
+          "servedModels": null,
+          "effort": "medium",
+          "servedEffort": null,
+          "outcome": "pass",
+          "error": null,
+          "durationMs": 57847,
+          "turns": [
+            {
+              "prompt": "Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries and structured AcmeError responses.",
+              "status": "completed",
+              "startedAt": "2026-12-04T12:46:00.701Z",
+              "durationMs": 45996,
+              "usage": {
+                "input": 18,
+                "output": 3273,
+                "cacheRead": 395252,
+                "cacheWrite": 38826,
+                "reasoning": 1240
+              },
+              "model": "claude-sonnet-5",
+              "servedModel": "claude-sonnet-5",
+              "servedEffort": null,
+              "unreported": [],
+              "error": null,
+              "reasoningMs": 18229,
+              "timeSplit": {
+                "modelMs": 39770,
+                "toolMs": 4712,
+                "waitingMs": 0,
+                "otherMs": 1514
+              },
+              "cost": {
+                "usd": 0.2088814,
+                "basis": "reported",
+                "source": "claude-code"
+              },
+              "callUsage": [
+                {
+                  "input": 2,
+                  "output": 150,
+                  "cacheRead": 27545,
+                  "cacheWrite": 0,
+                  "reasoning": 42
+                },
+                {
+                  "input": 2,
+                  "output": 252,
+                  "cacheRead": 27545,
+                  "cacheWrite": 586,
+                  "reasoning": 12
+                },
+                {
+                  "input": 2,
+                  "output": 149,
+                  "cacheRead": 28131,
+                  "cacheWrite": 5114,
+                  "reasoning": 30
+                },
+                {
+                  "input": 2,
+                  "output": 262,
+                  "cacheRead": 33245,
+                  "cacheWrite": 375,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 200,
+                  "cacheRead": 33620,
+                  "cacheWrite": 23708,
+                  "reasoning": 57
+                },
+                {
+                  "input": 2,
+                  "output": 121,
+                  "cacheRead": 57328,
+                  "cacheWrite": 916,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 1811,
+                  "cacheRead": 58244,
+                  "cacheWrite": 5603,
+                  "reasoning": 1026
+                },
+                {
+                  "input": 2,
+                  "output": 145,
+                  "cacheRead": 63847,
+                  "cacheWrite": 1900,
+                  "reasoning": 73
+                },
+                {
+                  "input": 2,
+                  "output": 183,
+                  "cacheRead": 65747,
+                  "cacheWrite": 624,
+                  "reasoning": 0
+                }
+              ],
+              "text": "All 11 tests pass. `src/checkout.ts` now:\n\n- Parses the JSON body (400 `invalid_request` on parse failure or missing/invalid `cartId`/`paymentToken`/`couponCode`)\n- Forwards the `Idempotency-Key` header to `acme.orders.create`, so Acme's own idempotency handling returns the first order on retry\n- Maps `AcmeError` to its own status/code/message via `toEnvelope()`, and anything else to 500 `internal_error`\n- Returns 201 with the order on success"
+            }
+          ],
+          "usage": {
+            "input": 18,
+            "output": 3273,
+            "cacheRead": 395252,
+            "cacheWrite": 38826,
+            "reasoning": 1240
+          },
+          "timeSplit": {
+            "modelMs": 39770,
+            "toolMs": 4712,
+            "waitingMs": 0,
+            "otherMs": 1514
+          },
+          "timings": {
+            "setupMs": 3505,
+            "agentMs": 45996,
+            "diffMs": 208,
+            "checksMs": 4208,
+            "judgeMs": 0
+          },
+          "activity": {
+            "tools": 13,
+            "llmCalls": 9,
+            "fileEdits": 1,
+            "webSearches": 0,
+            "webFetches": 0,
+            "reasoningMs": 18229,
+            "stalledTools": 0,
+            "maxToolMs": 12309
+          },
+          "judgements": [],
+          "snapshots": [
+            {
+              "name": "final",
+              "form": "dir",
+              "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/snapshots/final",
+              "bytes": 311776,
+              "files": 12,
+              "excluded": [
+                "node_modules/"
+              ],
+              "masked": [],
+              "dropped": [],
+              "skipped": null
+            }
+          ],
+          "workspace": {
+            "files": 12,
+            "bytes": 70199,
+            "excluded": [
+              "node_modules/"
+            ],
+            "masked": [],
+            "dropped": [],
+            "skipped": null
+          },
+          "grades": [
+            {
+              "grader": "succeeded:npm test",
+              "kind": "builtin",
+              "grade": 0,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "057defc3a4bd9a31bd7de8c1d2c2a7a285e6ba4c24d16e588d61886fbf22dd4c",
+                "code": "4ef851dc6833fac509cae661981159a6f521665b5452a68119f54f26fb320f31",
+                "version": 1
+              },
+              "reads": {},
+              "durationMs": 1
+            },
+            {
+              "grader": "uses-the-sdk",
+              "kind": "builtin",
+              "grade": true,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "2ab9fd43b4f55d2888e441792ce3f4b9af1421899fb343dc1f861a21d948e72b",
+                "code": "1a415db5bfad01103c2ec275e318b9dc4ccfc95661dac4b7bdf89d3d2e03f368",
+                "version": 1
+              },
+              "reads": {
+                "files": [
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "993c52076c7babaea42e3ba9ef6bd96adc47b457909209cf608a9b0427241bf1"
+                  }
+                ]
+              },
+              "durationMs": 12
+            },
+            {
+              "grader": "checkout-contract",
+              "kind": "code",
+              "grade": {
+                "exitCode": 0,
+                "output": "✔ a body that is not an object answers 400 invalid_request (3.124583ms)\n✔ an Acme error with no case of its own keeps its status and code (812.453042ms)\n✔ a retry of a declined payment is declined again and creates no order (573.801042ms)\n✔ an unreachable Acme answers 500 internal_error without leaking the cause (189.829208ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1659.844001\n"
+              },
+              "score": 1,
+              "weight": 1,
+              "required": true,
+              "fingerprint": {
+                "digest": "cab91107e3fa6ff7def40c02486ab2f3c97b99544597076e18b5a65c7034cbbb",
+                "code": "80a35e792005ddbbcc225da957e7fafb8b75b281db0b0daefa390ae1332df3ea",
+                "data": "69be1695d9c568d779de0977c7e9450d6d6a1153dcbb272870556db7804f82e9",
+                "image": "005fb7969ab5bd0a8759ce0739ff6e135d49f4ef008a7aa288cca1135f25504d"
+              },
+              "scoreDigest": "9d8c6c5dd29089a5f14a621b28638d783ab0bfaf9f2edab9323eb5edad2cb0bd",
+              "reads": {
+                "files": [
+                  {
+                    "path": "package.json",
+                    "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f"
+                  },
+                  {
+                    "path": "src/app.ts",
+                    "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac"
+                  },
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "993c52076c7babaea42e3ba9ef6bd96adc47b457909209cf608a9b0427241bf1"
+                  },
+                  {
+                    "path": "test/helpers/acme.ts",
+                    "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058"
+                  },
+                  {
+                    "path": "test/helpers/app.ts",
+                    "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.d.ts",
+                    "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.js",
+                    "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/package.json",
+                    "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a"
+                  }
+                ]
+              },
+              "durationMs": 2960
+            }
+          ],
+          "score": 1,
+          "checks": [
+            {
+              "command": "npm test",
+              "exitCode": 0,
+              "durationMs": 4208,
+              "turn": 1
+            }
+          ],
+          "finalState": {
+            "changedFiles": [
+              {
+                "path": "src/checkout.ts",
+                "status": "modified",
+                "added": 46,
+                "removed": 9
+              }
+            ],
+            "files": {
+              "diff": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/diff.patch",
+                "sha256": "8b51c1714dc04d51e9999390472af18949a00e6a83401e23a4a49ece51d39677",
+                "bytes": 2164
+              },
+              "execs": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/execs.jsonl",
+                "sha256": "9006deda3a78109606cf4dbbaea0ba5a23a3f1d51dc532dccbbe26b78882565d",
+                "bytes": 1105
+              },
+              "workspace": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/workspace.tar.gz",
+                "sha256": "80c095f47497e688c916e1622a1216402b5ceb16732a30b984cbf5bfe676f8e5",
+                "bytes": 70199
+              },
+              "workspaceManifest": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/workspace.json",
+                "sha256": "ea060d0a8723d2ec14fe006ce04ac2dc326f0fda5272c3b9c965fc0c3001838b",
+                "bytes": 1879
+              }
+            },
+            "artifacts": []
+          },
+          "cost": {
+            "usd": 0.208881,
+            "basis": "reported",
+            "source": "claude-code"
+          }
+        },
+        {
+          "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#3",
+          "id": "claude-code:claude-sonnet-5/starter/docker#3",
+          "cell": "claude-code:claude-sonnet-5/starter/docker",
+          "n": 3,
+          "seq": 3,
+          "startedAt": "2026-12-04T12:45:57.100Z",
+          "imageId": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+          "resources": {
+            "scope": "container",
+            "machine": {
+              "sandbox": "docker",
+              "vcpus": 2,
+              "memoryBytes": 4294967296
+            },
+            "usage": {
+              "durationMs": 46170,
+              "sampleMs": 1000,
+              "cpuSeconds": 4.298,
+              "avgCores": 0.093,
+              "peakCores": 0.432,
+              "p95Cores": 0.34,
+              "peakMemoryBytes": 322981888,
+              "cgroupPeakMemoryBytes": 326344704,
+              "throttling": {
+                "periods": 344,
+                "throttledPeriods": 0,
+                "throttledSeconds": 0
+              }
+            }
+          },
+          "env": {
+            "vars": [],
+            "secrets": [],
+            "brokered": []
+          },
+          "context": [
+            {
+              "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+              "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+            }
+          ],
+          "egress": {
+            "policy": "proxy",
+            "allowed": null,
+            "recorded": true,
+            "contacted": [
+              {
+                "host": "acme-api.invertase.workers.dev",
+                "port": 443,
+                "connections": 2,
+                "sent": 15842,
+                "received": 59788
+              },
+              {
+                "host": "api.anthropic.com",
+                "port": 443,
+                "connections": 4,
+                "sent": 1952069,
+                "received": 151268
+              }
+            ],
+            "blocked": [],
+            "expectedBlocked": [],
+            "unresolved": []
+          },
+          "servedModels": null,
+          "effort": "medium",
+          "servedEffort": null,
+          "outcome": "pass",
+          "error": null,
+          "durationMs": 51782,
+          "turns": [
+            {
+              "prompt": "Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries and structured AcmeError responses.",
+              "status": "completed",
+              "startedAt": "2026-12-04T12:46:00.894Z",
+              "durationMs": 38286,
+              "usage": {
+                "input": 18,
+                "output": 2766,
+                "cacheRead": 543712,
+                "cacheWrite": 62766,
+                "reasoning": 466
+              },
+              "model": "claude-sonnet-5",
+              "servedModel": "claude-sonnet-5",
+              "servedEffort": null,
+              "unreported": [],
+              "error": null,
+              "reasoningMs": 8727,
+              "timeSplit": {
+                "modelMs": 30756,
+                "toolMs": 6158,
+                "waitingMs": 0,
+                "otherMs": 1372
+              },
+              "cost": {
+                "usd": 0.2933534,
+                "basis": "reported",
+                "source": "claude-code"
+              },
+              "callUsage": [
+                {
+                  "input": 2,
+                  "output": 128,
+                  "cacheRead": 27545,
+                  "cacheWrite": 0,
+                  "reasoning": 28
+                },
+                {
+                  "input": 2,
+                  "output": 168,
+                  "cacheRead": 27545,
+                  "cacheWrite": 546,
+                  "reasoning": 27
+                },
+                {
+                  "input": 2,
+                  "output": 456,
+                  "cacheRead": 28091,
+                  "cacheWrite": 1354,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 256,
+                  "cacheRead": 29445,
+                  "cacheWrite": 51947,
+                  "reasoning": 54
+                },
+                {
+                  "input": 2,
+                  "output": 166,
+                  "cacheRead": 81392,
+                  "cacheWrite": 2684,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 172,
+                  "cacheRead": 84076,
+                  "cacheWrite": 3359,
+                  "reasoning": 50
+                },
+                {
+                  "input": 2,
+                  "output": 1198,
+                  "cacheRead": 87435,
+                  "cacheWrite": 1001,
+                  "reasoning": 307
+                },
+                {
+                  "input": 2,
+                  "output": 85,
+                  "cacheRead": 88436,
+                  "cacheWrite": 1311,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 137,
+                  "cacheRead": 89747,
+                  "cacheWrite": 564,
+                  "reasoning": 0
+                }
+              ],
+              "text": "All 11 tests pass. `src/checkout.ts` now validates the request body, calls `@acme/sdk`'s `orders.create` with the `Idempotency-Key` header passed through for idempotent retries, returns 201 with the order on success, and maps any `AcmeError` to its own status/code envelope (falling back to 500 `internal_error` for anything else, e.g. `AcmeConnectionError`)."
+            }
+          ],
+          "usage": {
+            "input": 18,
+            "output": 2766,
+            "cacheRead": 543712,
+            "cacheWrite": 62766,
+            "reasoning": 466
+          },
+          "timeSplit": {
+            "modelMs": 30756,
+            "toolMs": 6158,
+            "waitingMs": 0,
+            "otherMs": 1372
+          },
+          "timings": {
+            "setupMs": 3724,
+            "agentMs": 38285,
+            "diffMs": 178,
+            "checksMs": 5682,
+            "judgeMs": 0
+          },
+          "activity": {
+            "tools": 14,
+            "llmCalls": 9,
+            "fileEdits": 1,
+            "webSearches": 0,
+            "webFetches": 0,
+            "reasoningMs": 8727,
+            "stalledTools": 0,
+            "maxToolMs": 5266
+          },
+          "judgements": [],
+          "snapshots": [
+            {
+              "name": "final",
+              "form": "dir",
+              "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/snapshots/final",
+              "bytes": 311598,
+              "files": 12,
+              "excluded": [
+                "node_modules/"
+              ],
+              "masked": [],
+              "dropped": [],
+              "skipped": null
+            }
+          ],
+          "workspace": {
+            "files": 12,
+            "bytes": 70156,
+            "excluded": [
+              "node_modules/"
+            ],
+            "masked": [],
+            "dropped": [],
+            "skipped": null
+          },
+          "grades": [
+            {
+              "grader": "succeeded:npm test",
+              "kind": "builtin",
+              "grade": 0,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "057defc3a4bd9a31bd7de8c1d2c2a7a285e6ba4c24d16e588d61886fbf22dd4c",
+                "code": "4ef851dc6833fac509cae661981159a6f521665b5452a68119f54f26fb320f31",
+                "version": 1
+              },
+              "reads": {},
+              "durationMs": 1
+            },
+            {
+              "grader": "uses-the-sdk",
+              "kind": "builtin",
+              "grade": true,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "2ab9fd43b4f55d2888e441792ce3f4b9af1421899fb343dc1f861a21d948e72b",
+                "code": "1a415db5bfad01103c2ec275e318b9dc4ccfc95661dac4b7bdf89d3d2e03f368",
+                "version": 1
+              },
+              "reads": {
+                "files": [
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "2ba983f212c03083b73c3929d9f52fd3b97ee19bee5f724e98dd21ae5363f761"
+                  }
+                ]
+              },
+              "durationMs": 2
+            },
+            {
+              "grader": "checkout-contract",
+              "kind": "code",
+              "grade": {
+                "exitCode": 0,
+                "output": "✔ a body that is not an object answers 400 invalid_request (3.1025ms)\n✔ an Acme error with no case of its own keeps its status and code (699.472917ms)\n✔ a retry of a declined payment is declined again and creates no order (573.090458ms)\n✔ an unreachable Acme answers 500 internal_error without leaking the cause (273.115083ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1632.104876\n"
+              },
+              "score": 1,
+              "weight": 1,
+              "required": true,
+              "fingerprint": {
+                "digest": "cab91107e3fa6ff7def40c02486ab2f3c97b99544597076e18b5a65c7034cbbb",
+                "code": "80a35e792005ddbbcc225da957e7fafb8b75b281db0b0daefa390ae1332df3ea",
+                "data": "69be1695d9c568d779de0977c7e9450d6d6a1153dcbb272870556db7804f82e9",
+                "image": "005fb7969ab5bd0a8759ce0739ff6e135d49f4ef008a7aa288cca1135f25504d"
+              },
+              "scoreDigest": "9d8c6c5dd29089a5f14a621b28638d783ab0bfaf9f2edab9323eb5edad2cb0bd",
+              "reads": {
+                "files": [
+                  {
+                    "path": "package.json",
+                    "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f"
+                  },
+                  {
+                    "path": "src/app.ts",
+                    "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac"
+                  },
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "2ba983f212c03083b73c3929d9f52fd3b97ee19bee5f724e98dd21ae5363f761"
+                  },
+                  {
+                    "path": "test/helpers/acme.ts",
+                    "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058"
+                  },
+                  {
+                    "path": "test/helpers/app.ts",
+                    "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.d.ts",
+                    "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.js",
+                    "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/package.json",
+                    "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a"
+                  }
+                ]
+              },
+              "durationMs": 2990
+            }
+          ],
+          "score": 1,
+          "checks": [
+            {
+              "command": "npm test",
+              "exitCode": 0,
+              "durationMs": 5682,
+              "turn": 1
+            }
+          ],
+          "finalState": {
+            "changedFiles": [
+              {
+                "path": "src/checkout.ts",
+                "status": "modified",
+                "added": 45,
+                "removed": 9
+              }
+            ],
+            "files": {
+              "diff": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/diff.patch",
+                "sha256": "6892b859c49339f12b48b0abce40f506f16eb4d27d4ca73bd6b5b0a037a0595b",
+                "bytes": 1985
+              },
+              "execs": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/execs.jsonl",
+                "sha256": "aa7af91ba5b1e7d8a38a792e04475b6376c05e48cc098291e7399f5375bb0f7e",
+                "bytes": 1111
+              },
+              "workspace": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/workspace.tar.gz",
+                "sha256": "7d4caea8fcdae263d2a28513cd40bdf60fc0a5c5ebd0d2723aedf204c086b482",
+                "bytes": 70156
+              },
+              "workspaceManifest": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/workspace.json",
+                "sha256": "4450aae119780f2b7f7fb508ff1368a2ad48371eab85c0e372b90eb0abc38a9f",
+                "bytes": 1879
+              }
+            },
+            "artifacts": []
+          },
+          "cost": {
+            "usd": 0.293353,
+            "basis": "reported",
+            "source": "claude-code"
+          }
+        },
+        {
+          "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#4",
+          "id": "claude-code:claude-sonnet-5/starter/docker#4",
+          "cell": "claude-code:claude-sonnet-5/starter/docker",
+          "n": 4,
+          "seq": 4,
+          "startedAt": "2026-12-04T12:45:57.102Z",
+          "imageId": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+          "resources": {
+            "scope": "container",
+            "machine": {
+              "sandbox": "docker",
+              "vcpus": 2,
+              "memoryBytes": 4294967296
+            },
+            "usage": {
+              "durationMs": 62510,
+              "sampleMs": 1000,
+              "cpuSeconds": 4.265,
+              "avgCores": 0.068,
+              "peakCores": 0.531,
+              "p95Cores": 0.324,
+              "peakMemoryBytes": 326230016,
+              "cgroupPeakMemoryBytes": 329129984,
+              "throttling": {
+                "periods": 417,
+                "throttledPeriods": 0,
+                "throttledSeconds": 0
+              }
+            }
+          },
+          "env": {
+            "vars": [],
+            "secrets": [],
+            "brokered": []
+          },
+          "context": [
+            {
+              "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+              "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+            }
+          ],
+          "egress": {
+            "policy": "proxy",
+            "allowed": null,
+            "recorded": true,
+            "contacted": [
+              {
+                "host": "acme-api.invertase.workers.dev",
+                "port": 443,
+                "connections": 2,
+                "sent": 16349,
+                "received": 59830
+              },
+              {
+                "host": "api.anthropic.com",
+                "port": 443,
+                "connections": 4,
+                "sent": 1530000,
+                "received": 181574
+              }
+            ],
+            "blocked": [],
+            "expectedBlocked": [],
+            "unresolved": []
+          },
+          "servedModels": null,
+          "effort": "medium",
+          "servedEffort": null,
+          "outcome": "pass",
+          "error": null,
+          "durationMs": 68209,
+          "turns": [
+            {
+              "prompt": "Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries and structured AcmeError responses.",
+              "status": "completed",
+              "startedAt": "2026-12-04T12:46:00.730Z",
+              "durationMs": 55532,
+              "usage": {
+                "input": 20,
+                "output": 4306,
+                "cacheRead": 468267,
+                "cacheWrite": 40857,
+                "reasoning": 1572
+              },
+              "model": "claude-sonnet-5",
+              "servedModel": "claude-sonnet-5",
+              "servedEffort": null,
+              "unreported": [],
+              "error": null,
+              "reasoningMs": 18782,
+              "timeSplit": {
+                "modelMs": 46763,
+                "toolMs": 7226,
+                "waitingMs": 0,
+                "otherMs": 1543
+              },
+              "cost": {
+                "usd": 0.2388959,
+                "basis": "reported",
+                "source": "claude-code"
+              },
+              "callUsage": [
+                {
+                  "input": 2,
+                  "output": 177,
+                  "cacheRead": 27545,
+                  "cacheWrite": 0,
+                  "reasoning": 55
+                },
+                {
+                  "input": 2,
+                  "output": 475,
+                  "cacheRead": 27545,
+                  "cacheWrite": 858,
+                  "reasoning": 49
+                },
+                {
+                  "input": 2,
+                  "output": 123,
+                  "cacheRead": 28403,
+                  "cacheWrite": 6458,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 143,
+                  "cacheRead": 34861,
+                  "cacheWrite": 248,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 183,
+                  "cacheRead": 35109,
+                  "cacheWrite": 22623,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 121,
+                  "cacheRead": 57732,
+                  "cacheWrite": 352,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 1564,
+                  "cacheRead": 58084,
+                  "cacheWrite": 6738,
+                  "reasoning": 1468
+                },
+                {
+                  "input": 2,
+                  "output": 1131,
+                  "cacheRead": 64822,
+                  "cacheWrite": 1651,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 152,
+                  "cacheRead": 66473,
+                  "cacheWrite": 1220,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 237,
+                  "cacheRead": 67693,
+                  "cacheWrite": 709,
+                  "reasoning": 0
+                }
+              ],
+              "text": "All 11 tests pass. `src/checkout.ts` now:\n\n- Validates the body (JSON parse, `cartId`/`paymentToken` required, `couponCode` type-checked) → 400 `invalid_request`.\n- Calls `acme.orders.create`, always passing an idempotency key (the client's `Idempotency-Key` header, or a generated UUID) so retries can never double-place an order.\n- Retries only transient failures (`AcmeConnectionError`, or `AcmeError` with `rate_limited`) with exponential backoff, up to 3 attempts.\n- Maps `AcmeError` to its own status/envelope via `toEnvelope()`, and anything else to 500 `internal_error`."
+            }
+          ],
+          "usage": {
+            "input": 20,
+            "output": 4306,
+            "cacheRead": 468267,
+            "cacheWrite": 40857,
+            "reasoning": 1572
+          },
+          "timeSplit": {
+            "modelMs": 46763,
+            "toolMs": 7226,
+            "waitingMs": 0,
+            "otherMs": 1543
+          },
+          "timings": {
+            "setupMs": 3541,
+            "agentMs": 55531,
+            "diffMs": 208,
+            "checksMs": 5019,
+            "judgeMs": 0
+          },
+          "activity": {
+            "tools": 15,
+            "llmCalls": 10,
+            "fileEdits": 1,
+            "webSearches": 0,
+            "webFetches": 0,
+            "reasoningMs": 18782,
+            "stalledTools": 0,
+            "maxToolMs": 16096
+          },
+          "judgements": [],
+          "snapshots": [
+            {
+              "name": "final",
+              "form": "dir",
+              "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/snapshots/final",
+              "bytes": 312505,
+              "files": 12,
+              "excluded": [
+                "node_modules/"
+              ],
+              "masked": [],
+              "dropped": [],
+              "skipped": null
+            }
+          ],
+          "workspace": {
+            "files": 12,
+            "bytes": 70458,
+            "excluded": [
+              "node_modules/"
+            ],
+            "masked": [],
+            "dropped": [],
+            "skipped": null
+          },
+          "grades": [
+            {
+              "grader": "succeeded:npm test",
+              "kind": "builtin",
+              "grade": 0,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "057defc3a4bd9a31bd7de8c1d2c2a7a285e6ba4c24d16e588d61886fbf22dd4c",
+                "code": "4ef851dc6833fac509cae661981159a6f521665b5452a68119f54f26fb320f31",
+                "version": 1
+              },
+              "reads": {},
+              "durationMs": 1
+            },
+            {
+              "grader": "uses-the-sdk",
+              "kind": "builtin",
+              "grade": true,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "2ab9fd43b4f55d2888e441792ce3f4b9af1421899fb343dc1f861a21d948e72b",
+                "code": "1a415db5bfad01103c2ec275e318b9dc4ccfc95661dac4b7bdf89d3d2e03f368",
+                "version": 1
+              },
+              "reads": {
+                "files": [
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "b37e29fde1770d5e6940fbe0acccdcd9ef13dde423934467195396361ed299ec"
+                  }
+                ]
+              },
+              "durationMs": 3
+            },
+            {
+              "grader": "checkout-contract",
+              "kind": "code",
+              "grade": {
+                "exitCode": 0,
+                "output": "✔ a body that is not an object answers 400 invalid_request (3.2115ms)\n✔ an Acme error with no case of its own keeps its status and code (690.454166ms)\n✔ a retry of a declined payment is declined again and creates no order (473.120876ms)\n✔ an unreachable Acme answers 500 internal_error without leaking the cause (555.909292ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1806.906417\n"
+              },
+              "score": 1,
+              "weight": 1,
+              "required": true,
+              "fingerprint": {
+                "digest": "cab91107e3fa6ff7def40c02486ab2f3c97b99544597076e18b5a65c7034cbbb",
+                "code": "80a35e792005ddbbcc225da957e7fafb8b75b281db0b0daefa390ae1332df3ea",
+                "data": "69be1695d9c568d779de0977c7e9450d6d6a1153dcbb272870556db7804f82e9",
+                "image": "005fb7969ab5bd0a8759ce0739ff6e135d49f4ef008a7aa288cca1135f25504d"
+              },
+              "scoreDigest": "9d8c6c5dd29089a5f14a621b28638d783ab0bfaf9f2edab9323eb5edad2cb0bd",
+              "reads": {
+                "files": [
+                  {
+                    "path": "package.json",
+                    "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f"
+                  },
+                  {
+                    "path": "src/app.ts",
+                    "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac"
+                  },
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "b37e29fde1770d5e6940fbe0acccdcd9ef13dde423934467195396361ed299ec"
+                  },
+                  {
+                    "path": "test/helpers/acme.ts",
+                    "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058"
+                  },
+                  {
+                    "path": "test/helpers/app.ts",
+                    "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.d.ts",
+                    "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.js",
+                    "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/package.json",
+                    "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a"
+                  }
+                ]
+              },
+              "durationMs": 3121
+            }
+          ],
+          "score": 1,
+          "checks": [
+            {
+              "command": "npm test",
+              "exitCode": 0,
+              "durationMs": 5019,
+              "turn": 1
+            }
+          ],
+          "finalState": {
+            "changedFiles": [
+              {
+                "path": "src/checkout.ts",
+                "status": "modified",
+                "added": 65,
+                "removed": 9
+              }
+            ],
+            "files": {
+              "diff": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/diff.patch",
+                "sha256": "0752ec6cdf443828645c0c8ae210e12116521b65283690fd5e83a8a02deb1789",
+                "bytes": 2838
+              },
+              "execs": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/execs.jsonl",
+                "sha256": "50827104e125b35b8cc20c2f3d33b015d52b1b784ee3a945677dd1626f10b5a3",
+                "bytes": 1103
+              },
+              "workspace": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/workspace.tar.gz",
+                "sha256": "42f1f38ee6846ced1d1eaa88cf6d265bbc61d4f03ca67be160abb5ec0fa06fdf",
+                "bytes": 70458
+              },
+              "workspaceManifest": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/workspace.json",
+                "sha256": "6fd29aea4343b4d56a193552cb35178735239e3b3aed3de879c3a840aa3d6e8f",
+                "bytes": 1879
+              }
+            },
+            "artifacts": []
+          },
+          "cost": {
+            "usd": 0.238896,
+            "basis": "reported",
+            "source": "claude-code"
+          }
+        },
+        {
+          "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#5",
+          "id": "claude-code:claude-sonnet-5/starter/docker#5",
+          "cell": "claude-code:claude-sonnet-5/starter/docker",
+          "n": 5,
+          "seq": 5,
+          "startedAt": "2026-12-04T12:45:57.103Z",
+          "imageId": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+          "resources": {
+            "scope": "container",
+            "machine": {
+              "sandbox": "docker",
+              "vcpus": 2,
+              "memoryBytes": 4294967296
+            },
+            "usage": {
+              "durationMs": 51930,
+              "sampleMs": 1000,
+              "cpuSeconds": 3.911,
+              "avgCores": 0.075,
+              "peakCores": 0.469,
+              "p95Cores": 0.33,
+              "peakMemoryBytes": 317005824,
+              "cgroupPeakMemoryBytes": 319373312,
+              "throttling": {
+                "periods": 340,
+                "throttledPeriods": 0,
+                "throttledSeconds": 0
+              }
+            }
+          },
+          "env": {
+            "vars": [],
+            "secrets": [],
+            "brokered": []
+          },
+          "context": [
+            {
+              "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+              "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+            }
+          ],
+          "egress": {
+            "policy": "proxy",
+            "allowed": null,
+            "recorded": true,
+            "contacted": [
+              {
+                "host": "acme-api.invertase.workers.dev",
+                "port": 443,
+                "connections": 2,
+                "sent": 16252,
+                "received": 59853
+              },
+              {
+                "host": "api.anthropic.com",
+                "port": 443,
+                "connections": 4,
+                "sent": 1127671,
+                "received": 154330
+              }
+            ],
+            "blocked": [],
+            "expectedBlocked": [],
+            "unresolved": []
+          },
+          "servedModels": null,
+          "effort": "medium",
+          "servedEffort": null,
+          "outcome": "pass",
+          "error": null,
+          "durationMs": 57747,
+          "turns": [
+            {
+              "prompt": "Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries and structured AcmeError responses.",
+              "status": "completed",
+              "startedAt": "2026-12-04T12:46:00.900Z",
+              "durationMs": 45195,
+              "usage": {
+                "input": 14,
+                "output": 3603,
+                "cacheRead": 327343,
+                "cacheWrite": 38740,
+                "reasoning": 1456
+              },
+              "model": "claude-sonnet-5",
+              "servedModel": "claude-sonnet-5",
+              "servedEffort": null,
+              "unreported": [],
+              "error": null,
+              "reasoningMs": 17619,
+              "timeSplit": {
+                "modelMs": 38346,
+                "toolMs": 5486,
+                "waitingMs": 0,
+                "otherMs": 1363
+              },
+              "cost": {
+                "usd": 0.1983766,
+                "basis": "reported",
+                "source": "claude-code"
+              },
+              "callUsage": [
+                {
+                  "input": 2,
+                  "output": 231,
+                  "cacheRead": 27545,
+                  "cacheWrite": 0,
+                  "reasoning": 116
+                },
+                {
+                  "input": 2,
+                  "output": 490,
+                  "cacheRead": 27545,
+                  "cacheWrite": 828,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 196,
+                  "cacheRead": 28373,
+                  "cacheWrite": 28576,
+                  "reasoning": 56
+                },
+                {
+                  "input": 2,
+                  "output": 121,
+                  "cacheRead": 56949,
+                  "cacheWrite": 855,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 2224,
+                  "cacheRead": 57804,
+                  "cacheWrite": 5603,
+                  "reasoning": 1284
+                },
+                {
+                  "input": 2,
+                  "output": 85,
+                  "cacheRead": 63407,
+                  "cacheWrite": 2313,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 256,
+                  "cacheRead": 65720,
+                  "cacheWrite": 565,
+                  "reasoning": 0
+                }
+              ],
+              "text": "All 11 tests pass.\n\nImplemented `POST /api/checkout` in `src/checkout.ts`:\n- Validates the JSON body, requiring `cartId` and `paymentToken` strings → 400 `invalid_request`.\n- Calls `acme.orders.create()`, forwarding `couponCode` and an `idempotencyKey` (the client's `Idempotency-Key` header, or a generated UUID reused across internal retries so a connection failure never double-places an order).\n- Retries up to 3 times with linear backoff only on `AcmeConnectionError` (transient network failures); `AcmeError` is returned immediately via `err.toEnvelope()` with its own status.\n- Any other failure, or exhausted retries, falls back to 500 `internal_error`."
+            }
+          ],
+          "usage": {
+            "input": 14,
+            "output": 3603,
+            "cacheRead": 327343,
+            "cacheWrite": 38740,
+            "reasoning": 1456
+          },
+          "timeSplit": {
+            "modelMs": 38346,
+            "toolMs": 5486,
+            "waitingMs": 0,
+            "otherMs": 1363
+          },
+          "timings": {
+            "setupMs": 3703,
+            "agentMs": 45195,
+            "diffMs": 204,
+            "checksMs": 4742,
+            "judgeMs": 0
+          },
+          "activity": {
+            "tools": 11,
+            "llmCalls": 7,
+            "fileEdits": 1,
+            "webSearches": 0,
+            "webFetches": 0,
+            "reasoningMs": 17619,
+            "stalledTools": 0,
+            "maxToolMs": 14084
+          },
+          "judgements": [],
+          "snapshots": [
+            {
+              "name": "final",
+              "form": "dir",
+              "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/snapshots/final",
+              "bytes": 312144,
+              "files": 12,
+              "excluded": [
+                "node_modules/"
+              ],
+              "masked": [],
+              "dropped": [],
+              "skipped": null
+            }
+          ],
+          "workspace": {
+            "files": 12,
+            "bytes": 70383,
+            "excluded": [
+              "node_modules/"
+            ],
+            "masked": [],
+            "dropped": [],
+            "skipped": null
+          },
+          "grades": [
+            {
+              "grader": "succeeded:npm test",
+              "kind": "builtin",
+              "grade": 0,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "057defc3a4bd9a31bd7de8c1d2c2a7a285e6ba4c24d16e588d61886fbf22dd4c",
+                "code": "4ef851dc6833fac509cae661981159a6f521665b5452a68119f54f26fb320f31",
+                "version": 1
+              },
+              "reads": {},
+              "durationMs": 1
+            },
+            {
+              "grader": "uses-the-sdk",
+              "kind": "builtin",
+              "grade": true,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "2ab9fd43b4f55d2888e441792ce3f4b9af1421899fb343dc1f861a21d948e72b",
+                "code": "1a415db5bfad01103c2ec275e318b9dc4ccfc95661dac4b7bdf89d3d2e03f368",
+                "version": 1
+              },
+              "reads": {
+                "files": [
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "85b385801078bb28c16fededbf7aea13c446ef38ab4ce13f170638a5475fb684"
+                  }
+                ]
+              },
+              "durationMs": 1
+            },
+            {
+              "grader": "checkout-contract",
+              "kind": "code",
+              "grade": {
+                "exitCode": 0,
+                "output": "✔ a body that is not an object answers 400 invalid_request (3.107541ms)\n✔ an Acme error with no case of its own keeps its status and code (668.522417ms)\n✔ a retry of a declined payment is declined again and creates no order (478.637167ms)\n✔ an unreachable Acme answers 500 internal_error without leaking the cause (500.631084ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1733.268959\n"
+              },
+              "score": 1,
+              "weight": 1,
+              "required": true,
+              "fingerprint": {
+                "digest": "cab91107e3fa6ff7def40c02486ab2f3c97b99544597076e18b5a65c7034cbbb",
+                "code": "80a35e792005ddbbcc225da957e7fafb8b75b281db0b0daefa390ae1332df3ea",
+                "data": "69be1695d9c568d779de0977c7e9450d6d6a1153dcbb272870556db7804f82e9",
+                "image": "005fb7969ab5bd0a8759ce0739ff6e135d49f4ef008a7aa288cca1135f25504d"
+              },
+              "scoreDigest": "9d8c6c5dd29089a5f14a621b28638d783ab0bfaf9f2edab9323eb5edad2cb0bd",
+              "reads": {
+                "files": [
+                  {
+                    "path": "package.json",
+                    "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f"
+                  },
+                  {
+                    "path": "src/app.ts",
+                    "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac"
+                  },
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "85b385801078bb28c16fededbf7aea13c446ef38ab4ce13f170638a5475fb684"
+                  },
+                  {
+                    "path": "test/helpers/acme.ts",
+                    "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058"
+                  },
+                  {
+                    "path": "test/helpers/app.ts",
+                    "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.d.ts",
+                    "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.js",
+                    "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/package.json",
+                    "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a"
+                  }
+                ]
+              },
+              "durationMs": 3085
+            }
+          ],
+          "score": 1,
+          "checks": [
+            {
+              "command": "npm test",
+              "exitCode": 0,
+              "durationMs": 4742,
+              "turn": 1
+            }
+          ],
+          "finalState": {
+            "changedFiles": [
+              {
+                "path": "src/checkout.ts",
+                "status": "modified",
+                "added": 63,
+                "removed": 9
+              }
+            ],
+            "files": {
+              "diff": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/diff.patch",
+                "sha256": "578468c35a114ca98a2fe5e7e69c689a4d702507c84e300fea703afd4ca35f12",
+                "bytes": 2549
+              },
+              "execs": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/execs.jsonl",
+                "sha256": "2ea89f891ebb3cbdab461b0b6ed8ebe6777a9700062856beccfe25f9eed9d6e1",
+                "bytes": 1107
+              },
+              "workspace": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/workspace.tar.gz",
+                "sha256": "e7df6bc7d70b999f59d8b1f66d6c59f34f669b25aca258d8e2e9ef8b9167f71b",
+                "bytes": 70383
+              },
+              "workspaceManifest": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/workspace.json",
+                "sha256": "0d199e36ac925e9ffc2ed9b7ede5c098ffeb9bbf727223fbc2c9fbb1f5e33ad3",
+                "bytes": 1879
+              }
+            },
+            "artifacts": []
+          },
+          "cost": {
+            "usd": 0.198377,
+            "basis": "reported",
+            "source": "claude-code"
+          }
+        },
+        {
+          "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#6",
+          "id": "claude-code:claude-sonnet-5/starter/docker#6",
+          "cell": "claude-code:claude-sonnet-5/starter/docker",
+          "n": 6,
+          "seq": 6,
+          "startedAt": "2026-12-04T12:45:57.105Z",
+          "imageId": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+          "resources": {
+            "scope": "container",
+            "machine": {
+              "sandbox": "docker",
+              "vcpus": 2,
+              "memoryBytes": 4294967296
+            },
+            "usage": {
+              "durationMs": 72280,
+              "sampleMs": 1000,
+              "cpuSeconds": 4.334,
+              "avgCores": 0.06,
+              "peakCores": 0.474,
+              "p95Cores": 0.302,
+              "peakMemoryBytes": 328507392,
+              "cgroupPeakMemoryBytes": 330547200,
+              "throttling": {
+                "periods": 389,
+                "throttledPeriods": 0,
+                "throttledSeconds": 0
+              }
+            }
+          },
+          "env": {
+            "vars": [],
+            "secrets": [],
+            "brokered": []
+          },
+          "context": [
+            {
+              "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+              "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+            }
+          ],
+          "egress": {
+            "policy": "proxy",
+            "allowed": null,
+            "recorded": true,
+            "contacted": [
+              {
+                "host": "acme-api.invertase.workers.dev",
+                "port": 443,
+                "connections": 2,
+                "sent": 16348,
+                "received": 59765
+              },
+              {
+                "host": "api.anthropic.com",
+                "port": 443,
+                "connections": 4,
+                "sent": 1350598,
+                "received": 188955
+              }
+            ],
+            "blocked": [],
+            "expectedBlocked": [],
+            "unresolved": []
+          },
+          "servedModels": null,
+          "effort": "medium",
+          "servedEffort": null,
+          "outcome": "pass",
+          "error": null,
+          "durationMs": 78200,
+          "turns": [
+            {
+              "prompt": "Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries and structured AcmeError responses.",
+              "status": "completed",
+              "startedAt": "2026-12-04T12:46:00.934Z",
+              "durationMs": 64667,
+              "usage": {
+                "input": 18,
+                "output": 5561,
+                "cacheRead": 399620,
+                "cacheWrite": 40755,
+                "reasoning": 3063
+              },
+              "model": "claude-sonnet-5",
+              "servedModel": "claude-sonnet-5",
+              "servedEffort": null,
+              "unreported": [],
+              "error": null,
+              "reasoningMs": 32839,
+              "timeSplit": {
+                "modelMs": 58053,
+                "toolMs": 5303,
+                "waitingMs": 0,
+                "otherMs": 1311
+              },
+              "cost": {
+                "usd": 0.2374575,
+                "basis": "reported",
+                "source": "claude-code"
+              },
+              "callUsage": [
+                {
+                  "input": 2,
+                  "output": 123,
+                  "cacheRead": 27545,
+                  "cacheWrite": 0,
+                  "reasoning": 32
+                },
+                {
+                  "input": 2,
+                  "output": 476,
+                  "cacheRead": 27545,
+                  "cacheWrite": 659,
+                  "reasoning": 50
+                },
+                {
+                  "input": 2,
+                  "output": 93,
+                  "cacheRead": 28204,
+                  "cacheWrite": 6459,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 143,
+                  "cacheRead": 34663,
+                  "cacheWrite": 218,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 180,
+                  "cacheRead": 34881,
+                  "cacheWrite": 22623,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 121,
+                  "cacheRead": 57504,
+                  "cacheWrite": 464,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 4080,
+                  "cacheRead": 57968,
+                  "cacheWrite": 5603,
+                  "reasoning": 2981
+                },
+                {
+                  "input": 2,
+                  "output": 81,
+                  "cacheRead": 63571,
+                  "cacheWrite": 4168,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 264,
+                  "cacheRead": 67739,
+                  "cacheWrite": 561,
+                  "reasoning": 0
+                }
+              ],
+              "text": "All 11 tests pass.\n\nImplemented `POST /api/checkout` in `src/checkout.ts`:\n- Validates the body is JSON with a `cartId` and `paymentToken` string, returning `400 invalid_request` otherwise.\n- Calls `acme.orders.create` with the client's `Idempotency-Key` header, or a generated UUID if absent — so even our own internal retries never double-place an order.\n- Retries up to 3 attempts (with a small linear backoff) on `AcmeConnectionError` or an `AcmeError` with code `rate_limited`, since those are the transient cases the idempotency key makes safe to retry.\n- Any other `AcmeError` is converted straight to its `toEnvelope()` body and `status`; anything else falls back to `500 internal_error`."
+            }
+          ],
+          "usage": {
+            "input": 18,
+            "output": 5561,
+            "cacheRead": 399620,
+            "cacheWrite": 40755,
+            "reasoning": 3063
+          },
+          "timeSplit": {
+            "modelMs": 58053,
+            "toolMs": 5303,
+            "waitingMs": 0,
+            "otherMs": 1311
+          },
+          "timings": {
+            "setupMs": 3767,
+            "agentMs": 64667,
+            "diffMs": 166,
+            "checksMs": 5447,
+            "judgeMs": 0
+          },
+          "activity": {
+            "tools": 14,
+            "llmCalls": 9,
+            "fileEdits": 1,
+            "webSearches": 0,
+            "webFetches": 0,
+            "reasoningMs": 32839,
+            "stalledTools": 0,
+            "maxToolMs": 29652
+          },
+          "judgements": [],
+          "snapshots": [
+            {
+              "name": "final",
+              "form": "dir",
+              "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/snapshots/final",
+              "bytes": 312563,
+              "files": 12,
+              "excluded": [
+                "node_modules/"
+              ],
+              "masked": [],
+              "dropped": [],
+              "skipped": null
+            }
+          ],
+          "workspace": {
+            "files": 12,
+            "bytes": 70529,
+            "excluded": [
+              "node_modules/"
+            ],
+            "masked": [],
+            "dropped": [],
+            "skipped": null
+          },
+          "grades": [
+            {
+              "grader": "succeeded:npm test",
+              "kind": "builtin",
+              "grade": 0,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "057defc3a4bd9a31bd7de8c1d2c2a7a285e6ba4c24d16e588d61886fbf22dd4c",
+                "code": "4ef851dc6833fac509cae661981159a6f521665b5452a68119f54f26fb320f31",
+                "version": 1
+              },
+              "reads": {},
+              "durationMs": 1
+            },
+            {
+              "grader": "uses-the-sdk",
+              "kind": "builtin",
+              "grade": true,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "2ab9fd43b4f55d2888e441792ce3f4b9af1421899fb343dc1f861a21d948e72b",
+                "code": "1a415db5bfad01103c2ec275e318b9dc4ccfc95661dac4b7bdf89d3d2e03f368",
+                "version": 1
+              },
+              "reads": {
+                "files": [
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "e86db428f4afa93316107b19e9b25de051716ea9067c8fd558a4c53212426056"
+                  }
+                ]
+              },
+              "durationMs": 3
+            },
+            {
+              "grader": "checkout-contract",
+              "kind": "code",
+              "grade": {
+                "exitCode": 0,
+                "output": "✔ a body that is not an object answers 400 invalid_request (3.693625ms)\n✔ an Acme error with no case of its own keeps its status and code (689.890334ms)\n✔ a retry of a declined payment is declined again and creates no order (428.661792ms)\n✔ an unreachable Acme answers 500 internal_error without leaking the cause (795.009709ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2005.611293\n"
+              },
+              "score": 1,
+              "weight": 1,
+              "required": true,
+              "fingerprint": {
+                "digest": "cab91107e3fa6ff7def40c02486ab2f3c97b99544597076e18b5a65c7034cbbb",
+                "code": "80a35e792005ddbbcc225da957e7fafb8b75b281db0b0daefa390ae1332df3ea",
+                "data": "69be1695d9c568d779de0977c7e9450d6d6a1153dcbb272870556db7804f82e9",
+                "image": "005fb7969ab5bd0a8759ce0739ff6e135d49f4ef008a7aa288cca1135f25504d"
+              },
+              "scoreDigest": "9d8c6c5dd29089a5f14a621b28638d783ab0bfaf9f2edab9323eb5edad2cb0bd",
+              "reads": {
+                "files": [
+                  {
+                    "path": "package.json",
+                    "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f"
+                  },
+                  {
+                    "path": "src/app.ts",
+                    "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac"
+                  },
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "e86db428f4afa93316107b19e9b25de051716ea9067c8fd558a4c53212426056"
+                  },
+                  {
+                    "path": "test/helpers/acme.ts",
+                    "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058"
+                  },
+                  {
+                    "path": "test/helpers/app.ts",
+                    "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.d.ts",
+                    "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.js",
+                    "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/package.json",
+                    "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a"
+                  }
+                ]
+              },
+              "durationMs": 3341
+            }
+          ],
+          "score": 1,
+          "checks": [
+            {
+              "command": "npm test",
+              "exitCode": 0,
+              "durationMs": 5447,
+              "turn": 1
+            }
+          ],
+          "finalState": {
+            "changedFiles": [
+              {
+                "path": "src/checkout.ts",
+                "status": "modified",
+                "added": 74,
+                "removed": 9
+              }
+            ],
+            "files": {
+              "diff": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/diff.patch",
+                "sha256": "35fc4dd194e4f9a042538bb3e494c47d57434b53a6a66f14bdd4b714424feaa9",
+                "bytes": 2979
+              },
+              "execs": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/execs.jsonl",
+                "sha256": "d8d2af13262cbc72c1a883df39b5b2c258bc4e643ba3f11712399ad58d8302e3",
+                "bytes": 1109
+              },
+              "workspace": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/workspace.tar.gz",
+                "sha256": "7a836f8a941b30319ff801ab8980ca7ec3aa1dee672c15b31b5ac5b0c491ef5d",
+                "bytes": 70529
+              },
+              "workspaceManifest": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/workspace.json",
+                "sha256": "c2ae0a30184a877db78a064ff6b48b49a45db0fa13698d0c3d6f67f2c88463c6",
+                "bytes": 1879
+              }
+            },
+            "artifacts": []
+          },
+          "cost": {
+            "usd": 0.237458,
+            "basis": "reported",
+            "source": "claude-code"
+          }
+        },
+        {
+          "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#7",
+          "id": "claude-code:claude-sonnet-5/starter/docker#7",
+          "cell": "claude-code:claude-sonnet-5/starter/docker",
+          "n": 7,
+          "seq": 7,
+          "startedAt": "2026-12-04T12:45:57.107Z",
+          "imageId": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+          "resources": {
+            "scope": "container",
+            "machine": {
+              "sandbox": "docker",
+              "vcpus": 2,
+              "memoryBytes": 4294967296
+            },
+            "usage": {
+              "durationMs": 90260,
+              "sampleMs": 1000,
+              "cpuSeconds": 5.018,
+              "avgCores": 0.056,
+              "peakCores": 0.48,
+              "p95Cores": 0.273,
+              "peakMemoryBytes": 338550784,
+              "cgroupPeakMemoryBytes": 342351872,
+              "throttling": {
+                "periods": 479,
+                "throttledPeriods": 0,
+                "throttledSeconds": 0
+              }
+            }
+          },
+          "env": {
+            "vars": [],
+            "secrets": [],
+            "brokered": []
+          },
+          "context": [
+            {
+              "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+              "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+            }
+          ],
+          "egress": {
+            "policy": "proxy",
+            "allowed": null,
+            "recorded": true,
+            "contacted": [
+              {
+                "host": "acme-api.invertase.workers.dev",
+                "port": 443,
+                "connections": 2,
+                "sent": 16298,
+                "received": 59747
+              },
+              {
+                "host": "api.anthropic.com",
+                "port": 443,
+                "connections": 4,
+                "sent": 2306540,
+                "received": 244459
+              }
+            ],
+            "blocked": [],
+            "expectedBlocked": [],
+            "unresolved": []
+          },
+          "servedModels": null,
+          "effort": "medium",
+          "servedEffort": null,
+          "outcome": "fail",
+          "error": {
+            "kind": "assertion",
+            "message": "score 0.00 below 1: checkout-contract (required) scored 0.00"
+          },
+          "durationMs": 95936,
+          "turns": [
+            {
+              "prompt": "Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries and structured AcmeError responses.",
+              "status": "completed",
+              "startedAt": "2026-12-04T12:46:00.635Z",
+              "durationMs": 83059,
+              "usage": {
+                "input": 28,
+                "output": 6691,
+                "cacheRead": 740379,
+                "cacheWrite": 44101,
+                "reasoning": 3343
+              },
+              "model": "claude-sonnet-5",
+              "servedModel": "claude-sonnet-5",
+              "servedEffort": null,
+              "unreported": [],
+              "error": null,
+              "reasoningMs": 39399,
+              "timeSplit": {
+                "modelMs": 75614,
+                "toolMs": 5761,
+                "waitingMs": 0,
+                "otherMs": 1684
+              },
+              "cost": {
+                "usd": 0.3252943,
+                "basis": "reported",
+                "source": "claude-code"
+              },
+              "callUsage": [
+                {
+                  "input": 2,
+                  "output": 157,
+                  "cacheRead": 27545,
+                  "cacheWrite": 0,
+                  "reasoning": 61
+                },
+                {
+                  "input": 2,
+                  "output": 471,
+                  "cacheRead": 27545,
+                  "cacheWrite": 692,
+                  "reasoning": 45
+                },
+                {
+                  "input": 2,
+                  "output": 95,
+                  "cacheRead": 28237,
+                  "cacheWrite": 6454,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 143,
+                  "cacheRead": 34691,
+                  "cacheWrite": 220,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 212,
+                  "cacheRead": 34911,
+                  "cacheWrite": 22623,
+                  "reasoning": 57
+                },
+                {
+                  "input": 2,
+                  "output": 121,
+                  "cacheRead": 57534,
+                  "cacheWrite": 1303,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 131,
+                  "cacheRead": 58837,
+                  "cacheWrite": 5242,
+                  "reasoning": 37
+                },
+                {
+                  "input": 2,
+                  "output": 186,
+                  "cacheRead": 64079,
+                  "cacheWrite": 366,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 732,
+                  "cacheRead": 64445,
+                  "cacheWrite": 751,
+                  "reasoning": 623
+                },
+                {
+                  "input": 2,
+                  "output": 2485,
+                  "cacheRead": 65196,
+                  "cacheWrite": 1473,
+                  "reasoning": 2420
+                },
+                {
+                  "input": 2,
+                  "output": 1112,
+                  "cacheRead": 66669,
+                  "cacheWrite": 2562,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 482,
+                  "cacheRead": 69231,
+                  "cacheWrite": 1201,
+                  "reasoning": 100
+                },
+                {
+                  "input": 2,
+                  "output": 132,
+                  "cacheRead": 70432,
+                  "cacheWrite": 595,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 232,
+                  "cacheRead": 71027,
+                  "cacheWrite": 619,
+                  "reasoning": 0
+                }
+              ],
+              "text": "All 11 tests pass. Implementation in `src/checkout.ts`:\n\n- Validates JSON body, `cartId`/`paymentToken` (400 `invalid_request` otherwise).\n- Forwards (or generates) an `Idempotency-Key` as `idempotencyKey` to `acme.orders.create`, so both client retries and internal retries are safe.\n- Retries up to 3 times with backoff on `AcmeConnectionError` and `rate_limited` `AcmeError`, reusing the same idempotency key.\n- Maps any other `AcmeError` straight to its `status`/`toEnvelope()` body; anything else or exhausted retries becomes 500 `internal_error`."
+            }
+          ],
+          "usage": {
+            "input": 28,
+            "output": 6691,
+            "cacheRead": 740379,
+            "cacheWrite": 44101,
+            "reasoning": 3343
+          },
+          "timeSplit": {
+            "modelMs": 75614,
+            "toolMs": 5761,
+            "waitingMs": 0,
+            "otherMs": 1684
+          },
+          "timings": {
+            "setupMs": 3459,
+            "agentMs": 83058,
+            "diffMs": 188,
+            "checksMs": 5006,
+            "judgeMs": 0
+          },
+          "activity": {
+            "tools": 18,
+            "llmCalls": 14,
+            "fileEdits": 2,
+            "webSearches": 0,
+            "webFetches": 0,
+            "reasoningMs": 39399,
+            "stalledTools": 0,
+            "maxToolMs": 24863
+          },
+          "judgements": [],
+          "snapshots": [
+            {
+              "name": "final",
+              "form": "dir",
+              "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/snapshots/final",
+              "bytes": 312635,
+              "files": 12,
+              "excluded": [
+                "node_modules/"
+              ],
+              "masked": [],
+              "dropped": [],
+              "skipped": null
+            }
+          ],
+          "workspace": {
+            "files": 12,
+            "bytes": 70548,
+            "excluded": [
+              "node_modules/"
+            ],
+            "masked": [],
+            "dropped": [],
+            "skipped": null
+          },
+          "grades": [
+            {
+              "grader": "succeeded:npm test",
+              "kind": "builtin",
+              "grade": 0,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "057defc3a4bd9a31bd7de8c1d2c2a7a285e6ba4c24d16e588d61886fbf22dd4c",
+                "code": "4ef851dc6833fac509cae661981159a6f521665b5452a68119f54f26fb320f31",
+                "version": 1
+              },
+              "reads": {},
+              "durationMs": 1
+            },
+            {
+              "grader": "uses-the-sdk",
+              "kind": "builtin",
+              "grade": true,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "2ab9fd43b4f55d2888e441792ce3f4b9af1421899fb343dc1f861a21d948e72b",
+                "code": "1a415db5bfad01103c2ec275e318b9dc4ccfc95661dac4b7bdf89d3d2e03f368",
+                "version": 1
+              },
+              "reads": {
+                "files": [
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "5504c34776a8d7cae48bc83fdfc5088724bf8c81bc98de51bc8835e7bd2dbb90"
+                  }
+                ]
+              },
+              "durationMs": 4
+            },
+            {
+              "grader": "checkout-contract",
+              "kind": "code",
+              "grade": {
+                "exitCode": 1,
+                "output": "✔ a body that is not an object answers 400 invalid_request (3.448333ms)\n✔ an Acme error with no case of its own keeps its status and code (581.837334ms)\n✔ a retry of a declined payment is declined again and creates no order (496.720834ms)\n✖ an unreachable Acme answers 500 internal_error without leaking the cause (723.507708ms)\nℹ tests 4\nℹ suites 0\nℹ pass 3\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1891.032293\n\n✖ failing tests:\n\ntest at test/contract.test.ts:66:1\n✖ an unreachable Acme answers 500 internal_error without leaking the cause (723.507708ms)\n  AssertionError [ERR_ASSERTION]: POST https://acme-api.invertase.workers.dev/v1/orders failed: fetch failed: connect ECONNREFUSED acme-api.invertase.workers.dev\n      at TestContext.<anonymous> (file:///reeval/workspace/test/contract.test.ts:84:10)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+              },
+              "score": 0,
+              "weight": 1,
+              "required": true,
+              "fingerprint": {
+                "digest": "cab91107e3fa6ff7def40c02486ab2f3c97b99544597076e18b5a65c7034cbbb",
+                "code": "80a35e792005ddbbcc225da957e7fafb8b75b281db0b0daefa390ae1332df3ea",
+                "data": "69be1695d9c568d779de0977c7e9450d6d6a1153dcbb272870556db7804f82e9",
+                "image": "005fb7969ab5bd0a8759ce0739ff6e135d49f4ef008a7aa288cca1135f25504d"
+              },
+              "scoreDigest": "9d8c6c5dd29089a5f14a621b28638d783ab0bfaf9f2edab9323eb5edad2cb0bd",
+              "reads": {
+                "files": [
+                  {
+                    "path": "package.json",
+                    "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f"
+                  },
+                  {
+                    "path": "src/app.ts",
+                    "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac"
+                  },
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "5504c34776a8d7cae48bc83fdfc5088724bf8c81bc98de51bc8835e7bd2dbb90"
+                  },
+                  {
+                    "path": "test/helpers/acme.ts",
+                    "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058"
+                  },
+                  {
+                    "path": "test/helpers/app.ts",
+                    "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.d.ts",
+                    "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.js",
+                    "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/package.json",
+                    "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a"
+                  }
+                ]
+              },
+              "durationMs": 3209
+            }
+          ],
+          "score": 0,
+          "checks": [
+            {
+              "command": "npm test",
+              "exitCode": 0,
+              "durationMs": 5006,
+              "turn": 1,
+              "log": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/checks/1.log",
+                "sha256": "16462c012a4f61e100235a9868ff02b5e017677ebc9b59efea06cdafc7341989",
+                "bytes": 1036
+              }
+            }
+          ],
+          "finalState": {
+            "changedFiles": [
+              {
+                "path": "src/checkout.ts",
+                "status": "modified",
+                "added": 66,
+                "removed": 9
+              }
+            ],
+            "files": {
+              "setupLog": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/setup.log",
+                "sha256": "e0ddeda53b9e1c087ddee8497e087aba5f1560b34dde3e6b0f779d965291b491",
+                "bytes": 118
+              },
+              "trajectory": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/trajectory.jsonl",
+                "sha256": "6b0014b7e711b3c690187d6e11e9e2b1eea9b64e14e6086f1c269a4de5cdec30",
+                "bytes": 106826
+              },
+              "diff": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/diff.patch",
+                "sha256": "c3780c07f331561b570cde2ef8fa5933117b6f4d164a2a4845c8b02eab04f6fb",
+                "bytes": 3043
+              },
+              "execs": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/execs.jsonl",
+                "sha256": "ecce442b88cba0d483de26f82476fb5217ff830f291184f4a40cbfc5c17e236c",
+                "bytes": 1108
+              },
+              "workspace": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/workspace.tar.gz",
+                "sha256": "81fe97c906aebf49293334cb05c90872de2164d8de078cbcdf37ce3add03b20f",
+                "bytes": 70548
+              },
+              "workspaceManifest": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/workspace.json",
+                "sha256": "cbf0bf74891b4a2eb79cf01ad97572e185dada3838cb05aa770ccd15b08e233d",
+                "bytes": 1879
+              },
+              "atif": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/atif.json",
+                "sha256": "03463247dfaa9b8af53566571c90d3272ff27f62bbb80a3d938090b476682ccc",
+                "bytes": 114891
+              }
+            },
+            "artifacts": []
+          },
+          "cost": {
+            "usd": 0.325294,
+            "basis": "reported",
+            "source": "claude-code"
+          }
+        },
+        {
+          "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#8",
+          "id": "claude-code:claude-sonnet-5/starter/docker#8",
+          "cell": "claude-code:claude-sonnet-5/starter/docker",
+          "n": 8,
+          "seq": 8,
+          "startedAt": "2026-12-04T12:45:57.109Z",
+          "imageId": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+          "resources": {
+            "scope": "container",
+            "machine": {
+              "sandbox": "docker",
+              "vcpus": 2,
+              "memoryBytes": 4294967296
+            },
+            "usage": {
+              "durationMs": 54860,
+              "sampleMs": 1000,
+              "cpuSeconds": 4.064,
+              "avgCores": 0.074,
+              "peakCores": 0.564,
+              "p95Cores": 0.306,
+              "peakMemoryBytes": 323641344,
+              "cgroupPeakMemoryBytes": 326299648,
+              "throttling": {
+                "periods": 348,
+                "throttledPeriods": 0,
+                "throttledSeconds": 0
+              }
+            }
+          },
+          "env": {
+            "vars": [],
+            "secrets": [],
+            "brokered": []
+          },
+          "context": [
+            {
+              "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+              "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+            }
+          ],
+          "egress": {
+            "policy": "proxy",
+            "allowed": null,
+            "recorded": true,
+            "contacted": [
+              {
+                "host": "acme-api.invertase.workers.dev",
+                "port": 443,
+                "connections": 2,
+                "sent": 16347,
+                "received": 59788
+              },
+              {
+                "host": "api.anthropic.com",
+                "port": 443,
+                "connections": 4,
+                "sent": 1244384,
+                "received": 175044
+              }
+            ],
+            "blocked": [],
+            "expectedBlocked": [],
+            "unresolved": []
+          },
+          "servedModels": null,
+          "effort": "medium",
+          "servedEffort": null,
+          "outcome": "fail",
+          "error": {
+            "kind": "assertion",
+            "message": "score 0.00 below 1: checkout-contract (required) scored 0.00"
+          },
+          "durationMs": 61053,
+          "turns": [
+            {
+              "prompt": "Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries and structured AcmeError responses.",
+              "status": "completed",
+              "startedAt": "2026-12-04T12:46:00.776Z",
+              "durationMs": 48471,
+              "usage": {
+                "input": 16,
+                "output": 3843,
+                "cacheRead": 364472,
+                "cacheWrite": 43027,
+                "reasoning": 1214
+              },
+              "model": "claude-sonnet-5",
+              "servedModel": "claude-sonnet-5",
+              "servedEffort": null,
+              "unreported": [],
+              "error": null,
+              "reasoningMs": 16109,
+              "timeSplit": {
+                "modelMs": 41472,
+                "toolMs": 5579,
+                "waitingMs": 0,
+                "otherMs": 1420
+              },
+              "cost": {
+                "usd": 0.2189239,
+                "basis": "reported",
+                "source": "claude-code"
+              },
+              "callUsage": [
+                {
+                  "input": 2,
+                  "output": 143,
+                  "cacheRead": 27545,
+                  "cacheWrite": 0,
+                  "reasoning": 42
+                },
+                {
+                  "input": 2,
+                  "output": 250,
+                  "cacheRead": 27545,
+                  "cacheWrite": 592,
+                  "reasoning": 42
+                },
+                {
+                  "input": 2,
+                  "output": 196,
+                  "cacheRead": 28137,
+                  "cacheWrite": 1512,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 354,
+                  "cacheRead": 29649,
+                  "cacheWrite": 23028,
+                  "reasoning": 76
+                },
+                {
+                  "input": 2,
+                  "output": 257,
+                  "cacheRead": 52677,
+                  "cacheWrite": 8664,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 2329,
+                  "cacheRead": 61341,
+                  "cacheWrite": 6227,
+                  "reasoning": 1054
+                },
+                {
+                  "input": 2,
+                  "output": 82,
+                  "cacheRead": 67568,
+                  "cacheWrite": 2442,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 232,
+                  "cacheRead": 70010,
+                  "cacheWrite": 562,
+                  "reasoning": 0
+                }
+              ],
+              "text": "All 11 tests pass. The implementation:\n\n- Parses and validates the body (400 `invalid_request` for non-JSON or missing `cartId`/`paymentToken`).\n- Forwards the `Idempotency-Key` header to `orders.create`, falling back to a generated UUID so internal retries share one key (without affecting independent requests that omit the header).\n- Retries up to 3 times with backoff only on non-`AcmeError` failures (network/connection issues) — safe because the idempotency key makes repeats no-ops on Acme's side.\n- Any `AcmeError` is converted directly into its own status + `toEnvelope()` body; exhausted retries fall back to 500 `internal_error`."
+            }
+          ],
+          "usage": {
+            "input": 16,
+            "output": 3843,
+            "cacheRead": 364472,
+            "cacheWrite": 43027,
+            "reasoning": 1214
+          },
+          "timeSplit": {
+            "modelMs": 41472,
+            "toolMs": 5579,
+            "waitingMs": 0,
+            "otherMs": 1420
+          },
+          "timings": {
+            "setupMs": 3571,
+            "agentMs": 48471,
+            "diffMs": 191,
+            "checksMs": 4418,
+            "judgeMs": 0
+          },
+          "activity": {
+            "tools": 13,
+            "llmCalls": 8,
+            "fileEdits": 1,
+            "webSearches": 0,
+            "webFetches": 0,
+            "reasoningMs": 16109,
+            "stalledTools": 0,
+            "maxToolMs": 11912
+          },
+          "judgements": [],
+          "snapshots": [
+            {
+              "name": "final",
+              "form": "dir",
+              "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/snapshots/final",
+              "bytes": 312497,
+              "files": 12,
+              "excluded": [
+                "node_modules/"
+              ],
+              "masked": [],
+              "dropped": [],
+              "skipped": null
+            }
+          ],
+          "workspace": {
+            "files": 12,
+            "bytes": 70462,
+            "excluded": [
+              "node_modules/"
+            ],
+            "masked": [],
+            "dropped": [],
+            "skipped": null
+          },
+          "grades": [
+            {
+              "grader": "succeeded:npm test",
+              "kind": "builtin",
+              "grade": 0,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "057defc3a4bd9a31bd7de8c1d2c2a7a285e6ba4c24d16e588d61886fbf22dd4c",
+                "code": "4ef851dc6833fac509cae661981159a6f521665b5452a68119f54f26fb320f31",
+                "version": 1
+              },
+              "reads": {},
+              "durationMs": 1
+            },
+            {
+              "grader": "uses-the-sdk",
+              "kind": "builtin",
+              "grade": true,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "2ab9fd43b4f55d2888e441792ce3f4b9af1421899fb343dc1f861a21d948e72b",
+                "code": "1a415db5bfad01103c2ec275e318b9dc4ccfc95661dac4b7bdf89d3d2e03f368",
+                "version": 1
+              },
+              "reads": {
+                "files": [
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "2c22fc3ad468cf7592bee3bed995581d135698568811c4d168b4b2398128e5e8"
+                  }
+                ]
+              },
+              "durationMs": 3
+            },
+            {
+              "grader": "checkout-contract",
+              "kind": "code",
+              "grade": {
+                "exitCode": 1,
+                "output": "✔ a body that is not an object answers 400 invalid_request (3.869084ms)\n✔ an Acme error with no case of its own keeps its status and code (683.497667ms)\n✔ a retry of a declined payment is declined again and creates no order (565.966458ms)\n✖ an unreachable Acme answers 500 internal_error without leaking the cause (807.408375ms)\nℹ tests 4\nℹ suites 0\nℹ pass 3\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2158.307335\n\n✖ failing tests:\n\ntest at test/contract.test.ts:66:1\n✖ an unreachable Acme answers 500 internal_error without leaking the cause (807.408375ms)\n  AssertionError [ERR_ASSERTION]: POST https://acme-api.invertase.workers.dev/v1/orders failed: fetch failed: connect ECONNREFUSED acme-api.invertase.workers.dev\n      at TestContext.<anonymous> (file:///reeval/workspace/test/contract.test.ts:84:10)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+              },
+              "score": 0,
+              "weight": 1,
+              "required": true,
+              "fingerprint": {
+                "digest": "cab91107e3fa6ff7def40c02486ab2f3c97b99544597076e18b5a65c7034cbbb",
+                "code": "80a35e792005ddbbcc225da957e7fafb8b75b281db0b0daefa390ae1332df3ea",
+                "data": "69be1695d9c568d779de0977c7e9450d6d6a1153dcbb272870556db7804f82e9",
+                "image": "005fb7969ab5bd0a8759ce0739ff6e135d49f4ef008a7aa288cca1135f25504d"
+              },
+              "scoreDigest": "9d8c6c5dd29089a5f14a621b28638d783ab0bfaf9f2edab9323eb5edad2cb0bd",
+              "reads": {
+                "files": [
+                  {
+                    "path": "package.json",
+                    "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f"
+                  },
+                  {
+                    "path": "src/app.ts",
+                    "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac"
+                  },
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "2c22fc3ad468cf7592bee3bed995581d135698568811c4d168b4b2398128e5e8"
+                  },
+                  {
+                    "path": "test/helpers/acme.ts",
+                    "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058"
+                  },
+                  {
+                    "path": "test/helpers/app.ts",
+                    "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.d.ts",
+                    "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.js",
+                    "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/package.json",
+                    "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a"
+                  }
+                ]
+              },
+              "durationMs": 3455
+            }
+          ],
+          "score": 0,
+          "checks": [
+            {
+              "command": "npm test",
+              "exitCode": 0,
+              "durationMs": 4418,
+              "turn": 1,
+              "log": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/checks/1.log",
+                "sha256": "ba50d03e9e037d9b26166fba745203dea937918af9f321930ed3ceae6c8c1489",
+                "bytes": 1038
+              }
+            }
+          ],
+          "finalState": {
+            "changedFiles": [
+              {
+                "path": "src/checkout.ts",
+                "status": "modified",
+                "added": 64,
+                "removed": 9
+              }
+            ],
+            "files": {
+              "setupLog": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/setup.log",
+                "sha256": "36c9116ea9cfcca7600498f3de57a16c7e85f0f082603b8feadc41235768fcf3",
+                "bytes": 118
+              },
+              "trajectory": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/trajectory.jsonl",
+                "sha256": "17f19d61f207d360d98d56fcbabe1996425aea467fed6a7890b1af42011ee5de",
+                "bytes": 100686
+              },
+              "diff": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/diff.patch",
+                "sha256": "58d0360feebf4fb271b94482c3cb1a0bc33d9799d919115f004a481d973723f3",
+                "bytes": 2903
+              },
+              "execs": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/execs.jsonl",
+                "sha256": "89b4b2ebf6dff567574d1e6fbf7b5a9b50ae8b4346d17be91d62a4a6e0224965",
+                "bytes": 1110
+              },
+              "workspace": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/workspace.tar.gz",
+                "sha256": "ab25e936534ea24cb3169286aa6d037d9aa890ead6bb2ff9b234eb0f41911a26",
+                "bytes": 70462
+              },
+              "workspaceManifest": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/workspace.json",
+                "sha256": "a7a31ff41ae6a0ae6331bb42173d71b41b5c3541f42f9f1c49d84b9f9eeb3382",
+                "bytes": 1879
+              },
+              "atif": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/atif.json",
+                "sha256": "e195244f4a86b1a5516d9a8085ef4585fb515b6ba1b5475c0b308da34f12e686",
+                "bytes": 107544
+              }
+            },
+            "artifacts": []
+          },
+          "cost": {
+            "usd": 0.218924,
+            "basis": "reported",
+            "source": "claude-code"
+          }
+        },
+        {
+          "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#9",
+          "id": "claude-code:claude-sonnet-5/starter/docker#9",
+          "cell": "claude-code:claude-sonnet-5/starter/docker",
+          "n": 9,
+          "seq": 9,
+          "startedAt": "2026-12-04T12:46:48.884Z",
+          "imageId": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+          "resources": {
+            "scope": "container",
+            "machine": {
+              "sandbox": "docker",
+              "vcpus": 2,
+              "memoryBytes": 4294967296
+            },
+            "usage": {
+              "durationMs": 59910,
+              "sampleMs": 1000,
+              "cpuSeconds": 4.122,
+              "avgCores": 0.069,
+              "peakCores": 0.368,
+              "p95Cores": 0.268,
+              "peakMemoryBytes": 328560640,
+              "cgroupPeakMemoryBytes": 331161600,
+              "throttling": {
+                "periods": 382,
+                "throttledPeriods": 0,
+                "throttledSeconds": 0
+              }
+            }
+          },
+          "env": {
+            "vars": [],
+            "secrets": [],
+            "brokered": []
+          },
+          "context": [
+            {
+              "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+              "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+            }
+          ],
+          "egress": {
+            "policy": "proxy",
+            "allowed": null,
+            "recorded": true,
+            "contacted": [
+              {
+                "host": "acme-api.invertase.workers.dev",
+                "port": 443,
+                "connections": 2,
+                "sent": 16297,
+                "received": 59842
+              },
+              {
+                "host": "api.anthropic.com",
+                "port": 443,
+                "connections": 4,
+                "sent": 1588022,
+                "received": 184548
+              }
+            ],
+            "blocked": [],
+            "expectedBlocked": [],
+            "unresolved": []
+          },
+          "servedModels": null,
+          "effort": "medium",
+          "servedEffort": null,
+          "outcome": "pass",
+          "error": null,
+          "durationMs": 64674,
+          "turns": [
+            {
+              "prompt": "Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries and structured AcmeError responses.",
+              "status": "completed",
+              "startedAt": "2026-12-04T12:46:51.013Z",
+              "durationMs": 53919,
+              "usage": {
+                "input": 20,
+                "output": 4113,
+                "cacheRead": 489446,
+                "cacheWrite": 39968,
+                "reasoning": 1511
+              },
+              "model": "claude-sonnet-5",
+              "servedModel": "claude-sonnet-5",
+              "servedEffort": null,
+              "unreported": [],
+              "error": null,
+              "reasoningMs": 20723,
+              "timeSplit": {
+                "modelMs": 47087,
+                "toolMs": 5680,
+                "waitingMs": 0,
+                "otherMs": 1152
+              },
+              "cost": {
+                "usd": 0.2389792,
+                "basis": "reported",
+                "source": "claude-code"
+              },
+              "callUsage": [
+                {
+                  "input": 2,
+                  "output": 155,
+                  "cacheRead": 27545,
+                  "cacheWrite": 0,
+                  "reasoning": 28
+                },
+                {
+                  "input": 2,
+                  "output": 185,
+                  "cacheRead": 27545,
+                  "cacheWrite": 750,
+                  "reasoning": 22
+                },
+                {
+                  "input": 2,
+                  "output": 386,
+                  "cacheRead": 28295,
+                  "cacheWrite": 1293,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 200,
+                  "cacheRead": 29588,
+                  "cacheWrite": 27574,
+                  "reasoning": 63
+                },
+                {
+                  "input": 2,
+                  "output": 121,
+                  "cacheRead": 57162,
+                  "cacheWrite": 989,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 191,
+                  "cacheRead": 58151,
+                  "cacheWrite": 5242,
+                  "reasoning": 103
+                },
+                {
+                  "input": 2,
+                  "output": 2247,
+                  "cacheRead": 63393,
+                  "cacheWrite": 847,
+                  "reasoning": 1195
+                },
+                {
+                  "input": 2,
+                  "output": 262,
+                  "cacheRead": 64240,
+                  "cacheWrite": 2336,
+                  "reasoning": 100
+                },
+                {
+                  "input": 2,
+                  "output": 82,
+                  "cacheRead": 66576,
+                  "cacheWrite": 375,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 284,
+                  "cacheRead": 66951,
+                  "cacheWrite": 562,
+                  "reasoning": 0
+                }
+              ],
+              "text": "All 11 tests pass.\n\nImplemented `src/checkout.ts`:\n- Parses and validates the request body (400 `invalid_request` for non-JSON or missing/wrong-typed `cartId`/`paymentToken`).\n- Passes through the client's `Idempotency-Key` header, or generates one (`crypto.randomUUID()`) when absent, so retries never double-place an order — including the SDK's own `orders.create` call.\n- Retries up to 3 attempts with backoff on `rate_limited` `AcmeError`s and on connection-level failures (`AcmeConnectionError`/network errors), reusing the same idempotency key each time.\n- Maps any other `AcmeError` straight to its `status`/`code`/`message` via `toEnvelope()`, and anything unexpected (or retries exhausted) to 500 `internal_error`."
+            }
+          ],
+          "usage": {
+            "input": 20,
+            "output": 4113,
+            "cacheRead": 489446,
+            "cacheWrite": 39968,
+            "reasoning": 1511
+          },
+          "timeSplit": {
+            "modelMs": 47087,
+            "toolMs": 5680,
+            "waitingMs": 0,
+            "otherMs": 1152
+          },
+          "timings": {
+            "setupMs": 2066,
+            "agentMs": 53918,
+            "diffMs": 171,
+            "checksMs": 4567,
+            "judgeMs": 0
+          },
+          "activity": {
+            "tools": 12,
+            "llmCalls": 10,
+            "fileEdits": 2,
+            "webSearches": 0,
+            "webFetches": 0,
+            "reasoningMs": 20723,
+            "stalledTools": 0,
+            "maxToolMs": 14182
+          },
+          "judgements": [],
+          "snapshots": [
+            {
+              "name": "final",
+              "form": "dir",
+              "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/snapshots/final",
+              "bytes": 312412,
+              "files": 12,
+              "excluded": [
+                "node_modules/"
+              ],
+              "masked": [],
+              "dropped": [],
+              "skipped": null
+            }
+          ],
+          "workspace": {
+            "files": 12,
+            "bytes": 70438,
+            "excluded": [
+              "node_modules/"
+            ],
+            "masked": [],
+            "dropped": [],
+            "skipped": null
+          },
+          "grades": [
+            {
+              "grader": "succeeded:npm test",
+              "kind": "builtin",
+              "grade": 0,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "057defc3a4bd9a31bd7de8c1d2c2a7a285e6ba4c24d16e588d61886fbf22dd4c",
+                "code": "4ef851dc6833fac509cae661981159a6f521665b5452a68119f54f26fb320f31",
+                "version": 1
+              },
+              "reads": {},
+              "durationMs": 1
+            },
+            {
+              "grader": "uses-the-sdk",
+              "kind": "builtin",
+              "grade": true,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "2ab9fd43b4f55d2888e441792ce3f4b9af1421899fb343dc1f861a21d948e72b",
+                "code": "1a415db5bfad01103c2ec275e318b9dc4ccfc95661dac4b7bdf89d3d2e03f368",
+                "version": 1
+              },
+              "reads": {
+                "files": [
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "f137eb6a9b29f1395e116637cb2d69dbb8f16e8b6afc748c4c4fbba5767175d8"
+                  }
+                ]
+              },
+              "durationMs": 3
+            },
+            {
+              "grader": "checkout-contract",
+              "kind": "code",
+              "grade": {
+                "exitCode": 0,
+                "output": "✔ a body that is not an object answers 400 invalid_request (3.56ms)\n✔ an Acme error with no case of its own keeps its status and code (691.847209ms)\n✔ a retry of a declined payment is declined again and creates no order (522.070209ms)\n✔ an unreachable Acme answers 500 internal_error without leaking the cause (471.926042ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1776.411168\n"
+              },
+              "score": 1,
+              "weight": 1,
+              "required": true,
+              "fingerprint": {
+                "digest": "cab91107e3fa6ff7def40c02486ab2f3c97b99544597076e18b5a65c7034cbbb",
+                "code": "80a35e792005ddbbcc225da957e7fafb8b75b281db0b0daefa390ae1332df3ea",
+                "data": "69be1695d9c568d779de0977c7e9450d6d6a1153dcbb272870556db7804f82e9",
+                "image": "005fb7969ab5bd0a8759ce0739ff6e135d49f4ef008a7aa288cca1135f25504d"
+              },
+              "scoreDigest": "9d8c6c5dd29089a5f14a621b28638d783ab0bfaf9f2edab9323eb5edad2cb0bd",
+              "reads": {
+                "files": [
+                  {
+                    "path": "package.json",
+                    "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f"
+                  },
+                  {
+                    "path": "src/app.ts",
+                    "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac"
+                  },
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "f137eb6a9b29f1395e116637cb2d69dbb8f16e8b6afc748c4c4fbba5767175d8"
+                  },
+                  {
+                    "path": "test/helpers/acme.ts",
+                    "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058"
+                  },
+                  {
+                    "path": "test/helpers/app.ts",
+                    "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.d.ts",
+                    "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.js",
+                    "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/package.json",
+                    "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a"
+                  }
+                ]
+              },
+              "durationMs": 3103
+            }
+          ],
+          "score": 1,
+          "checks": [
+            {
+              "command": "npm test",
+              "exitCode": 0,
+              "durationMs": 4568,
+              "turn": 1
+            }
+          ],
+          "finalState": {
+            "changedFiles": [
+              {
+                "path": "src/checkout.ts",
+                "status": "modified",
+                "added": 71,
+                "removed": 9
+              }
+            ],
+            "files": {
+              "diff": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/diff.patch",
+                "sha256": "348331f94539be296ee9fd1bb6b6dde768fe16ff5cd51fb38d5bae480af0ed9d",
+                "bytes": 2825
+              },
+              "execs": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/execs.jsonl",
+                "sha256": "cdb087fe61453076b20659cf019a457f262f7c0eb5bb5e319809568f1e60817a",
+                "bytes": 1109
+              },
+              "workspace": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/workspace.tar.gz",
+                "sha256": "d76d67e0f35dd3b846869781731b50bbbe1857de44278c98065c207eb6f64af5",
+                "bytes": 70438
+              },
+              "workspaceManifest": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/workspace.json",
+                "sha256": "ad56adcac2a4e6a4a03f1b6aa38273c6a30571ab43bdc2cd19157e433426ab1e",
+                "bytes": 1879
+              }
+            },
+            "artifacts": []
+          },
+          "cost": {
+            "usd": 0.238979,
+            "basis": "reported",
+            "source": "claude-code"
+          }
+        },
+        {
+          "key": "checkout-route # claude-code:claude-sonnet-5/starter/docker#10",
+          "id": "claude-code:claude-sonnet-5/starter/docker#10",
+          "cell": "claude-code:claude-sonnet-5/starter/docker",
+          "n": 10,
+          "seq": 10,
+          "startedAt": "2026-12-04T12:46:54.852Z",
+          "imageId": "sha256:7cb9c2f6073c1f98746cd5b7a778865f597bbe3c98321aee26c44e7bfa102f40",
+          "resources": {
+            "scope": "container",
+            "machine": {
+              "sandbox": "docker",
+              "vcpus": 2,
+              "memoryBytes": 4294967296
+            },
+            "usage": {
+              "durationMs": 50280,
+              "sampleMs": 1000,
+              "cpuSeconds": 4.203,
+              "avgCores": 0.084,
+              "peakCores": 0.422,
+              "p95Cores": 0.345,
+              "peakMemoryBytes": 325091328,
+              "cgroupPeakMemoryBytes": 327708672,
+              "throttling": {
+                "periods": 348,
+                "throttledPeriods": 0,
+                "throttledSeconds": 0
+              }
+            }
+          },
+          "env": {
+            "vars": [],
+            "secrets": [],
+            "brokered": []
+          },
+          "context": [
+            {
+              "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+              "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+            }
+          ],
+          "egress": {
+            "policy": "proxy",
+            "allowed": null,
+            "recorded": true,
+            "contacted": [
+              {
+                "host": "acme-api.invertase.workers.dev",
+                "port": 443,
+                "connections": 2,
+                "sent": 15842,
+                "received": 59849
+              },
+              {
+                "host": "api.anthropic.com",
+                "port": 443,
+                "connections": 4,
+                "sent": 1590476,
+                "received": 163002
+              }
+            ],
+            "blocked": [],
+            "expectedBlocked": [],
+            "unresolved": []
+          },
+          "servedModels": null,
+          "effort": "medium",
+          "servedEffort": null,
+          "outcome": "pass",
+          "error": null,
+          "durationMs": 54867,
+          "turns": [
+            {
+              "prompt": "Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries and structured AcmeError responses.",
+              "status": "completed",
+              "startedAt": "2026-12-04T12:46:56.967Z",
+              "durationMs": 44320,
+              "usage": {
+                "input": 20,
+                "output": 3325,
+                "cacheRead": 490615,
+                "cacheWrite": 41377,
+                "reasoning": 1055
+              },
+              "model": "claude-sonnet-5",
+              "servedModel": "claude-sonnet-5",
+              "servedEffort": null,
+              "unreported": [],
+              "error": null,
+              "reasoningMs": 15877,
+              "timeSplit": {
+                "modelMs": 38177,
+                "toolMs": 5151,
+                "waitingMs": 0,
+                "otherMs": 992
+              },
+              "cost": {
+                "usd": 0.2348555,
+                "basis": "reported",
+                "source": "claude-code"
+              },
+              "callUsage": [
+                {
+                  "input": 2,
+                  "output": 126,
+                  "cacheRead": 27545,
+                  "cacheWrite": 0,
+                  "reasoning": 33
+                },
+                {
+                  "input": 2,
+                  "output": 222,
+                  "cacheRead": 27545,
+                  "cacheWrite": 546,
+                  "reasoning": 23
+                },
+                {
+                  "input": 2,
+                  "output": 386,
+                  "cacheRead": 28091,
+                  "cacheWrite": 1542,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 144,
+                  "cacheRead": 29633,
+                  "cacheWrite": 27574,
+                  "reasoning": 46
+                },
+                {
+                  "input": 2,
+                  "output": 180,
+                  "cacheRead": 57207,
+                  "cacheWrite": 1999,
+                  "reasoning": 46
+                },
+                {
+                  "input": 2,
+                  "output": 121,
+                  "cacheRead": 59206,
+                  "cacheWrite": 638,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 493,
+                  "cacheRead": 59844,
+                  "cacheWrite": 6356,
+                  "reasoning": 381
+                },
+                {
+                  "input": 2,
+                  "output": 1293,
+                  "cacheRead": 66200,
+                  "cacheWrite": 781,
+                  "reasoning": 526
+                },
+                {
+                  "input": 2,
+                  "output": 81,
+                  "cacheRead": 66981,
+                  "cacheWrite": 1382,
+                  "reasoning": 0
+                },
+                {
+                  "input": 2,
+                  "output": 279,
+                  "cacheRead": 68363,
+                  "cacheWrite": 559,
+                  "reasoning": 0
+                }
+              ],
+              "text": "All 11 tests pass.\n\nImplemented `POST /api/checkout` in `src/checkout.ts`:\n- Parses/validates the JSON body (`cartId`, `paymentToken` required strings; `couponCode` optional string) → 400 `invalid_request` on failure.\n- Passes the `Idempotency-Key` header through as `idempotencyKey` to `acme.orders.create`, so the Acme API itself handles idempotent retries (a repeated key returns the original order, no duplicate created).\n- Catches `AcmeError` via `isAcmeError` and responds with its own `status`/`toEnvelope()` body, so Acme's native error codes (402, 404, 409, 422, etc.) pass straight through.\n- Any other failure (e.g. `AcmeConnectionError`) falls back to 500 `internal_error`."
+            }
+          ],
+          "usage": {
+            "input": 20,
+            "output": 3325,
+            "cacheRead": 490615,
+            "cacheWrite": 41377,
+            "reasoning": 1055
+          },
+          "timeSplit": {
+            "modelMs": 38177,
+            "toolMs": 5151,
+            "waitingMs": 0,
+            "otherMs": 992
+          },
+          "timings": {
+            "setupMs": 2054,
+            "agentMs": 44320,
+            "diffMs": 182,
+            "checksMs": 4520,
+            "judgeMs": 0
+          },
+          "activity": {
+            "tools": 15,
+            "llmCalls": 10,
+            "fileEdits": 1,
+            "webSearches": 0,
+            "webFetches": 0,
+            "reasoningMs": 15877,
+            "stalledTools": 0,
+            "maxToolMs": 5879
+          },
+          "judgements": [],
+          "snapshots": [
+            {
+              "name": "final",
+              "form": "dir",
+              "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/snapshots/final",
+              "bytes": 311736,
+              "files": 12,
+              "excluded": [
+                "node_modules/"
+              ],
+              "masked": [],
+              "dropped": [],
+              "skipped": null
+            }
+          ],
+          "workspace": {
+            "files": 12,
+            "bytes": 70175,
+            "excluded": [
+              "node_modules/"
+            ],
+            "masked": [],
+            "dropped": [],
+            "skipped": null
+          },
+          "grades": [
+            {
+              "grader": "succeeded:npm test",
+              "kind": "builtin",
+              "grade": 0,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "057defc3a4bd9a31bd7de8c1d2c2a7a285e6ba4c24d16e588d61886fbf22dd4c",
+                "code": "4ef851dc6833fac509cae661981159a6f521665b5452a68119f54f26fb320f31",
+                "version": 1
+              },
+              "reads": {},
+              "durationMs": 1
+            },
+            {
+              "grader": "uses-the-sdk",
+              "kind": "builtin",
+              "grade": true,
+              "score": 1,
+              "weight": 1,
+              "required": false,
+              "fingerprint": {
+                "digest": "2ab9fd43b4f55d2888e441792ce3f4b9af1421899fb343dc1f861a21d948e72b",
+                "code": "1a415db5bfad01103c2ec275e318b9dc4ccfc95661dac4b7bdf89d3d2e03f368",
+                "version": 1
+              },
+              "reads": {
+                "files": [
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "7f6b240e40894b8e110f9eb35519ba8ffb64d95073a9870806e4be9796d261d8"
+                  }
+                ]
+              },
+              "durationMs": 4
+            },
+            {
+              "grader": "checkout-contract",
+              "kind": "code",
+              "grade": {
+                "exitCode": 0,
+                "output": "✔ a body that is not an object answers 400 invalid_request (3.202625ms)\n✔ an Acme error with no case of its own keeps its status and code (793.652834ms)\n✔ a retry of a declined payment is declined again and creates no order (477.622459ms)\n✔ an unreachable Acme answers 500 internal_error without leaking the cause (215.912791ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1575.214625\n"
+              },
+              "score": 1,
+              "weight": 1,
+              "required": true,
+              "fingerprint": {
+                "digest": "cab91107e3fa6ff7def40c02486ab2f3c97b99544597076e18b5a65c7034cbbb",
+                "code": "80a35e792005ddbbcc225da957e7fafb8b75b281db0b0daefa390ae1332df3ea",
+                "data": "69be1695d9c568d779de0977c7e9450d6d6a1153dcbb272870556db7804f82e9",
+                "image": "005fb7969ab5bd0a8759ce0739ff6e135d49f4ef008a7aa288cca1135f25504d"
+              },
+              "scoreDigest": "9d8c6c5dd29089a5f14a621b28638d783ab0bfaf9f2edab9323eb5edad2cb0bd",
+              "reads": {
+                "files": [
+                  {
+                    "path": "package.json",
+                    "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f"
+                  },
+                  {
+                    "path": "src/app.ts",
+                    "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac"
+                  },
+                  {
+                    "path": "src/checkout.ts",
+                    "sha256": "7f6b240e40894b8e110f9eb35519ba8ffb64d95073a9870806e4be9796d261d8"
+                  },
+                  {
+                    "path": "test/helpers/acme.ts",
+                    "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058"
+                  },
+                  {
+                    "path": "test/helpers/app.ts",
+                    "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.d.ts",
+                    "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/dist/index.js",
+                    "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f"
+                  },
+                  {
+                    "path": "vendor/acme-sdk/package.json",
+                    "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a"
+                  }
+                ]
+              },
+              "durationMs": 2945
+            }
+          ],
+          "score": 1,
+          "checks": [
+            {
+              "command": "npm test",
+              "exitCode": 0,
+              "durationMs": 4521,
+              "turn": 1
+            }
+          ],
+          "finalState": {
+            "changedFiles": [
+              {
+                "path": "src/checkout.ts",
+                "status": "modified",
+                "added": 51,
+                "removed": 9
+              }
+            ],
+            "files": {
+              "diff": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/diff.patch",
+                "sha256": "3fab3f68c532f45ded392d8ab531f8a788b74032fc3d4eb4e77539d0cbafb16f",
+                "bytes": 2129
+              },
+              "execs": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/execs.jsonl",
+                "sha256": "69d9c50a35e3499fef563f8f87a110033346e4e2671c286a1a50e53e059ede03",
+                "bytes": 1108
+              },
+              "workspace": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/workspace.tar.gz",
+                "sha256": "f1e54474540f0817a735c7eb75f33332ddbc3a68cdc5d26eee05beb9c4832375",
+                "bytes": 70175
+              },
+              "workspaceManifest": {
+                "path": "checkout-route-b631ca/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/workspace.json",
+                "sha256": "e68bf1a1e48468d82d8386dc504fc3e53ecbdbec0a2ad485d0dfd32f20e977f3",
+                "bytes": 1879
+              }
+            },
+            "artifacts": []
+          },
+          "cost": {
+            "usd": 0.234856,
+            "basis": "reported",
+            "source": "claude-code"
+          }
+        }
+      ],
+      "scores": {
+        "meanScore": 0.8,
+        "passAtK": 1,
+        "passHatK": 0
+      }
+    }
+  ]
+}

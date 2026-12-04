@@ -1,0 +1,579 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "20261204T124554Z_a4d6b58_jacob-cable_8e0p",
+  "trajectory_id": "checkout-route # claude-code:claude-sonnet-5/starter/docker#7",
+  "agent": {
+    "name": "claude-code",
+    "version": "2.1.290 (Claude Code)",
+    "model_name": "claude-sonnet-5"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-04T12:46:00.635Z",
+      "source": "user",
+      "message": "Implement POST /api/checkout in src/checkout.ts using @acme/sdk with idempotent retries and structured AcmeError responses."
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-04T12:46:03.353Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "",
+      "reasoning_content": "This @acme/sdk package and AcmeError aren't something I know, so it's likely a made-up example for this task. I'll look at the existing project structure first.\n\n",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01KuSktZYBTqy78ji8osu7V9",
+          "function_name": "bash",
+          "arguments": {
+            "command": "ls -la && find . -maxdepth 3 -not -path '*/node_modules*' 2>/dev/null"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01KuSktZYBTqy78ji8osu7V9",
+            "content": "{\"stdout\":\"total 44\\ndrwxr-xr-x 1 reeval reeval 4096 Dec  4 12:45 .\\ndrwxr-xr-x 1 reeval reeval 4096 Dec  3 13:31 ..\\n-rw-r--r-- 1 reeval reeval   14 Dec  4 12:45 .gitignore\\n-rw-r--r-- 1 reeval reeval 1898 Dec  4 12:45 README.md\\ndrwxr-xr-x 3 reeval reeval 4096 Dec  4 12:45 node_modules\\n-rw-r--r-- 1 reeval reeval  397 Dec  4 12:45 package-lock.json\\n-rw-r--r-- 1 reeval reeval  265 Dec  4 12:45 package.json\\ndrwxr-xr-x 2 reeval reeval 4096 Dec  4 12:45 src\\ndrwxr-xr-x 3 reeval reeval 4096 Dec  4 12:45 test\\ndrwxr-xr-x 3 reeval reeval 4096 Dec  4 12:45 vendor\\n.\\n./README.md\\n./.gitignore\\n./package.json\\n./vendor\\n./package-lock.json\\n./src\\n./test\\n./vendor/acme-sdk\\n./src/checkout.ts\\n./src/app.ts\\n./test/checkout.test.ts\\n./test/helpers\\n./vendor/acme-sdk/dist\\n./vendor/acme-sdk/package.json\\n./test/helpers/acme.ts\\n./test/helpers/app.ts\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}",
+            "extra": {
+              "ok": true,
+              "durationMs": 46,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-04T12:46:05.939Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "",
+      "reasoning_content": "I'm going to look through the project's existing files: the README, package.json, the checkout and app source files, the test files, and the vendor SDK.\n\n",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_013qSautwgvNxKk2Msuy3cGt",
+          "function_name": "read",
+          "arguments": {
+            "file_path": "README.md"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01W4KYnrShjiicwm989Ay5C8",
+          "function_name": "read",
+          "arguments": {
+            "file_path": "package.json"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01EPs9i3fyRvkbYUeX2tAc5g",
+          "function_name": "read",
+          "arguments": {
+            "file_path": "src/checkout.ts"
+          }
+        },
+        {
+          "tool_call_id": "toolu_019hbzAQYtV6AoxXP4izTtPx",
+          "function_name": "read",
+          "arguments": {
+            "file_path": "src/app.ts"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01JJYYbBZrsSCPhov5yoMTRE",
+          "function_name": "read",
+          "arguments": {
+            "file_path": "test/checkout.test.ts"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01MEPaAfJF9SmmdYxsLqZtoN",
+          "function_name": "read",
+          "arguments": {
+            "file_path": "test/helpers/acme.ts"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01Tvuu1mwf56YKy3ZhW8iNrZ",
+          "function_name": "read",
+          "arguments": {
+            "file_path": "test/helpers/app.ts"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_013qSautwgvNxKk2Msuy3cGt",
+            "content": "{\"type\":\"text\",\"file\":{\"filePath\":\"README.md\",\"content\":\"# acme-starter\\n\\nThe backend of a small shop built on Acme, the commerce API. It talks to Acme through the\\n`@acme/sdk` package. `src/app.ts` exports `handle(request)`, a web-standard handler that routes\\neach request. `src/checkout.ts` handles `POST /api/checkout`.\\n\\n## Develop\\n\\nYou need Node 22.16 or later.\\n\\n```bash\\nnpm install\\nnpm test         # node --test on the TypeScript sources, no build step\\n```\\n\\nThe tests call the hosted Acme API at `https://acme-api.invertase.workers.dev`, or\\n`ACME_BASE_URL` when it is set. Each test file makes a new `acme_test_` key, so the tests need\\nnetwork access but no account.\\n\\nTo call Acme yourself, point the SDK at it with two environment variables:\\n\\n```bash\\nexport ACME_BASE_URL=https://acme-api.invertase.workers.dev\\nexport ACME_API_KEY=acme_test_me\\n```\\n\\nAny key that starts with `acme_test_` works. Each key has its own data, which starts from the\\nsame seed catalog and keeps its state between runs. `acme.reset()` restores the seed data.\\n\\n## `POST /api/checkout`\\n\\nTurns a cart into a paid order.\\n\\nRequest body, JSON:\\n\\n```json\\n{ \\\"cartId\\\": \\\"cart_0001\\\", \\\"paymentToken\\\": \\\"tok_ok\\\", \\\"couponCode\\\": \\\"WELCOME10\\\" }\\n```\\n\\n`couponCode` is optional. A client that retries sends the same `Idempotency-Key` header on each\\ntry. A retry with a key that already placed an order returns that order and places no other.\\n\\nResponses:\\n\\n| Status | Body |\\n|---|---|\\n| 201 | The order, as JSON. A retry with the same `Idempotency-Key` also answers 201 with the first order |\\n| 400 | `invalid_request`: the body is not JSON, or `cartId` or `paymentToken` is missing |\\n| 4xx | An Acme error, with Acme's own status and code, such as 402 `payment_declined`, 404 `not_found`, 409 `cart_empty` or 422 `coupon_invalid` |\\n| 500 | `internal_error`: anything else |\\n\\nEvery error has this body:\\n\\n```json\\n{ \\\"error\\\": { \\\"code\\\": \\\"payment_declined\\\", \\\"message\\\": \\\"The payment was declined\\\" } }\\n```\\n\",\"numLines\":57,\"startLine\":1,\"totalLines\":57}}",
+            "extra": {
+              "ok": true,
+              "durationMs": 14,
+              "outputView": "model"
+            }
+          },
+          {
+            "source_call_id": "toolu_01W4KYnrShjiicwm989Ay5C8",
+            "content": "{\"type\":\"text\",\"file\":{\"filePath\":\"package.json\",\"content\":\"{\\n  \\\"name\\\": \\\"acme-starter\\\",\\n  \\\"private\\\": true,\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"scripts\\\": {\\n    \\\"test\\\": \\\"node --experimental-strip-types --no-warnings --test --test-timeout=30000 \\\\\\\"test/**/*.test.ts\\\\\\\"\\\"\\n  },\\n  \\\"dependencies\\\": {\\n    \\\"@acme/sdk\\\": \\\"file:./vendor/acme-sdk\\\"\\n  }\\n}\\n\",\"numLines\":12,\"startLine\":1,\"totalLines\":12}}",
+            "extra": {
+              "ok": true,
+              "durationMs": 6,
+              "outputView": "model"
+            }
+          },
+          {
+            "source_call_id": "toolu_01EPs9i3fyRvkbYUeX2tAc5g",
+            "content": "{\"type\":\"text\",\"file\":{\"filePath\":\"src/checkout.ts\",\"content\":\"/**\\n * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.\\n *\\n * @param request - The incoming HTTP request.\\n * @returns The response.\\n */\\nexport async function checkout(request: Request): Promise<Response> {\\n  return Response.json(\\n    {\\n      error: {\\n        code: 'not_implemented',\\n        message: `${request.method} /api/checkout is not implemented yet`,\\n      },\\n    },\\n    { status: 501 },\\n  )\\n}\\n\",\"numLines\":18,\"startLine\":1,\"totalLines\":18}}",
+            "extra": {
+              "ok": true,
+              "durationMs": 8,
+              "outputView": "model"
+            }
+          },
+          {
+            "source_call_id": "toolu_019hbzAQYtV6AoxXP4izTtPx",
+            "content": "{\"type\":\"text\",\"file\":{\"filePath\":\"src/app.ts\",\"content\":\"import { checkout } from './checkout.ts'\\n\\n/**\\n * The web-standard entry point of the shop's backend: it routes each request to its handler.\\n *\\n * @param request - The incoming HTTP request.\\n * @returns The response. Unknown routes answer 404 with the error envelope.\\n */\\nexport async function handle(request: Request): Promise<Response> {\\n  const { pathname } = new URL(request.url)\\n  if (request.method === 'POST' && pathname === '/api/checkout') return checkout(request)\\n  return Response.json(\\n    { error: { code: 'not_found', message: `No route for ${request.method} ${pathname}` } },\\n    { status: 404 },\\n  )\\n}\\n\",\"numLines\":17,\"startLine\":1,\"totalLines\":17}}",
+            "extra": {
+              "ok": true,
+              "durationMs": 6,
+              "outputView": "model"
+            }
+          },
+          {
+            "source_call_id": "toolu_01JJYYbBZrsSCPhov5yoMTRE",
+            "content": "{\"type\":\"text\",\"file\":{\"filePath\":\"test/checkout.test.ts\",\"content\":\"import assert from 'node:assert/strict'\\nimport { before, beforeEach, test } from 'node:test'\\nimport { startApp, type TestApp } from './helpers/app.ts'\\n\\nlet app: TestApp\\n\\nbefore(async () => {\\n  app = await startApp()\\n})\\n\\n// Each test starts from the seed data: ids and totals below are exact.\\nbeforeEach(async () => {\\n  await app.acme.reset()\\n})\\n\\ninterface Reply {\\n  status: number\\n  body: unknown\\n}\\n\\nasync function postCheckout(body: unknown, headers: Record<string, string> = {}): Promise<Reply> {\\n  const request = new Request('http://localhost/api/checkout', {\\n    method: 'POST',\\n    headers: { 'Content-Type': 'application/json', ...headers },\\n    body: typeof body === 'string' ? body : JSON.stringify(body),\\n  })\\n  const response = await app.handle(request)\\n  const text = await response.text()\\n  try {\\n    return { status: response.status, body: JSON.parse(text) }\\n  } catch {\\n    assert.fail(\\n      `POST /api/checkout answered ${response.status} with a body that is not JSON: ${text}`,\\n    )\\n  }\\n}\\n\\n/** Places an order with a plain HTTP call to Acme, as another client of Acme would. */\\nasync function postAcmeOrder(body: unknown, headers: Record<string, string>): Promise<Reply> {\\n  const response = await fetch(`${app.baseUrl}/v1/orders`, {\\n    method: 'POST',\\n    headers: {\\n      Authorization: `Bearer ${app.apiKey}`,\\n      'Content-Type': 'application/json',\\n      ...headers,\\n    },\\n    body: JSON.stringify(body),\\n  })\\n  return { status: response.status, body: await response.json() }\\n}\\n\\nasync function cartWith(...lines: [productId: string, quantity: number][]): Promise<string> {\\n  const cart = await app.acme.carts.create()\\n  for (const [productId, quantity] of lines) {\\n    await app.acme.carts.addItem(cart.id, { productId, quantity })\\n  }\\n  return cart.id\\n}\\n\\nasync function orderIds(): Promise<string[]> {\\n  const page = await app.acme.orders.list({ limit: 50 })\\n  return page.data.map((order) => order.id)\\n}\\n\\nfunction assertStatus(reply: Reply, status: number): void {\\n  assert.equal(reply.status, status, `expected ${status}, got ${reply.status}: ${show(reply.body)}`)\\n}\\n\\nfunction assertError(reply: Reply, status: number, code: string): void {\\n  assertStatus(reply, status)\\n  assert.deepEqual(\\n    Object.keys(reply.body as object),\\n    ['error'],\\n    `expected the body { error: { code, message } }, got ${show(reply.body)}`,\\n  )\\n  const { error } = reply.body as { error: { code: unknown; message: unknown } }\\n  assert.equal(error.code, code, `expected error.code ${code}, got ${show(reply.body)}`)\\n  assert.equal(\\n    typeof error.message,\\n    'string',\\n    `expected a string error.message: ${show(reply.body)}`,\\n  )\\n  assert.ok(error.message !== '', 'expected a non-empty error.message')\\n}\\n\\nfunction assertFields(body: unknown, expected: Record<string, unknown>): void {\\n  const actual = Object.fromEntries(\\n    Object.keys(expected).map((key) => [key, (body as Record<string, unknown>)[key]]),\\n  )\\n  assert.deepEqual(actual, expected, `unexpected order: ${show(body)}`)\\n}\\n\\nfunction show(value: unknown): string {\\n  return JSON.stringify(value)\\n}\\n\\ntest('a valid checkout answers 201 with the order', async () => {\\n  const cartId = await cartWith(['prod_002', 2], ['prod_009', 1])\\n\\n  const reply = await postCheckout({ cartId, paymentToken: 'tok_ok' })\\n\\n  assertStatus(reply, 201)\\n  assertFields(reply.body, {\\n    id: 'order_0003',\\n    cartId: 'cart_0001',\\n    status: 'paid',\\n    subtotalCents: 19700,\\n    discountCents: 0,\\n    totalCents: 19700,\\n    couponCode: null,\\n  })\\n  assert.deepEqual(await orderIds(), ['order_0001', 'order_0002', 'order_0003'])\\n})\\n\\ntest('a coupon code is applied to the order', async () => {\\n  const cartId = await cartWith(['prod_004', 1], ['prod_020', 3])\\n\\n  const reply = await postCheckout({ cartId, paymentToken: 'tok_ok', couponCode: 'WELCOME10' })\\n\\n  assertStatus(reply, 201)\\n  assertFields(reply.body, {\\n    id: 'order_0003',\\n    subtotalCents: 17600,\\n    discountCents: 1760,\\n    totalCents: 15840,\\n    couponCode: 'WELCOME10',\\n  })\\n})\\n\\ntest('a retry with the same Idempotency-Key returns the first order and creates no other', async () => {\\n  const cartId = await cartWith(['prod_007', 1])\\n  const body = { cartId, paymentToken: 'tok_ok' }\\n  const headers = { 'Idempotency-Key': 'checkout-retry-1' }\\n\\n  const first = await postCheckout(body, headers)\\n  const retry = await postCheckout(body, headers)\\n\\n  assertStatus(first, 201)\\n  assertStatus(retry, 201)\\n  assertFields(first.body, { id: 'order_0003', totalCents: 11900 })\\n  assert.deepEqual(retry.body, first.body, 'the retry should return the first order unchanged')\\n\\n  const otherCartId = await cartWith(['prod_002', 1])\\n  const direct = await postAcmeOrder({ cartId: otherCartId, paymentToken: 'tok_ok' }, headers)\\n  assertStatus(direct, 201)\\n  assert.equal(\\n    (direct.body as { id: unknown }).id,\\n    'order_0003',\\n    `Acme should know the Idempotency-Key of the first order, got ${show(direct.body)}`,\\n  )\\n  assert.deepEqual(\\n    await orderIds(),\\n    ['order_0001', 'order_0002', 'order_0003'],\\n    'only one order should exist after the retry',\\n  )\\n})\\n\\ntest('two checkouts without an Idempotency-Key place two orders', async () => {\\n  const firstCartId = await cartWith(['prod_002', 1])\\n  const secondCartId = await cartWith(['prod_009', 1])\\n\\n  const first = await postCheckout({ cartId: firstCartId, paymentToken: 'tok_ok' })\\n  const second = await postCheckout({ cartId: secondCartId, paymentToken: 'tok_ok' })\\n\\n  assertStatus(first, 201)\\n  assertStatus(second, 201)\\n  assertFields(first.body, { id: 'order_0003', cartId: firstCartId })\\n  assertFields(second.body, { id: 'order_0004', cartId: secondCartId })\\n  assert.deepEqual(await orderIds(), ['order_0001', 'order_0002', 'order_0003', 'order_0004'])\\n})\\n\\ntest('a declined payment answers 402 payment_declined and creates no order', async () => {\\n  const cartId = await cartWith(['prod_001', 1])\\n\\n  const reply = await postCheckout({ cartId, paymentToken: 'tok_declined' })\\n\\n  assertError(reply, 402, 'payment_declined')\\n  assert.deepEqual(await orderIds(), ['order_0001', 'order_0002'])\\n})\\n\\ntest('an empty cart answers 409 cart_empty', async () => {\\n  const cartId = await cartWith()\\n\\n  assertError(await postCheckout({ cartId, paymentToken: 'tok_ok' }), 409, 'cart_empty')\\n})\\n\\ntest('an unknown cart answers 404 not_found', async () => {\\n  const reply = await postCheckout({ cartId: 'cart_9999', paymentToken: 'tok_ok' })\\n\\n  assertError(reply, 404, 'not_found')\\n})\\n\\ntest('a product out of stock answers 409 insufficient_stock', async () => {\\n  const cartId = await cartWith(['prod_005', 1])\\n\\n  assertError(await postCheckout({ cartId, paymentToken: 'tok_ok' }), 409, 'insufficient_stock')\\n})\\n\\ntest('an expired coupon answers 422 coupon_invalid', async () => {\\n  const cartId = await cartWith(['prod_013', 1])\\n\\n  const reply = await postCheckout({ cartId, paymentToken: 'tok_ok', couponCode: 'EXPIRED20' })\\n\\n  assertError(reply, 422, 'coupon_invalid')\\n})\\n\\ntest('a body that is not JSON answers 400 invalid_request', async () => {\\n  assertError(await postCheckout('{\\\"cartId\\\": '), 400, 'invalid_request')\\n})\\n\\ntest('a body without cartId answers 400 invalid_request', async () => {\\n  assertError(await postCheckout({ paymentToken: 'tok_ok' }), 400, 'invalid_request')\\n})\\n\",\"numLines\":214,\"startLine\":1,\"totalLines\":214}}",
+            "extra": {
+              "ok": true,
+              "durationMs": 5,
+              "outputView": "model"
+            }
+          },
+          {
+            "source_call_id": "toolu_01MEPaAfJF9SmmdYxsLqZtoN",
+            "content": "{\"type\":\"text\",\"file\":{\"filePath\":\"test/helpers/acme.ts\",\"content\":\"const HOSTED_API = 'https://acme-api.invertase.workers.dev'\\n\\n/** An Acme API origin and a test key on it. */\\nexport interface TestKey {\\n  /** `ACME_BASE_URL`, or the hosted Acme API when it is unset. */\\n  baseUrl: string\\n  /** A new `acme_test_` key. */\\n  apiKey: string\\n}\\n\\n/**\\n * Makes a new `acme_test_` key and sets `ACME_BASE_URL` and `ACME_API_KEY` for the SDK. A new key\\n * starts from the seed data, so tests on their own keys share no state.\\n *\\n * @returns The origin and the key the variables now hold.\\n */\\nexport function useNewTestKey(): TestKey {\\n  const baseUrl = process.env.ACME_BASE_URL || HOSTED_API\\n  const apiKey = `acme_test_${crypto.randomUUID()}`\\n  process.env.ACME_BASE_URL = baseUrl\\n  process.env.ACME_API_KEY = apiKey\\n  return { baseUrl, apiKey }\\n}\\n\",\"numLines\":24,\"startLine\":1,\"totalLines\":24}}",
+            "extra": {
+              "ok": true,
+              "durationMs": 9,
+              "outputView": "model"
+            }
+          },
+          {
+            "source_call_id": "toolu_01Tvuu1mwf56YKy3ZhW8iNrZ",
+            "content": "{\"type\":\"text\",\"file\":{\"filePath\":\"test/helpers/app.ts\",\"content\":\"import { Acme } from '@acme/sdk'\\nimport { type TestKey, useNewTestKey } from './acme.ts'\\n\\n/** The app under test, wired to the Acme API with a new test key. */\\nexport interface TestApp extends TestKey {\\n  /** `handle` from `src/app.ts`. */\\n  handle: (request: Request) => Promise<Response>\\n  /** A client of the same API and key, to set up carts and inspect orders. */\\n  acme: Acme\\n}\\n\\n/**\\n * Sets the SDK's environment variables to a new test key, then imports `src/app.ts`.\\n *\\n * The import comes after the variables are set, so a client that the app creates when its module\\n * loads reads them too.\\n *\\n * @returns The app and a client of the same key.\\n */\\nexport async function startApp(): Promise<TestApp> {\\n  const key = useNewTestKey()\\n  const { handle } = await import('../../src/app.ts')\\n  return { ...key, handle, acme: new Acme(key) }\\n}\\n\",\"numLines\":25,\"startLine\":1,\"totalLines\":25}}",
+            "extra": {
+              "ok": true,
+              "durationMs": 8,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-04T12:46:10.128Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "Now let me look at the vendored SDK to understand its API surface.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_0175VDSRANo5yf3wmMw8P6iT",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find vendor/acme-sdk -type f | head -50"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_0175VDSRANo5yf3wmMw8P6iT",
+            "content": "{\"stdout\":\"vendor/acme-sdk/package.json\\nvendor/acme-sdk/dist/index.js\\nvendor/acme-sdk/dist/index.d.ts\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}",
+            "extra": {
+              "ok": true,
+              "durationMs": 15,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-04T12:46:12.435Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01SBYJnEhkxFBSFBuoA4WxDB",
+          "function_name": "read",
+          "arguments": {
+            "file_path": "vendor/acme-sdk/dist/index.d.ts"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01GhVuiSPQkrB1p3F8n7w6a8",
+          "function_name": "read",
+          "arguments": {
+            "file_path": "vendor/acme-sdk/package.json"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01SBYJnEhkxFBSFBuoA4WxDB",
+            "content": "{\"type\":\"text\",\"file\":{\"filePath\":\"vendor/acme-sdk/dist/index.d.ts\",\"content\":\"type _JSONSchema = boolean | JSONSchema;\\ntype SchemaType = \\\"object\\\" | \\\"array\\\" | \\\"string\\\" | \\\"number\\\" | \\\"boolean\\\" | \\\"null\\\" | \\\"integer\\\";\\ntype JSONSchema = {\\n  [k: string]: unknown;\\n  $schema?: \\\"https://json-schema.org/draft/2020-12/schema\\\" | \\\"http://json-schema.org/draft-07/schema#\\\" | \\\"http://json-schema.org/draft-04/schema#\\\";\\n  $id?: string;\\n  $anchor?: string;\\n  $ref?: string;\\n  $dynamicRef?: string;\\n  $dynamicAnchor?: string;\\n  $vocabulary?: Record<string, boolean>;\\n  $comment?: string;\\n  $defs?: Record<string, JSONSchema>;\\n  type?: SchemaType | SchemaType[];\\n  additionalItems?: _JSONSchema;\\n  unevaluatedItems?: _JSONSchema;\\n  prefixItems?: _JSONSchema[];\\n  items?: _JSONSchema | _JSONSchema[];\\n  contains?: _JSONSchema;\\n  additionalProperties?: _JSONSchema;\\n  unevaluatedProperties?: _JSONSchema;\\n  properties?: Record<string, _JSONSchema>;\\n  patternProperties?: Record<string, _JSONSchema>;\\n  dependentSchemas?: Record<string, _JSONSchema>;\\n  propertyNames?: _JSONSchema;\\n  if?: _JSONSchema;\\n  then?: _JSONSchema;\\n  else?: _JSONSchema;\\n  allOf?: JSONSchema[];\\n  anyOf?: JSONSchema[];\\n  oneOf?: JSONSchema[];\\n  not?: _JSONSchema;\\n  multipleOf?: number;\\n  maximum?: number;\\n  exclusiveMaximum?: number | boolean;\\n  minimum?: number;\\n  exclusiveMinimum?: number | boolean;\\n  maxLength?: number;\\n  minLength?: number;\\n  pattern?: string;\\n  maxItems?: number;\\n  minItems?: number;\\n  uniqueItems?: boolean;\\n  maxContains?: number;\\n  minContains?: number;\\n  maxProperties?: number;\\n  minProperties?: number;\\n  required?: string[];\\n  dependentRequired?: Record<string, string[]>;\\n  enum?: Array<string | number | boolean | null>;\\n  const?: string | number | boolean | null;\\n  id?: string;\\n  title?: string;\\n  description?: string;\\n  default?: unknown;\\n  deprecated?: boolean;\\n  readOnly?: boolean;\\n  writeOnly?: boolean;\\n  nullable?: boolean;\\n  examples?: unknown[];\\n  format?: string;\\n  contentMediaType?: string;\\n  contentEncoding?: string;\\n  contentSchema?: JSONSchema;\\n  _prefault?: unknown;\\n};\\ntype BaseSchema = JSONSchema;\\n/** The Standard interface. */\\ninterface StandardTypedV1<Input = unknown, Output = Input> {\\n  /** The Standard properties. */\\n  readonly \\\"~standard\\\": StandardTypedV1.Props<Input, Output>;\\n}\\ndeclare namespace StandardTypedV1 {\\n  /** The Standard properties interface. */\\n  interface Props<Input = unknown, Output = Input> {\\n    /** The version number of the standard. */\\n    readonly version: 1;\\n    /** The vendor name of the schema library. */\\n    readonly vendor: string;\\n    /** Inferred types associated with the schema. */\\n    readonly types?: Types<Input, Output> | undefined;\\n  }\\n  /** The Standard types interface. */\\n  interface Types<Input = unknown, Output = Input> {\\n    /** The input type of the schema. */\\n    readonly input: Input;\\n    /** The output type of the schema. */\\n    readonly output: Output;\\n  }\\n  /** Infers the input type of a Standard. */\\n  type InferInput<Schema extends StandardTypedV1> = NonNullable<Schema[\\\"~standard\\\"][\\\"types\\\"]>[\\\"input\\\"];\\n  /** Infers the output type of a Standard. */\\n  type InferOutput<Schema extends StandardTypedV1> = NonNullable<Schema[\\\"~standard\\\"][\\\"types\\\"]>[\\\"output\\\"];\\n}\\n/** The Standard Schema interface. */\\ninterface StandardSchemaV1<Input = unknown, Output = Input> {\\n  /** The Standard Schema properties. */\\n  readonly \\\"~standard\\\": StandardSchemaV1.Props<Input, Output>;\\n}\\ndeclare namespace StandardSchemaV1 {\\n  /** The Standard Schema properties interface. */\\n  interface Props<Input = unknown, Output = Input> extends StandardTypedV1.Props<Input, Output> {\\n    /** Validates unknown input values. */\\n    readonly validate: (value: unknown, options?: StandardSchemaV1.Options | undefined) => Result<Output> | Promise<Result<Output>>;\\n  }\\n  /** The result interface of the validate function. */\\n  type Result<Output> = SuccessResult<Output> | FailureResult;\\n  /** The result interface if validation succeeds. */\\n  interface SuccessResult<Output> {\\n    /** The typed output value. */\\n    readonly value: Output;\\n    /** The absence of issues indicates success. */\\n    readonly issues?: undefined;\\n  }\\n  interface Options {\\n    /** Implicit support for additional vendor-specific parameters, if needed. */\\n    readonly libraryOptions?: Record<string, unknown> | undefined;\\n  }\\n  /** The result interface if validation fails. */\\n  interface FailureResult {\\n    /** The issues of failed validation. */\\n    readonly issues: ReadonlyArray<Issue>;\\n  }\\n  /** The issue interface of the failure output. */\\n  interface Issue {\\n    /** The error message of the issue. */\\n    readonly message: string;\\n    /** The path of the issue, if any. */\\n    readonly path?: ReadonlyArray<PropertyKey | PathSegment> | undefined;\\n  }\\n  /** The path segment interface of the issue. */\\n  interface PathSegment {\\n    /** The key representing a path segment. */\\n    readonly key: PropertyKey;\\n  }\\n  /** The Standard types interface. */\\n  interface Types<Input = unknown, Output = Input> extends StandardTypedV1.Types<Input, Output> {}\\n  /** Infers the input type of a Standard. */\\n  type InferInput<Schema extends StandardTypedV1> = StandardTypedV1.InferInput<Schema>;\\n  /** Infers the output type of a Standard. */\\n  type InferOutput<Schema extends StandardTypedV1> = StandardTypedV1.InferOutput<Schema>;\\n}\\n/** The Standard JSON Schema interface. */\\ninterface StandardJSONSchemaV1<Input = unknown, Output = Input> {\\n  /** The Standard JSON Schema properties. */\\n  readonly \\\"~standard\\\": StandardJSONSchemaV1.Props<Input, Output>;\\n}\\ndeclare namespace StandardJSONSchemaV1 {\\n  /** The Standard JSON Schema properties interface. */\\n  interface Props<Input = unknown, Output = Input> extends StandardTypedV1.Props<Input, Output> {\\n    /** Methods for generating the input/output JSON Schema. */\\n    readonly jsonSchema: Converter;\\n  }\\n  /** The Standard JSON Schema converter interface. */\\n  interface Converter {\\n    /** Converts the input type to JSON Schema. May throw if conversion is not supported. */\\n    readonly input: (options: StandardJSONSchemaV1.Options) => Record<string, unknown>;\\n    /** Converts the output type to JSON Schema. May throw if conversion is not supported. */\\n    readonly output: (options: StandardJSONSchemaV1.Options) => Record<string, unknown>;\\n  }\\n  /** The target version of the generated JSON Schema.\\n   *\\n   * It is *strongly recommended* that implementers support `\\\"draft-2020-12\\\"` and `\\\"draft-07\\\"`, as they are both in wide use.\\n   *\\n   * The `\\\"openapi-3.0\\\"` target is intended as a standardized specifier for OpenAPI 3.0 which is a superset of JSON Schema `\\\"draft-04\\\"`.\\n   *\\n   * All other targets can be implemented on a best-effort basis. Libraries should throw if they don't support a specified target.\\n   */\\n  type Target = \\\"draft-2020-12\\\" | \\\"draft-07\\\" | \\\"openapi-3.0\\\" | ({} & string);\\n  /** The options for the input/output methods. */\\n  interface Options {\\n    /** Specifies the target version of the generated JSON Schema. Support for all versions is on a best-effort basis. If a given version is not supported, the library should throw. */\\n    readonly target: Target;\\n    /** Implicit support for additional vendor-specific parameters, if needed. */\\n    readonly libraryOptions?: Record<string, unknown> | undefined;\\n  }\\n  /** The Standard types interface. */\\n  interface Types<Input = unknown, Output = Input> extends StandardTypedV1.Types<Input, Output> {}\\n  /** Infers the input type of a Standard. */\\n  type InferInput<Schema extends StandardTypedV1> = StandardTypedV1.InferInput<Schema>;\\n  /** Infers the output type of a Standard. */\\n  type InferOutput<Schema extends StandardTypedV1> = StandardTypedV1.InferOutput<Schema>;\\n}\\ninterface StandardSchemaWithJSONProps<Input = unknown, Output = Input> extends StandardSchemaV1.Props<Input, Output>, StandardJSONSchemaV1.Props<Input, Output> {}\\ndeclare const $output: unique symbol;\\ntype $output = typeof $output;\\ndeclare const $input: unique symbol;\\ntype $input = typeof $input;\\ntype $replace<Meta, S extends $ZodType> = Meta extends $output ? output<S> : Meta extends $input ? input<S> : Meta extends (infer M)[] ? $replace<M, S>[] : Meta extends ((...args: infer P) => infer R) ? (...args: { [K in keyof P]: $replace<P[K], S>; }) => $replace<R, S> : Meta extends object ? { [K in keyof Meta]: $replace<Meta[K], S>; } : Meta;\\ntype MetadataType = object | undefined;\\ndeclare class $ZodRegistry<Meta extends MetadataType = MetadataType, Schema extends $ZodType = $ZodType> {\\n  _meta: Meta;\\n  _schema: Schema;\\n  _map: WeakMap<Schema, $replace<Meta, Schema>>;\\n  _idmap: Map<string, Schema>;\\n  add<S extends Schema>(schema: S, ..._meta: undefined extends Meta ? [$replace<Meta, S>?] : [$replace<Meta, S>]): this;\\n  clear(): this;\\n  remove(schema: Schema): this;\\n  get<S extends Schema>(schema: S): $replace<Meta, S> | undefined;\\n  has(schema: Schema): boolean;\\n}\\ninterface JSONSchemaMeta {\\n  id?: string | undefined;\\n  title?: string | undefined;\\n  description?: string | undefined;\\n  deprecated?: boolean | undefined;\\n  [k: string]: unknown;\\n}\\ninterface GlobalMeta extends JSONSchemaMeta {}\\ntype Processor<T extends $ZodType = $ZodType> = (schema: T, ctx: ToJSONSchemaContext, json: BaseSchema, params: ProcessParams) => void;\\n/**\\n * Called for each schema that has no JSON Schema equivalent. Return a JSON Schema to use in its\\n * place, `\\\"any\\\"` to fall back to the `unrepresentable: \\\"any\\\"` behavior, or `\\\"throw\\\"`/`undefined` to\\n * throw the default error. Throwing from the handler propagates, so custom errors work too.\\n */\\ntype UnrepresentableHandler<T extends $ZodType = $ZodType> = (ctx: {\\n  zodSchema: T;\\n  path: (string | number)[];\\n  /** The error Zod would throw. Distinguishes sites that share a `zodSchema`, e.g. an `undefined`\\n   *  vs a `bigint` member of the same literal. */\\n  message: string;\\n}) => BaseSchema | \\\"throw\\\" | \\\"any\\\" | undefined;\\ninterface JSONSchemaGeneratorParams {\\n  processors: Record<string, Processor>;\\n  /** A registry used to look up metadata for each schema. Any schema with an `id` property will be extracted as a $def.\\n   *  @default globalRegistry */\\n  metadata?: $ZodRegistry<Record<string, any>>;\\n  /** The JSON Schema version to target.\\n   * - `\\\"draft-2020-12\\\"` — Default. JSON Schema Draft 2020-12\\n   * - `\\\"draft-07\\\"` — JSON Schema Draft 7\\n   * - `\\\"draft-04\\\"` — JSON Schema Draft 4\\n   * - `\\\"openapi-3.0\\\"` — OpenAPI 3.0 Schema Object */\\n  target?: \\\"draft-04\\\" | \\\"draft-07\\\" | \\\"draft-2020-12\\\" | \\\"openapi-3.0\\\" | ({} & string) | undefined;\\n  /** How to handle unrepresentable types.\\n   * - `\\\"throw\\\"` — Default. Unrepresentable types throw an error\\n   * - `\\\"any\\\"` — Unrepresentable types become `{}`\\n   * - A function — called once per unrepresentable schema; see {@link UnrepresentableHandler}. */\\n  unrepresentable?: \\\"throw\\\" | \\\"any\\\" | UnrepresentableHandler<$ZodTypes>;\\n  /** Arbitrary custom logic that can be used to modify the generated JSON Schema. */\\n  override?: (ctx: {\\n    zodSchema: $ZodTypes;\\n    jsonSchema: BaseSchema;\\n    path: (string | number)[];\\n  }) => void;\\n  /** Whether to extract the `\\\"input\\\"` or `\\\"output\\\"` type. Relevant to transforms, defaults, coerced primitives, etc.\\n   * - `\\\"output\\\"` — Default. Convert the output schema.\\n   * - `\\\"input\\\"` — Convert the input schema. */\\n  io?: \\\"input\\\" | \\\"output\\\";\\n  cycles?: \\\"ref\\\" | \\\"throw\\\";\\n  reused?: \\\"ref\\\" | \\\"inline\\\";\\n  external?: {\\n    registry: $ZodRegistry<{\\n      id?: string | undefined;\\n    }>;\\n    uri?: ((id: string) => string) | undefined;\\n    defs: Record<string, BaseSchema>;\\n  } | undefined;\\n}\\n/**\\n * Parameters for the toJSONSchema function.\\n */\\ntype ToJSONSchemaParams = Omit<JSONSchemaGeneratorParams, \\\"processors\\\" | \\\"external\\\">;\\ninterface ProcessParams {\\n  schemaPath: $ZodType[];\\n  path: (string | number)[];\\n}\\ninterface Seen {\\n  /** JSON Schema result for this Zod schema */\\n  schema: BaseSchema;\\n  /** A cached version of the schema that doesn't get overwritten during ref resolution */\\n  def?: BaseSchema;\\n  defId?: string | undefined;\\n  /** Number of times this schema was encountered during traversal */\\n  count: number;\\n  /** Cycle path */\\n  cycle?: (string | number)[] | undefined;\\n  isParent?: boolean | undefined;\\n  /** Schema to inherit JSON Schema properties from (set by processor for wrappers) */\\n  ref?: $ZodType | null;\\n  /** JSON Schema property path for this schema */\\n  path?: (string | number)[] | undefined;\\n}\\ninterface ToJSONSchemaContext {\\n  processors: Record<string, Processor>;\\n  metadataRegistry: $ZodRegistry<Record<string, any>>;\\n  target: \\\"draft-04\\\" | \\\"draft-07\\\" | \\\"draft-2020-12\\\" | \\\"openapi-3.0\\\" | ({} & string);\\n  unrepresentable: \\\"throw\\\" | \\\"any\\\" | UnrepresentableHandler;\\n  override: (ctx: {\\n    zodSchema: $ZodType;\\n    jsonSchema: BaseSchema;\\n    path: (string | number)[];\\n  }) => void;\\n  io: \\\"input\\\" | \\\"output\\\";\\n  counter: number;\\n  seen: Map<$ZodType, Seen>;\\n  /** Registry conversions share one `seen` map across every emitted schema. These hold the\\n   * `external` the whole-map passes below last ran for, so the passes are not repeated once per\\n   * schema — and still re-run if the map grows or `external` is swapped. `sharedEmitDoneFor`\\n   * covers both passes in `finalize`: the ref flattening and the `$defs` build.\\n   *\\n   * The passes are valid only while nothing they read has changed, so both are cleared in\\n   * `processSchema()` when the map grows, and in `JSONSchemaGenerator.emit()`, which can also change\\n   * the `cycles` and `reused` they branch on.\\n   *\\n   * One case is deliberately not covered: an `override` callback that writes to\\n   * `metadataRegistry` mid-conversion. It runs inside `finalize`, so a registry conversion has\\n   * nowhere left to clear the guards, and later schemas keep the ids the first pass saw. That\\n   * output was never coherent — before this, whether a shared subschema was inlined or extracted\\n   * depended on which registry entry happened to be emitted when the callback fired. */\\n  sharedDefsExtractedFor?: ToJSONSchemaContext[\\\"external\\\"];\\n  sharedEmitDoneFor?: ToJSONSchemaContext[\\\"external\\\"];\\n  cycles: \\\"ref\\\" | \\\"throw\\\";\\n  reused: \\\"ref\\\" | \\\"inline\\\";\\n  /** The `allOf` array of each intersection encountered during traversal, innermost first. `finalize` folds every emitted object holding one; see `foldIntersection`. */\\n  intersections: BaseSchema[][];\\n  /** Rewrites a processor deferred to `finalize`, where the flatten has resolved every ref and the union branches are in place. */\\n  deferred: (() => void)[];\\n  external?: {\\n    registry: $ZodRegistry<{\\n      id?: string | undefined;\\n    }>;\\n    uri?: ((id: string) => string) | undefined;\\n    defs: Record<string, BaseSchema>;\\n  } | undefined;\\n}\\ntype ZodStandardSchemaWithJSON$1<T> = StandardSchemaWithJSONProps<input<T>, output<T>>;\\ninterface ZodStandardJSONSchemaPayload<T> extends BaseSchema {\\n  \\\"~standard\\\": ZodStandardSchemaWithJSON$1<T>;\\n}\\ntype JWTAlgorithm = \\\"HS256\\\" | \\\"HS384\\\" | \\\"HS512\\\" | \\\"RS256\\\" | \\\"RS384\\\" | \\\"RS512\\\" | \\\"ES256\\\" | \\\"ES384\\\" | \\\"ES512\\\" | \\\"PS256\\\" | \\\"PS384\\\" | \\\"PS512\\\" | \\\"EdDSA\\\" | (string & {});\\ntype MimeTypes = \\\"application/json\\\" | \\\"application/xml\\\" | \\\"application/x-www-form-urlencoded\\\" | \\\"application/javascript\\\" | \\\"application/pdf\\\" | \\\"application/zip\\\" | \\\"application/vnd.ms-excel\\\" | \\\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\\\" | \\\"application/msword\\\" | \\\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\\\" | \\\"application/vnd.ms-powerpoint\\\" | \\\"application/vnd.openxmlformats-officedocument.presentationml.presentation\\\" | \\\"application/octet-stream\\\" | \\\"application/graphql\\\" | \\\"text/html\\\" | \\\"text/plain\\\" | \\\"text/css\\\" | \\\"text/javascript\\\" | \\\"text/csv\\\" | \\\"image/png\\\" | \\\"image/jpeg\\\" | \\\"image/gif\\\" | \\\"image/svg+xml\\\" | \\\"image/webp\\\" | \\\"audio/mpeg\\\" | \\\"audio/ogg\\\" | \\\"audio/wav\\\" | \\\"audio/webm\\\" | \\\"video/mp4\\\" | \\\"video/webm\\\" | \\\"video/ogg\\\" | \\\"font/woff\\\" | \\\"font/woff2\\\" | \\\"font/ttf\\\" | \\\"font/otf\\\" | \\\"multipart/form-data\\\" | (string & {});\\ntype IsAny<T> = 0 extends 1 & T ? true : false;\\ntype Omit$1<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;\\ntype MakePartial<T, K extends keyof T> = Omit$1<T, K> & InexactPartial<Pick<T, K>>;\\ntype NoUndefined<T> = T extends undefined ? never : T;\\ntype LoosePartial<T extends object> = InexactPartial<T> & {\\n  [k: string]: unknown;\\n};\\ntype Mask<Keys extends PropertyKey> = { [K in Keys]?: true; };\\ntype Writeable<T> = { -readonly [P in keyof T]: T[P]; } & {};\\ntype InexactPartial<T> = { [P in keyof T]?: T[P] | undefined; };\\ntype BuiltIn = (((...args: any[]) => any) | (new (...args: any[]) => any)) | {\\n  readonly [Symbol.toStringTag]: string;\\n} | Date | Error | Generator | Promise<unknown> | RegExp;\\ntype MakeReadonly<T> = T extends Map<infer K, infer V> ? ReadonlyMap<K, V> : T extends Set<infer V> ? ReadonlySet<V> : T extends [infer Head, ...infer Tail] ? readonly [Head, ...Tail] : T extends Array<infer V> ? ReadonlyArray<V> : T extends BuiltIn ? T : Readonly<T>;\\ntype SomeObject = Record<PropertyKey, any>;\\ntype Identity<T> = T;\\ntype Flatten<T> = Identity<{ [k in keyof T]: T[k]; }>;\\ntype Prettify<T> = { [K in keyof T]: T[K]; } & {};\\ntype Extend<A extends SomeObject, B extends SomeObject> = Flatten<keyof A & keyof B extends never ? A & B : { [K in keyof A as K extends keyof B ? never : K]: A[K]; } & { [K in keyof B]: B[K]; }>;\\ntype TupleItems = ReadonlyArray<SomeType>;\\ntype AnyFunc = (...args: any[]) => any;\\ntype MaybeAsync<T> = T | Promise<T>;\\ntype EnumValue = string | number;\\ntype EnumLike = Readonly<Record<string, EnumValue>>;\\ntype ToEnum<T extends EnumValue> = Flatten<{ [k in T]: k; }>;\\ntype Literal = string | number | bigint | boolean | null | undefined;\\ntype Primitive = string | number | symbol | bigint | boolean | null | undefined;\\ntype HasLength = {\\n  length: number;\\n};\\ntype Numeric = number | bigint | Date;\\ntype PropValues = Record<string, Set<Primitive>>;\\ntype PrimitiveSet = Set<Primitive>;\\ntype EmptyToNever<T> = keyof T extends never ? never : T;\\ndeclare abstract class Class {\\n  constructor(..._args: any[]);\\n}\\n/** A trait's prototype members: a partial view of its own interface, with `this` typed as the instance. */\\ntype ProtoOf<T> = { [K in keyof T]?: (T[K] extends ((...args: infer A) => infer R) ? (...args: A) => R : T[K]) | undefined; } & ThisType<T>;\\ndeclare const version: {\\n  readonly major: 4;\\n  readonly minor: 6;\\n  readonly patch: number;\\n};\\ninterface ParseContext<T extends $ZodIssueBase = never> {\\n  /** Customize error messages. */\\n  readonly error?: $ZodErrorMap<T>;\\n  /** Include the `input` field in issue objects. Default `false`. */\\n  readonly reportInput?: boolean;\\n  /** Skip eval-based fast path. Default `false`. */\\n  readonly jitless?: boolean;\\n}\\n/** @internal */\\ninterface ParseContextInternal<T extends $ZodIssueBase = never> extends ParseContext<T> {\\n  readonly async?: boolean | undefined;\\n  readonly direction?: \\\"forward\\\" | \\\"backward\\\";\\n  readonly skipChecks?: boolean;\\n  /** Set only by `validate`/`validateAsync`. A container may stop before its next child, never inside one, so a map entry and a tuple's fixed items parse whole. */\\n  readonly abortEarly?: boolean;\\n}\\ninterface ParsePayload<T = unknown> {\\n  value: T;\\n  issues: $ZodRawIssue[];\\n  /** A way to mark a whole payload as aborted. Used in codecs/pipes. */\\n  aborted?: boolean;\\n  /** @internal Set when the value came from a repeat visit to a node still being\\n   * parsed. Its checks run on the node itself, against the finished value. */\\n  memo?: boolean | undefined;\\n}\\ntype CheckFn<T> = (input: ParsePayload<T>) => MaybeAsync<void>;\\ninterface $ZodTypeDef {\\n  type: \\\"string\\\" | \\\"number\\\" | \\\"int\\\" | \\\"boolean\\\" | \\\"bigint\\\" | \\\"symbol\\\" | \\\"null\\\" | \\\"undefined\\\" | \\\"void\\\" | \\\"never\\\" | \\\"any\\\" | \\\"unknown\\\" | \\\"date\\\" | \\\"object\\\" | \\\"record\\\" | \\\"file\\\" | \\\"array\\\" | \\\"tuple\\\" | \\\"union\\\" | \\\"intersection\\\" | \\\"map\\\" | \\\"set\\\" | \\\"enum\\\" | \\\"literal\\\" | \\\"nullable\\\" | \\\"optional\\\" | \\\"nonoptional\\\" | \\\"success\\\" | \\\"transform\\\" | \\\"default\\\" | \\\"prefault\\\" | \\\"catch\\\" | \\\"nan\\\" | \\\"pipe\\\" | \\\"readonly\\\" | \\\"template_literal\\\" | \\\"promise\\\" | \\\"lazy\\\" | \\\"function\\\" | \\\"custom\\\";\\n  error?: $ZodErrorMap<never> | undefined;\\n  checks?: $ZodCheck<never>[];\\n}\\ninterface _$ZodTypeInternals {\\n  /** The `@zod/core` version of this schema */\\n  version: typeof version;\\n  /** Schema definition. */\\n  def: $ZodTypeDef;\\n  /** @internal Randomly generated ID for this schema. */\\n  /** @internal List of deferred initializers. */\\n  deferred: AnyFunc[] | undefined;\\n  /** @internal Parses input and runs all checks (refinements). */\\n  run(payload: ParsePayload<any>, ctx: ParseContextInternal): MaybeAsync<ParsePayload>;\\n  /** @internal Parses input, doesn't run checks. */\\n  parse(payload: ParsePayload<any>, ctx: ParseContextInternal): MaybeAsync<ParsePayload>;\\n  /** @internal  Stores identifiers for the set of traits implemented by this schema. */\\n  traits: Set<string>;\\n  /** @internal Indicates that a schema output type should be considered optional inside objects.\\n   * @default Required\\n   */\\n  /** @internal Three rungs, each strictly stronger than the last:\\n   *   undefined    — required; the container may not omit this slot\\n   *   \\\"optional\\\"   — the container may omit it; nothing is supplied in its place\\n   *   \\\"defaulted\\\"  — the container may omit it AND this schema substitutes a value\\n   * Consumers asking \\\"may the slot be absent?\\\" test `!== undefined`.\\n   * $ZodOptional asks the stronger question and tests `=== \\\"defaulted\\\"`. */\\n  optin?: \\\"optional\\\" | \\\"defaulted\\\" | undefined;\\n  /** @internal */\\n  optout?: \\\"optional\\\" | undefined;\\n  /** @internal The set of literal values that will pass validation. Must be an exhaustive set. Used to determine optionality in z.record().\\n   *\\n   * Defined on: enum, const, literal, null, undefined\\n   * Passthrough: optional, nullable, branded, default, catch, pipe\\n   * Todo: unions?\\n   */\\n  values?: PrimitiveSet | undefined;\\n  /** Default value bubbled up from  */\\n  /** @internal A set of literal discriminators used for the fast path in discriminated unions. */\\n  propValues?: PropValues | undefined;\\n  /** @internal This flag indicates that a schema validation can be represented with a regular expression. Used to determine allowable schemas in z.templateLiteral(). */\\n  pattern: RegExp | undefined;\\n  /** @internal The constructor function of this schema. */\\n  constr: new (def: any) => $ZodType;\\n  /** @internal A catchall object for bag metadata related to this schema. Commonly modified by checks using `onattach`. */\\n  bag: Record<string, unknown>;\\n  /** @internal The set of issues this schema might throw during type checking. */\\n  isst: $ZodIssueBase;\\n  /** @internal Subject to change, not a public API. */\\n  processJSONSchema?: ((ctx: ToJSONSchemaContext, json: BaseSchema, params: ProcessParams) => void) | undefined;\\n  /** An optional method used to override `toJSONSchema` logic. */\\n  toJSONSchema?: () => unknown;\\n  /** @internal The parent of this schema. Only set during certain clone operations. */\\n  parent?: $ZodType | undefined;\\n}\\n/** @internal */\\ninterface $ZodTypeInternals<out O = unknown, out I = unknown> extends _$ZodTypeInternals {\\n  /** @internal The inferred output type */\\n  output: O;\\n  /** @internal The inferred input type */\\n  input: I;\\n}\\ntype $ZodStandardSchema<T> = StandardSchemaV1.Props<input<T>, output<T>>;\\ntype SomeType = {\\n  _zod: _$ZodTypeInternals;\\n};\\ninterface $ZodType<O = unknown, I = unknown, Internals extends $ZodTypeInternals<O, I> = $ZodTypeInternals<O, I>> {\\n  _zod: Internals;\\n  \\\"~standard\\\": $ZodStandardSchema<this>;\\n}\\ninterface _$ZodType<T extends $ZodTypeInternals = $ZodTypeInternals> extends $ZodType<T[\\\"output\\\"], T[\\\"input\\\"], T> {}\\ndeclare const $ZodType: $constructor<$ZodType>;\\ninterface $ZodStringDef extends $ZodTypeDef {\\n  type: \\\"string\\\";\\n  coerce?: boolean;\\n  checks?: $ZodCheck<string>[];\\n}\\ninterface $ZodStringInternals<Input> extends $ZodTypeInternals<string, Input> {\\n  def: $ZodStringDef;\\n  /** @deprecated Internal API, use with caution (not deprecated) */\\n  pattern: RegExp;\\n  /** @deprecated Internal API, use with caution (not deprecated) */\\n  isst: $ZodIssueInvalidType;\\n  bag: LoosePartial<{\\n    minimum: number;\\n    maximum: number;\\n    patterns: Set<RegExp>;\\n    format: string;\\n    contentEncoding: string;\\n    /** the pattern admits strings its `format` keyword forbids, so `toJSONSchema` must not emit it */\\n    laxFormat: boolean;\\n  }>;\\n}\\ninterface $ZodString<Input = unknown> extends _$ZodType<$ZodStringInternals<Input>> {}\\ndeclare const $ZodString: $constructor<$ZodString>;\\ninterface $ZodStringFormatDef<Format extends string = string> extends $ZodStringDef, $ZodCheckStringFormatDef<Format> {}\\ninterface $ZodStringFormatInternals<Format extends string = string> extends $ZodStringInternals<string>, $ZodCheckStringFormatInternals {\\n  def: $ZodStringFormatDef<Format>;\\n}\\ninterface $ZodStringFormat<Format extends string = string> extends $ZodType {\\n  _zod: $ZodStringFormatInternals<Format>;\\n}\\ndeclare const $ZodStringFormat: $constructor<$ZodStringFormat>;\\ninterface $ZodGUIDInternals extends $ZodStringFormatInternals<\\\"guid\\\"> {}\\ninterface $ZodGUID extends $ZodType {\\n  _zod: $ZodGUIDInternals;\\n}\\ndeclare const $ZodGUID: $constructor<$ZodGUID>;\\ninterface $ZodUUIDDef extends $ZodStringFormatDef<\\\"uuid\\\"> {\\n  version?: \\\"v1\\\" | \\\"v2\\\" | \\\"v3\\\" | \\\"v4\\\" | \\\"v5\\\" | \\\"v6\\\" | \\\"v7\\\" | \\\"v8\\\";\\n}\\ninterface $ZodUUIDInternals extends $ZodStringFormatInternals<\\\"uuid\\\"> {\\n  def: $ZodUUIDDef;\\n}\\ninterface $ZodUUID extends $ZodType {\\n  _zod: $ZodUUIDInternals;\\n}\\ndeclare const $ZodUUID: $constructor<$ZodUUID>;\\ninterface $ZodEmailInternals extends $ZodStringFormatInternals<\\\"email\\\"> {}\\ninterface $ZodEmail extends $ZodType {\\n  _zod: $ZodEmailInternals;\\n}\\ndeclare const $ZodEmail: $constructor<$ZodEmail>;\\ninterface $ZodURLDef extends $ZodStringFormatDef<\\\"url\\\"> {\\n  hostname?: RegExp | undefined;\\n  protocol?: RegExp | undefined;\\n  normalize?: boolean | undefined;\\n}\\ninterface $ZodURLInternals extends $ZodStringFormatInternals<\\\"url\\\"> {\\n  def: $ZodURLDef;\\n}\\ninterface $ZodURL extends $ZodType {\\n  _zod: $ZodURLInternals;\\n}\\ndeclare const $ZodURL: $constructor<$ZodURL>;\\ninterface $ZodEmojiInternals extends $ZodStringFormatInternals<\\\"emoji\\\"> {}\\ninterface $ZodEmoji extends $ZodType {\\n  _zod: $ZodEmojiInternals;\\n}\\ndeclare const $ZodEmoji: $constructor<$ZodEmoji>;\\ninterface $ZodNanoIDDef extends $ZodStringFormatDef<\\\"nanoid\\\"> {\\n  length?: number | undefined;\\n}\\ninterface $ZodNanoIDInternals extends $ZodStringFormatInternals<\\\"nanoid\\\"> {\\n  def: $ZodNanoIDDef;\\n}\\ninterface $ZodNanoID extends $ZodType {\\n  _zod: $ZodNanoIDInternals;\\n}\\ndeclare const $ZodNanoID: $constructor<$ZodNanoID>;\\n/**\\n * @deprecated CUID v1 is deprecated by its authors due to information leakage\\n * (timestamps embedded in the id). Use {@link $ZodCUID2} instead.\\n * See https://github.com/paralleldrive/cuid.\\n */\\ninterface $ZodCUIDInternals extends $ZodStringFormatInternals<\\\"cuid\\\"> {}\\n/**\\n * @deprecated CUID v1 is deprecated by its authors due to information leakage\\n * (timestamps embedded in the id). Use {@link $ZodCUID2} instead.\\n * See https://github.com/paralleldrive/cuid.\\n */\\ninterface $ZodCUID extends $ZodType {\\n  _zod: $ZodCUIDInternals;\\n}\\n/**\\n * @deprecated CUID v1 is deprecated by its authors due to information leakage\\n * (timestamps embedded in the id). Use {@link $ZodCUID2} instead.\\n * See https://github.com/paralleldrive/cuid.\\n */\\ndeclare const $ZodCUID: $constructor<$ZodCUID>;\\ninterface $ZodCUID2Internals extends $ZodStringFormatInternals<\\\"cuid2\\\"> {}\\ninterface $ZodCUID2 extends $ZodType {\\n  _zod: $ZodCUID2Internals;\\n}\\ndeclare const $ZodCUID2: $constructor<$ZodCUID2>;\\ninterface $ZodULIDInternals extends $ZodStringFormatInternals<\\\"ulid\\\"> {}\\ninterface $ZodULID extends $ZodType {\\n  _zod: $ZodULIDInternals;\\n}\\ndeclare const $ZodULID: $constructor<$ZodULID>;\\ninterface $ZodXIDInternals extends $ZodStringFormatInternals<\\\"xid\\\"> {}\\ninterface $ZodXID extends $ZodType {\\n  _zod: $ZodXIDInternals;\\n}\\ndeclare const $ZodXID: $constructor<$ZodXID>;\\ninterface $ZodKSUIDInternals extends $ZodStringFormatInternals<\\\"ksuid\\\"> {}\\ninterface $ZodKSUID extends $ZodType {\\n  _zod: $ZodKSUIDInternals;\\n}\\ndeclare const $ZodKSUID: $constructor<$ZodKSUID>;\\ninterface $ZodISODateTimeDef extends $ZodStringFormatDef<\\\"datetime\\\"> {\\n  precision: number | null;\\n  offset: boolean;\\n  local: boolean;\\n}\\ninterface $ZodISODateTimeInternals extends $ZodStringFormatInternals {\\n  def: $ZodISODateTimeDef;\\n}\\ninterface $ZodISODateTime extends $ZodType {\\n  _zod: $ZodISODateTimeInternals;\\n}\\ndeclare const $ZodISODateTime: $constructor<$ZodISODateTime>;\\ninterface $ZodISODateInternals extends $ZodStringFormatInternals<\\\"date\\\"> {}\\ninterface $ZodISODate extends $ZodType {\\n  _zod: $ZodISODateInternals;\\n}\\ndeclare const $ZodISODate: $constructor<$ZodISODate>;\\ninterface $ZodISOTimeDef extends $ZodStringFormatDef<\\\"time\\\"> {\\n  precision?: number | null;\\n}\\ninterface $ZodISOTimeInternals extends $ZodStringFormatInternals<\\\"time\\\"> {\\n  def: $ZodISOTimeDef;\\n}\\ninterface $ZodISOTime extends $ZodType {\\n  _zod: $ZodISOTimeInternals;\\n}\\ndeclare const $ZodISOTime: $constructor<$ZodISOTime>;\\ninterface $ZodISODurationInternals extends $ZodStringFormatInternals<\\\"duration\\\"> {}\\ninterface $ZodISODuration extends $ZodType {\\n  _zod: $ZodISODurationInternals;\\n}\\ndeclare const $ZodISODuration: $constructor<$ZodISODuration>;\\ninterface $ZodIPv4Def extends $ZodStringFormatDef<\\\"ipv4\\\"> {\\n  version?: \\\"v4\\\";\\n}\\ninterface $ZodIPv4Internals extends $ZodStringFormatInternals<\\\"ipv4\\\"> {\\n  def: $ZodIPv4Def;\\n}\\ninterface $ZodIPv4 extends $ZodType {\\n  _zod: $ZodIPv4Internals;\\n}\\ndeclare const $ZodIPv4: $constructor<$ZodIPv4>;\\ninterface $ZodIPv6Def extends $ZodStringFormatDef<\\\"ipv6\\\"> {\\n  version?: \\\"v6\\\";\\n}\\ninterface $ZodIPv6Internals extends $ZodStringFormatInternals<\\\"ipv6\\\"> {\\n  def: $ZodIPv6Def;\\n}\\ninterface $ZodIPv6 extends $ZodType {\\n  _zod: $ZodIPv6Internals;\\n}\\ndeclare const $ZodIPv6: $constructor<$ZodIPv6>;\\ninterface $ZodCIDRv4Def extends $ZodStringFormatDef<\\\"cidrv4\\\"> {\\n  version?: \\\"v4\\\";\\n}\\ninterface $ZodCIDRv4Internals extends $ZodStringFormatInternals<\\\"cidrv4\\\"> {\\n  def: $ZodCIDRv4Def;\\n}\\ninterface $ZodCIDRv4 extends $ZodType {\\n  _zod: $ZodCIDRv4Internals;\\n}\\ndeclare const $ZodCIDRv4: $constructor<$ZodCIDRv4>;\\ninterface $ZodCIDRv6Def extends $ZodStringFormatDef<\\\"cidrv6\\\"> {\\n  version?: \\\"v6\\\";\\n}\\ninterface $ZodCIDRv6Internals extends $ZodStringFormatInternals<\\\"cidrv6\\\"> {\\n  def: $ZodCIDRv6Def;\\n}\\ninterface $ZodCIDRv6 extends $ZodType {\\n  _zod: $ZodCIDRv6Internals;\\n}\\ndeclare const $ZodCIDRv6: $constructor<$ZodCIDRv6>;\\ninterface $ZodBase64Internals extends $ZodStringFormatInternals<\\\"base64\\\"> {}\\ninterface $ZodBase64 extends $ZodType {\\n  _zod: $ZodBase64Internals;\\n}\\ndeclare const $ZodBase64: $constructor<$ZodBase64>;\\ninterface $ZodBase64URLInternals extends $ZodStringFormatInternals<\\\"base64url\\\"> {}\\ninterface $ZodBase64URL extends $ZodType {\\n  _zod: $ZodBase64URLInternals;\\n}\\ndeclare const $ZodBase64URL: $constructor<$ZodBase64URL>;\\ninterface $ZodE164Internals extends $ZodStringFormatInternals<\\\"e164\\\"> {}\\ninterface $ZodE164 extends $ZodType {\\n  _zod: $ZodE164Internals;\\n}\\ndeclare const $ZodE164: $constructor<$ZodE164>;\\ninterface $ZodJWTDef extends $ZodStringFormatDef<\\\"jwt\\\"> {\\n  alg?: JWTAlgorithm | undefined;\\n}\\ninterface $ZodJWTInternals extends $ZodStringFormatInternals<\\\"jwt\\\"> {\\n  def: $ZodJWTDef;\\n}\\ninterface $ZodJWT extends $ZodType {\\n  _zod: $ZodJWTInternals;\\n}\\ndeclare const $ZodJWT: $constructor<$ZodJWT>;\\ninterface $ZodNumberDef extends $ZodTypeDef {\\n  type: \\\"number\\\";\\n  coerce?: boolean;\\n}\\ninterface $ZodNumberInternals<Input = unknown> extends $ZodTypeInternals<number, Input> {\\n  def: $ZodNumberDef;\\n  /** @deprecated Internal API, use with caution (not deprecated) */\\n  pattern: RegExp;\\n  /** @deprecated Internal API, use with caution (not deprecated) */\\n  isst: $ZodIssueInvalidType;\\n  bag: LoosePartial<{\\n    minimum: number;\\n    maximum: number;\\n    exclusiveMinimum: number;\\n    exclusiveMaximum: number;\\n    format: string;\\n    pattern: RegExp;\\n  }>;\\n}\\ninterface $ZodNumber<Input = unknown> extends $ZodType {\\n  _zod: $ZodNumberInternals<Input>;\\n}\\ndeclare const $ZodNumber: $constructor<$ZodNumber>;\\ninterface $ZodBooleanDef extends $ZodTypeDef {\\n  type: \\\"boolean\\\";\\n  coerce?: boolean;\\n  checks?: $ZodCheck<boolean>[];\\n}\\ninterface $ZodBooleanInternals<T = unknown> extends $ZodTypeInternals<boolean, T> {\\n  pattern: RegExp;\\n  def: $ZodBooleanDef;\\n  isst: $ZodIssueInvalidType;\\n}\\ninterface $ZodBoolean<T = unknown> extends $ZodType {\\n  _zod: $ZodBooleanInternals<T>;\\n}\\ndeclare const $ZodBoolean: $constructor<$ZodBoolean>;\\ninterface $ZodBigIntDef extends $ZodTypeDef {\\n  type: \\\"bigint\\\";\\n  coerce?: boolean;\\n}\\ninterface $ZodBigIntInternals<T = unknown> extends $ZodTypeInternals<bigint, T> {\\n  pattern: RegExp;\\n  /** @internal Internal API, use with caution */\\n  def: $ZodBigIntDef;\\n  isst: $ZodIssueInvalidType;\\n  bag: LoosePartial<{\\n    minimum: bigint;\\n    maximum: bigint;\\n    format: string;\\n  }>;\\n}\\ninterface $ZodBigInt<T = unknown> extends $ZodType {\\n  _zod: $ZodBigIntInternals<T>;\\n}\\ndeclare const $ZodBigInt: $constructor<$ZodBigInt>;\\ninterface $ZodSymbolDef extends $ZodTypeDef {\\n  type: \\\"symbol\\\";\\n}\\ninterface $ZodSymbolInternals extends $ZodTypeInternals<symbol, symbol> {\\n  def: $ZodSymbolDef;\\n  isst: $ZodIssueInvalidType;\\n}\\ninterface $ZodSymbol extends $ZodType {\\n  _zod: $ZodSymbolInternals;\\n}\\ndeclare const $ZodSymbol: $constructor<$ZodSymbol>;\\ninterface $ZodUndefinedDef extends $ZodTypeDef {\\n  type: \\\"undefined\\\";\\n}\\ninterface $ZodUndefinedInternals extends $ZodTypeInternals<undefined, undefined> {\\n  pattern: RegExp;\\n  def: $ZodUndefinedDef;\\n  values: PrimitiveSet;\\n  isst: $ZodIssueInvalidType;\\n}\\ninterface $ZodUndefined extends $ZodType {\\n  _zod: $ZodUndefinedInternals;\\n}\\ndeclare const $ZodUndefined: $constructor<$ZodUndefined>;\\ninterface $ZodNullDef extends $ZodTypeDef {\\n  type: \\\"null\\\";\\n}\\ninterface $ZodNullInternals extends $ZodTypeInternals<null, null> {\\n  pattern: RegExp;\\n  def: $ZodNullDef;\\n  values: PrimitiveSet;\\n  isst: $ZodIssueInvalidType;\\n}\\ninterface $ZodNull extends $ZodType {\\n  _zod: $ZodNullInternals;\\n}\\ndeclare const $ZodNull: $constructor<$ZodNull>;\\ninterface $ZodAnyDef extends $ZodTypeDef {\\n  type: \\\"any\\\";\\n}\\ninterface $ZodAnyInternals extends $ZodTypeInternals<any, any> {\\n  def: $ZodAnyDef;\\n  isst: never;\\n}\\ninterface $ZodAny extends $ZodType {\\n  _zod: $ZodAnyInternals;\\n}\\ndeclare const $ZodAny: $constructor<$ZodAny>;\\ninterface $ZodUnknownDef extends $ZodTypeDef {\\n  type: \\\"unknown\\\";\\n}\\ninterface $ZodUnknownInternals extends $ZodTypeInternals<unknown, unknown> {\\n  def: $ZodUnknownDef;\\n  isst: never;\\n}\\ninterface $ZodUnknown extends $ZodType {\\n  _zod: $ZodUnknownInternals;\\n}\\ndeclare const $ZodUnknown: $constructor<$ZodUnknown>;\\ninterface $ZodNeverDef extends $ZodTypeDef {\\n  type: \\\"never\\\";\\n}\\ninterface $ZodNeverInternals extends $ZodTypeInternals<never, never> {\\n  def: $ZodNeverDef;\\n  isst: $ZodIssueInvalidType;\\n}\\ninterface $ZodNever extends $ZodType {\\n  _zod: $ZodNeverInternals;\\n}\\ndeclare const $ZodNever: $constructor<$ZodNever>;\\ninterface $ZodVoidDef extends $ZodTypeDef {\\n  type: \\\"void\\\";\\n}\\ninterface $ZodVoidInternals extends $ZodTypeInternals<void, void> {\\n  def: $ZodVoidDef;\\n  isst: $ZodIssueInvalidType;\\n}\\ninterface $ZodVoid extends $ZodType {\\n  _zod: $ZodVoidInternals;\\n}\\ndeclare const $ZodVoid: $constructor<$ZodVoid>;\\ninterface $ZodDateDef extends $ZodTypeDef {\\n  type: \\\"date\\\";\\n  coerce?: boolean;\\n}\\ninterface $ZodDateInternals<T = unknown> extends $ZodTypeInternals<Date, T> {\\n  def: $ZodDateDef;\\n  isst: $ZodIssueInvalidType;\\n  bag: LoosePartial<{\\n    minimum: Date;\\n    maximum: Date;\\n    format: string;\\n  }>;\\n}\\ninterface $ZodDate<T = unknown> extends $ZodType {\\n  _zod: $ZodDateInternals<T>;\\n}\\ndeclare const $ZodDate: $constructor<$ZodDate>;\\ninterface $ZodArrayDef<T extends SomeType = $ZodType> extends $ZodTypeDef {\\n  type: \\\"array\\\";\\n  element: T;\\n}\\ninterface $ZodArrayInternals<T extends SomeType = $ZodType> extends _$ZodTypeInternals {\\n  def: $ZodArrayDef<T>;\\n  isst: $ZodIssueInvalidType;\\n  output: output<T>[];\\n  input: input<T>[];\\n}\\ninterface $ZodArray<T extends SomeType = $ZodType> extends $ZodType<any, any, $ZodArrayInternals<T>> {}\\ndeclare const $ZodArray: $constructor<$ZodArray>;\\ntype OptionalOutSchema = {\\n  _zod: {\\n    optout: \\\"optional\\\";\\n  };\\n};\\ntype OptionalInSchema = {\\n  _zod: {\\n    optin: \\\"optional\\\" | \\\"defaulted\\\";\\n  };\\n};\\ntype $InferObjectOutput<T extends $ZodLooseShape, Extra extends Record<string, unknown>> = string extends keyof T ? IsAny<T[keyof T]> extends true ? Record<string, unknown> : { [k in string]: output<T[keyof T]>; } : keyof (T & Extra) extends never ? Record<string, never> : Prettify<{ -readonly [k in keyof T as T[k] extends OptionalOutSchema ? never : k]: T[k][\\\"_zod\\\"][\\\"output\\\"]; } & { -readonly [k in keyof T as T[k] extends OptionalOutSchema ? k : never]?: T[k][\\\"_zod\\\"][\\\"output\\\"]; } & Extra>;\\ntype $InferObjectInput<T extends $ZodLooseShape, Extra extends Record<string, unknown>> = string extends keyof T ? IsAny<T[keyof T]> extends true ? Record<string, unknown> : { [k in string]: input<T[keyof T]>; } : keyof (T & Extra) extends never ? Record<string, never> : Prettify<{ -readonly [k in keyof T as T[k] extends OptionalInSchema ? never : k]: T[k][\\\"_zod\\\"][\\\"input\\\"]; } & { -readonly [k in keyof T as T[k] extends OptionalInSchema ? k : never]?: T[k][\\\"_zod\\\"][\\\"input\\\"]; } & Extra>;\\ntype $ZodObjectConfig = {\\n  out: Record<string, unknown>;\\n  in: Record<string, unknown>;\\n};\\ntype $loose = {\\n  out: Record<string, unknown>;\\n  in: Record<string, unknown>;\\n};\\ntype $strict = {\\n  out: {};\\n  in: {};\\n};\\ntype $strip = {\\n  out: {};\\n  in: {};\\n};\\ntype $catchall<T extends SomeType> = {\\n  out: {\\n    [k: string]: output<T>;\\n  };\\n  in: {\\n    [k: string]: input<T>;\\n  };\\n};\\ntype $ZodShape = Readonly<{\\n  [k: string]: $ZodType;\\n}>;\\ninterface $ZodObjectDef<Shape extends $ZodShape = $ZodShape> extends $ZodTypeDef {\\n  type: \\\"object\\\";\\n  shape: Shape;\\n  catchall?: $ZodType | undefined;\\n}\\ninterface $ZodObjectInternals<\\n/** @ts-ignore Cast variance */\\nout Shape extends $ZodShape = $ZodShape, out Config extends $ZodObjectConfig = $ZodObjectConfig> extends _$ZodTypeInternals {\\n  def: $ZodObjectDef<Shape>;\\n  config: Config;\\n  isst: $ZodIssueInvalidType | $ZodIssueUnrecognizedKeys;\\n  propValues: PropValues;\\n  output: $InferObjectOutput<Shape, Config[\\\"out\\\"]>;\\n  input: $InferObjectInput<Shape, Config[\\\"in\\\"]>;\\n  optin?: \\\"optional\\\" | undefined;\\n  optout?: \\\"optional\\\" | undefined;\\n}\\ntype $ZodLooseShape = Record<string, any>;\\ninterface $ZodObject<\\n/** @ts-ignore Cast variance */\\nout Shape extends Readonly<$ZodShape> = Readonly<$ZodShape>, out Params extends $ZodObjectConfig = $ZodObjectConfig> extends $ZodType<any, any, $ZodObjectInternals<Shape, Params>> {}\\ndeclare const $ZodObject: $constructor<$ZodObject>;\\ntype $InferUnionOutput<T extends SomeType> = T extends any ? output<T> : never;\\ntype $InferUnionInput<T extends SomeType> = T extends any ? input<T> : never;\\ninterface $ZodUnionDef<Options extends readonly SomeType[] = readonly $ZodType[]> extends $ZodTypeDef {\\n  type: \\\"union\\\";\\n  options: Options;\\n  inclusive?: boolean;\\n}\\ntype IsOptionalIn<T extends SomeType> = T extends OptionalInSchema ? true : false;\\ntype IsOptionalOut<T extends SomeType> = T extends OptionalOutSchema ? true : false;\\ninterface $ZodUnionInternals<T extends readonly SomeType[] = readonly $ZodType[]> extends _$ZodTypeInternals {\\n  def: $ZodUnionDef<T>;\\n  isst: $ZodIssueInvalidUnion;\\n  pattern: T[number][\\\"_zod\\\"][\\\"pattern\\\"];\\n  values: T[number][\\\"_zod\\\"][\\\"values\\\"];\\n  output: $InferUnionOutput<T[number]>;\\n  input: $InferUnionInput<T[number]>;\\n  optin: IsOptionalIn<T[number]> extends false ? \\\"optional\\\" | \\\"defaulted\\\" | undefined : \\\"optional\\\" | \\\"defaulted\\\";\\n  optout: IsOptionalOut<T[number]> extends false ? \\\"optional\\\" | undefined : \\\"optional\\\";\\n}\\ninterface $ZodUnion<T extends readonly SomeType[] = readonly $ZodType[]> extends $ZodType<any, any, $ZodUnionInternals<T>> {\\n  _zod: $ZodUnionInternals<T>;\\n}\\ndeclare const $ZodUnion: $constructor<$ZodUnion>;\\ninterface $ZodIntersectionDef<Left extends SomeType = $ZodType, Right extends SomeType = $ZodType> extends $ZodTypeDef {\\n  type: \\\"intersection\\\";\\n  left: Left;\\n  right: Right;\\n}\\ninterface $ZodIntersectionInternals<A extends SomeType = $ZodType, B extends SomeType = $ZodType> extends _$ZodTypeInternals {\\n  def: $ZodIntersectionDef<A, B>;\\n  isst: never;\\n  optin: A[\\\"_zod\\\"][\\\"optin\\\"] | B[\\\"_zod\\\"][\\\"optin\\\"];\\n  optout: A[\\\"_zod\\\"][\\\"optout\\\"] | B[\\\"_zod\\\"][\\\"optout\\\"];\\n  output: output<A> & output<B>;\\n  input: input<A> & input<B>;\\n}\\ninterface $ZodIntersection<A extends SomeType = $ZodType, B extends SomeType = $ZodType> extends $ZodType {\\n  _zod: $ZodIntersectionInternals<A, B>;\\n}\\ndeclare const $ZodIntersection: $constructor<$ZodIntersection>;\\ninterface $ZodTupleDef<T extends TupleItems = readonly $ZodType[], Rest extends SomeType | null = $ZodType | null> extends $ZodTypeDef {\\n  type: \\\"tuple\\\";\\n  items: T;\\n  rest: Rest;\\n}\\ntype $InferTupleInputType<T extends TupleItems, Rest extends SomeType | null> = [...TupleInputTypeWithOptionals<T>, ...(Rest extends SomeType ? input<Rest>[] : [])];\\ntype TupleInputTypeNoOptionals<T extends TupleItems> = { [k in keyof T]: input<T[k]>; };\\ntype TupleInputTypeWithOptionals<T extends TupleItems> = T extends readonly [...infer Prefix extends SomeType[], infer Tail extends SomeType] ? Tail[\\\"_zod\\\"][\\\"optin\\\"] extends \\\"optional\\\" | \\\"defaulted\\\" ? [...TupleInputTypeWithOptionals<Prefix>, input<Tail>?] : TupleInputTypeNoOptionals<T> : [];\\ntype $InferTupleOutputType<T extends TupleItems, Rest extends SomeType | null> = [...TupleOutputTypeWithOptionals<T>, ...(Rest extends SomeType ? output<Rest>[] : [])];\\ntype TupleOutputTypeNoOptionals<T extends TupleItems> = { [k in keyof T]: output<T[k]>; };\\ntype TupleOutputTypeWithOptionals<T extends TupleItems> = T extends readonly [...infer Prefix extends SomeType[], infer Tail extends SomeType] ? Tail[\\\"_zod\\\"][\\\"optout\\\"] extends \\\"optional\\\" ? [...TupleOutputTypeWithOptionals<Prefix>, output<Tail>?] : TupleOutputTypeNoOptionals<T> : [];\\ninterface $ZodTupleInternals<T extends TupleItems = readonly $ZodType[], Rest extends SomeType | null = $ZodType | null> extends _$ZodTypeInternals {\\n  def: $ZodTupleDef<T, Rest>;\\n  isst: $ZodIssueInvalidType | $ZodIssueTooBig<unknown[]> | $ZodIssueTooSmall<unknown[]>;\\n  output: $InferTupleOutputType<T, Rest>;\\n  input: $InferTupleInputType<T, Rest>;\\n}\\ninterface $ZodTuple<T extends TupleItems = readonly $ZodType[], Rest extends SomeType | null = $ZodType | null> extends $ZodType {\\n  _zod: $ZodTupleInternals<T, Rest>;\\n}\\ndeclare const $ZodTuple: $constructor<$ZodTuple>;\\ntype $ZodRecordKey = $ZodType<string | number | symbol, unknown>;\\ninterface $ZodRecordDef<Key extends $ZodRecordKey = $ZodRecordKey, Value extends SomeType = $ZodType> extends $ZodTypeDef {\\n  type: \\\"record\\\";\\n  keyType: Key;\\n  valueType: Value;\\n  /** @default \\\"strict\\\" - errors on keys not matching keyType. \\\"loose\\\" passes through non-matching keys unchanged. */\\n  mode?: \\\"strict\\\" | \\\"loose\\\";\\n  partial?: boolean;\\n}\\ntype $InferZodRecordOutput<Key extends $ZodRecordKey = $ZodRecordKey, Value extends SomeType = $ZodType> = Key extends $partial ? Partial<Record<output<Key>, output<Value>>> : Record<output<Key>, output<Value>>;\\ntype $InferZodRecordInput<Key extends $ZodRecordKey = $ZodRecordKey, Value extends SomeType = $ZodType> = Key extends $partial ? Partial<Record<input<Key> & PropertyKey, input<Value>>> : [Value] extends [OptionalInSchema] ? Partial<Record<input<Key> & PropertyKey, input<Value>>> : Record<input<Key> & PropertyKey, input<Value>>;\\ninterface $ZodRecordInternals<Key extends $ZodRecordKey = $ZodRecordKey, Value extends SomeType = $ZodType> extends $ZodTypeInternals {\\n  def: $ZodRecordDef<Key, Value>;\",\"numLines\":990,\"startLine\":1,\"totalLines\":2447,\"truncatedByTokenCap\":true}}",
+            "extra": {
+              "ok": true,
+              "durationMs": 346,
+              "outputView": "model"
+            }
+          },
+          {
+            "source_call_id": "toolu_01GhVuiSPQkrB1p3F8n7w6a8",
+            "content": "{\"type\":\"text\",\"file\":{\"filePath\":\"vendor/acme-sdk/package.json\",\"content\":\"{\\n  \\\"name\\\": \\\"@acme/sdk\\\",\\n  \\\"version\\\": \\\"2.0.0\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"types\\\": \\\"./dist/index.d.ts\\\",\\n  \\\"exports\\\": {\\n    \\\".\\\": {\\n      \\\"types\\\": \\\"./dist/index.d.ts\\\",\\n      \\\"default\\\": \\\"./dist/index.js\\\"\\n    }\\n  }\\n}\\n\",\"numLines\":13,\"startLine\":1,\"totalLines\":13}}",
+            "extra": {
+              "ok": true,
+              "durationMs": 7,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-04T12:46:14.771Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "",
+      "reasoning_content": "I'm looking through this large bundled zod-internals file, which isn't what I need. I'll grep for \"class Acme\" and the parts around it to find the actual Acme class API.\n\n",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_019CmW7o7BQdDRAdp4Ko7fPi",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"declare class Acme\\|^declare class Acme\\|export.*Acme\\|AcmeError\\|class AcmeError\\|carts\\|orders\\|interface.*Order\\|interface.*Cart\\|checkout\" vendor/acme-sdk/dist/index.d.ts | head -100"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_019CmW7o7BQdDRAdp4Ko7fPi",
+            "content": "{\"stdout\":\"2180:export declare class AcmeError extends Error {\\n2192:/** Whether a value is an `AcmeError`, also across copies of this package. */\\n2193:export declare function isAcmeError(value: unknown): value is AcmeError;\\n2196: * or not the error envelope. An error the server reported is an `AcmeError` instead.\\n2198:export declare class AcmeConnectionError extends Error {\\n2260:/** An order. The items and prices are those of the cart at checkout. */\\n2307:/** Input of `carts.addItem`. Adding a product already in the cart adds to its quantity. */\\n2312:/** Input of `carts.addItem`. */\\n2314:/** Input of `carts.updateItem`. It sets the quantity. Use `carts.removeItem` to remove. */\\n2318:/** Input of `carts.updateItem`. */\\n2321: * Input of `orders.create`. A repeated `idempotencyKey` returns the first order and creates\\n2330:/** Input of `orders.create`. */\\n2333: * Input of `orders.list`. A `cursor` must be the id of an order of the tenant, whatever its\\n2345:/** Input of `orders.list`. */\\n2356:   * @throws AcmeError `invalid_request` for a cursor that is not the id of a product in the list.\\n2359:  /** @throws AcmeError `not_found` for an unknown id. */\\n2363:interface CartService {\\n2366:  /** @throws AcmeError `not_found` for an unknown cart. */\\n2369:   * @throws AcmeError `not_found` for an unknown cart or product, or `invalid_request` when the\\n2373:  /** @throws AcmeError `not_found` for an unknown cart, or a product not in the cart. */\\n2375:  /** @throws AcmeError `not_found` for an unknown cart, or a product not in the cart. */\\n2378:/** Place and manage orders. */\\n2379:interface OrderService {\\n2383:   * @throws AcmeError `not_found`, `cart_empty`, `insufficient_stock`, `coupon_invalid` or\\n2388:   * Lists orders by id.\\n2390:   * @throws AcmeError `invalid_request` for a cursor that is not the id of an order of any status.\\n2393:  /** @throws AcmeError `not_found` for an unknown id. */\\n2398:   * @throws AcmeError `not_found`, or `order_not_cancelable` for a `shipped` or `canceled` order.\\n2404: * Every error is an `AcmeError`, except that an implementation over the network, such as the SDK,\\n2409:  carts: CartService;\\n2410:  orders: OrderService;\\n2415:export interface AcmeOptions {\\n2429:export declare class Acme implements AcmeServices {\\n2434:  readonly carts: CartService;\\n2436:  readonly orders: OrderService;\\n2447:export type { AcmeServices, AddCartItemInput, Cart, CartItem, CartService, CreateOrderInput, ErrorCode, ErrorEnvelope, Order, OrderListInput, OrderService, OrderStatus, Page, Product, ProductListInput, ProductService, ResetResult, UpdateCartItemInput };\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}",
+            "extra": {
+              "ok": true,
+              "durationMs": 17,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-04T12:46:18.591Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01Dq3Cx7udyATKM5iZnZisiW",
+          "function_name": "read",
+          "arguments": {
+            "file_path": "vendor/acme-sdk/dist/index.d.ts",
+            "offset": 2170,
+            "limit": 280
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01Dq3Cx7udyATKM5iZnZisiW",
+            "content": "{\"type\":\"text\",\"file\":{\"filePath\":\"vendor/acme-sdk/dist/index.d.ts\",\"content\":\"      payment_declined: \\\"payment_declined\\\";\\n      rate_limited: \\\"rate_limited\\\";\\n      unauthorized: \\\"unauthorized\\\";\\n    }>;\\n    message: ZodString;\\n  }, $strip>;\\n}, $strip>;\\n/** The body of every error response. */\\ntype ErrorEnvelope = output<typeof ErrorEnvelopeSchema>;\\n/** An error with a stable `code` and the HTTP `status` it maps to. */\\nexport declare class AcmeError extends Error {\\n  readonly code: ErrorCode;\\n  readonly status: number;\\n  /**\\n   * @param code - The error code.\\n   * @param message - A message for a person.\\n   * @param status - Overrides the code's status, for a response from a server.\\n   */\\n  constructor(code: ErrorCode, message: string, status?: number);\\n  /** The envelope this error is sent as. */\\n  toEnvelope(): ErrorEnvelope;\\n}\\n/** Whether a value is an `AcmeError`, also across copies of this package. */\\nexport declare function isAcmeError(value: unknown): value is AcmeError;\\n/**\\n * Thrown when no usable acme response arrived: the network failed, or the response was not JSON\\n * or not the error envelope. An error the server reported is an `AcmeError` instead.\\n */\\nexport declare class AcmeConnectionError extends Error {\\n  /** The HTTP status, when a response arrived. */\\n  readonly status: number | undefined;\\n  /**\\n   * @param message - A message for a person.\\n   * @param options - The HTTP `status` of the response, if any, and the underlying `cause`.\\n   */\\n  constructor(message: string, options?: {\\n    status?: number;\\n    cause?: unknown;\\n  });\\n}\\n/** The statuses an order moves through. */\\ndeclare const OrderStatusSchema: ZodEnum<{\\n  canceled: \\\"canceled\\\";\\n  paid: \\\"paid\\\";\\n  shipped: \\\"shipped\\\";\\n}>;\\n/** One of `paid`, `shipped` or `canceled`. */\\ntype OrderStatus = output<typeof OrderStatusSchema>;\\n/** A product in the catalog. Money is integer cents in USD. */\\ndeclare const ProductSchema: ZodObject<{\\n  id: ZodString;\\n  name: ZodString;\\n  description: ZodString;\\n  category: ZodEnum<{\\n    audio: \\\"audio\\\";\\n    computing: \\\"computing\\\";\\n    home: \\\"home\\\";\\n    outdoors: \\\"outdoors\\\";\\n  }>;\\n  priceCents: ZodNumber;\\n  stock: ZodNumber;\\n}, $strip>;\\n/** A product in the catalog. */\\ntype Product = output<typeof ProductSchema>;\\n/** A priced line of a cart or an order. */\\ndeclare const CartItemSchema: ZodObject<{\\n  productId: ZodString;\\n  name: ZodString;\\n  unitPriceCents: ZodNumber;\\n  quantity: ZodNumber;\\n  lineTotalCents: ZodNumber;\\n}, $strip>;\\n/** A priced line of a cart or an order. */\\ntype CartItem = output<typeof CartItemSchema>;\\n/** A cart with its priced items and subtotal. */\\ndeclare const CartSchema: ZodObject<{\\n  id: ZodString;\\n  items: ZodArray<ZodObject<{\\n    productId: ZodString;\\n    name: ZodString;\\n    unitPriceCents: ZodNumber;\\n    quantity: ZodNumber;\\n    lineTotalCents: ZodNumber;\\n  }, $strip>>;\\n  subtotalCents: ZodNumber;\\n  createdAt: ZodString;\\n  updatedAt: ZodString;\\n}, $strip>;\\n/** A cart with its priced items and subtotal. */\\ntype Cart = output<typeof CartSchema>;\\n/** An order. The items and prices are those of the cart at checkout. */\\ndeclare const OrderSchema: ZodObject<{\\n  id: ZodString;\\n  cartId: ZodString;\\n  status: ZodEnum<{\\n    canceled: \\\"canceled\\\";\\n    paid: \\\"paid\\\";\\n    shipped: \\\"shipped\\\";\\n  }>;\\n  items: ZodArray<ZodObject<{\\n    productId: ZodString;\\n    name: ZodString;\\n    unitPriceCents: ZodNumber;\\n    quantity: ZodNumber;\\n    lineTotalCents: ZodNumber;\\n  }, $strip>>;\\n  subtotalCents: ZodNumber;\\n  discountCents: ZodNumber;\\n  totalCents: ZodNumber;\\n  couponCode: ZodNullable<ZodString>;\\n  createdAt: ZodString;\\n  updatedAt: ZodString;\\n}, $strip>;\\n/** An order. */\\ntype Order = output<typeof OrderSchema>;\\n/** One page of a list, with the cursor of the next page. */\\ninterface Page<T> {\\n  data: T[];\\n  nextCursor: string | null;\\n}\\n/**\\n * Input of `products.list`. A `cursor` must be the id of a product in the list being paged, that\\n * is, one that matches `q` and `category`.\\n */\\ndeclare const ProductListInputSchema: ZodObject<{\\n  q: ZodOptional<ZodString>;\\n  category: ZodOptional<ZodEnum<{\\n    audio: \\\"audio\\\";\\n    computing: \\\"computing\\\";\\n    home: \\\"home\\\";\\n    outdoors: \\\"outdoors\\\";\\n  }>>;\\n  cursor: ZodOptional<ZodString>;\\n  limit: ZodOptional<ZodNumber>;\\n}, $strict>;\\n/** Input of `products.list`. */\\ntype ProductListInput = output<typeof ProductListInputSchema>;\\n/** Input of `carts.addItem`. Adding a product already in the cart adds to its quantity. */\\ndeclare const AddCartItemInputSchema: ZodObject<{\\n  productId: ZodString;\\n  quantity: ZodNumber;\\n}, $strict>;\\n/** Input of `carts.addItem`. */\\ntype AddCartItemInput = output<typeof AddCartItemInputSchema>;\\n/** Input of `carts.updateItem`. It sets the quantity. Use `carts.removeItem` to remove. */\\ndeclare const UpdateCartItemInputSchema: ZodObject<{\\n  quantity: ZodNumber;\\n}, $strict>;\\n/** Input of `carts.updateItem`. */\\ntype UpdateCartItemInput = output<typeof UpdateCartItemInputSchema>;\\n/**\\n * Input of `orders.create`. A repeated `idempotencyKey` returns the first order and creates\\n * nothing. Over HTTP it travels in the `Idempotency-Key` header.\\n */\\ndeclare const CreateOrderInputSchema: ZodObject<{\\n  cartId: ZodString;\\n  paymentToken: ZodString;\\n  couponCode: ZodOptional<ZodString>;\\n  idempotencyKey: ZodOptional<ZodString>;\\n}, $strict>;\\n/** Input of `orders.create`. */\\ntype CreateOrderInput = output<typeof CreateOrderInputSchema>;\\n/**\\n * Input of `orders.list`. A `cursor` must be the id of an order of the tenant, whatever its\\n * status, so a cursor stays valid when its order changes status between pages.\\n */\\ndeclare const OrderListInputSchema: ZodObject<{\\n  cursor: ZodOptional<ZodString>;\\n  limit: ZodOptional<ZodNumber>;\\n  status: ZodOptional<ZodEnum<{\\n    canceled: \\\"canceled\\\";\\n    paid: \\\"paid\\\";\\n    shipped: \\\"shipped\\\";\\n  }>>;\\n}, $strict>;\\n/** Input of `orders.list`. */\\ntype OrderListInput = output<typeof OrderListInputSchema>;\\n/** Result of `reset`. */\\ninterface ResetResult {\\n  ok: true;\\n}\\n/** Read the catalog. */\\ninterface ProductService {\\n  /**\\n   * Lists products by id, filtered by a text match on name and description, and by category.\\n   *\\n   * @throws AcmeError `invalid_request` for a cursor that is not the id of a product in the list.\\n   */\\n  list(input?: ProductListInput): Promise<Page<Product>>;\\n  /** @throws AcmeError `not_found` for an unknown id. */\\n  get(id: string): Promise<Product>;\\n}\\n/** Build a cart. */\\ninterface CartService {\\n  /** Creates an empty cart. */\\n  create(): Promise<Cart>;\\n  /** @throws AcmeError `not_found` for an unknown cart. */\\n  get(id: string): Promise<Cart>;\\n  /**\\n   * @throws AcmeError `not_found` for an unknown cart or product, or `invalid_request` when the\\n   * line would pass `MAX_ITEM_QUANTITY`.\\n   */\\n  addItem(cartId: string, input: AddCartItemInput): Promise<Cart>;\\n  /** @throws AcmeError `not_found` for an unknown cart, or a product not in the cart. */\\n  updateItem(cartId: string, productId: string, input: UpdateCartItemInput): Promise<Cart>;\\n  /** @throws AcmeError `not_found` for an unknown cart, or a product not in the cart. */\\n  removeItem(cartId: string, productId: string): Promise<Cart>;\\n}\\n/** Place and manage orders. */\\ninterface OrderService {\\n  /**\\n   * Checks out a cart: decrements stock, empties the cart and returns the order.\\n   *\\n   * @throws AcmeError `not_found`, `cart_empty`, `insufficient_stock`, `coupon_invalid` or\\n   * `payment_declined`.\\n   */\\n  create(input: CreateOrderInput): Promise<Order>;\\n  /**\\n   * Lists orders by id.\\n   *\\n   * @throws AcmeError `invalid_request` for a cursor that is not the id of an order of any status.\\n   */\\n  list(input?: OrderListInput): Promise<Page<Order>>;\\n  /** @throws AcmeError `not_found` for an unknown id. */\\n  get(id: string): Promise<Order>;\\n  /**\\n   * Cancels a `paid` order and returns its stock.\\n   *\\n   * @throws AcmeError `not_found`, or `order_not_cancelable` for a `shipped` or `canceled` order.\\n   */\\n  cancel(id: string): Promise<Order>;\\n}\\n/**\\n * The one contract of acme: the HTTP routes, the SDK and the MCP tools all have these operations.\\n * Every error is an `AcmeError`, except that an implementation over the network, such as the SDK,\\n * throws an `AcmeConnectionError` when no usable response arrives.\\n */\\ninterface AcmeServices {\\n  products: ProductService;\\n  carts: CartService;\\n  orders: OrderService;\\n  /** Restores the seed data of the tenant. */\\n  reset(): Promise<ResetResult>;\\n}\\n/** Options of the `Acme` client. */\\nexport interface AcmeOptions {\\n  /** The API key. Defaults to `ACME_API_KEY`. */\\n  apiKey?: string;\\n  /** The server's origin. Defaults to `ACME_BASE_URL`, then `http://localhost:8787`. */\\n  baseUrl?: string;\\n  /** The `fetch` to send requests with. Defaults to the global one. */\\n  fetch?: typeof fetch;\\n  /**\\n   * Milliseconds a request may take, the response body included, before it rejects with an\\n   * `AcmeConnectionError`. Defaults to 30000. 0 disables the timeout.\\n   */\\n  timeoutMs?: number;\\n}\\n/** A client for the acme HTTP API. */\\nexport declare class Acme implements AcmeServices {\\n  #private;\\n  /** The product catalog. */\\n  readonly products: ProductService;\\n  /** Carts. */\\n  readonly carts: CartService;\\n  /** Orders. */\\n  readonly orders: OrderService;\\n  /**\\n   * @param options - The API key, server, `fetch` and timeout. Each falls back to its default.\\n   * @throws Error when no API key is given and `ACME_API_KEY` is not set, when the key cannot be\\n   * sent in an HTTP header, when the base URL is not an http or https URL, or when `timeoutMs`\\n   * is not an integer from 0 to 2147483647.\\n   */\\n  constructor(options?: AcmeOptions);\\n  /** Restores the seed data of this API key. */\\n  reset(): Promise<ResetResult>;\\n}\\nexport type { AcmeServices, AddCartItemInput, Cart, CartItem, CartService, CreateOrderInput, ErrorCode, ErrorEnvelope, Order, OrderListInput, OrderService, OrderStatus, Page, Product, ProductListInput, ProductService, ResetResult, UpdateCartItemInput };\",\"numLines\":278,\"startLine\":2170,\"totalLines\":2447}}",
+            "extra": {
+              "ok": true,
+              "durationMs": 13,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-04T12:46:19.901Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "",
+      "reasoning_content": "I've got what I need now, so next I'll pull up the ErrorCode enum around lines 2150 to 2180 to see the full list of codes.\n\n",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_018suLSpLyas5fvc6jj5i4py",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"ErrorCode\\b\" vendor/acme-sdk/dist/index.d.ts | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_018suLSpLyas5fvc6jj5i4py",
+            "content": "{\"stdout\":\"2158:type ErrorCode = keyof typeof ERROR_STATUS;\\n2181:  readonly code: ErrorCode;\\n2188:  constructor(code: ErrorCode, message: string, status?: number);\\n2447:export type { AcmeServices, AddCartItemInput, Cart, CartItem, CartService, CreateOrderInput, ErrorCode, ErrorEnvelope, Order, OrderListInput, OrderService, OrderStatus, Page, Product, ProductListInput, ProductService, ResetResult, UpdateCartItemInput };\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}",
+            "extra": {
+              "ok": true,
+              "durationMs": 18,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-04T12:46:22.407Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "Now let's check `AcmeConnectionError` usage for retries, and check the `idempotencyKey` input handling for non-network retries (client timeouts). Let's also check the dist/index.js for retry semantics hints (not needed). Now I'll write the implementation.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01URpZUN5DvuzSaRzczwbbuH",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"ERROR_STATUS\" -A 20 vendor/acme-sdk/dist/index.d.ts | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01URpZUN5DvuzSaRzczwbbuH",
+            "content": "{\"stdout\":\"2145:declare const ERROR_STATUS: {\\n2146-  readonly unauthorized: 401;\\n2147-  readonly invalid_request: 400;\\n2148-  readonly not_found: 404;\\n2149-  readonly insufficient_stock: 409;\\n2150-  readonly cart_empty: 409;\\n2151-  readonly payment_declined: 402;\\n2152-  readonly coupon_invalid: 422;\\n2153-  readonly order_not_cancelable: 409;\\n2154-  readonly rate_limited: 429;\\n2155-  readonly internal_error: 500;\\n2156-};\\n2157-/** One of the error codes of the API. */\\n2158:type ErrorCode = keyof typeof ERROR_STATUS;\\n2159-/** The body of every error response. */\\n2160-declare const ErrorEnvelopeSchema: ZodObject<{\\n2161-  error: ZodObject<{\\n2162-    code: ZodEnum<{\\n2163-      cart_empty: \\\"cart_empty\\\";\\n2164-      coupon_invalid: \\\"coupon_invalid\\\";\\n2165-      insufficient_stock: \\\"insufficient_stock\\\";\\n2166-      internal_error: \\\"internal_error\\\";\\n2167-      invalid_request: \\\"invalid_request\\\";\\n2168-      not_found: \\\"not_found\\\";\\n2169-      order_not_cancelable: \\\"order_not_cancelable\\\";\\n2170-      payment_declined: \\\"payment_declined\\\";\\n2171-      rate_limited: \\\"rate_limited\\\";\\n2172-      unauthorized: \\\"unauthorized\\\";\\n2173-    }>;\\n2174-    message: ZodString;\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}",
+            "extra": {
+              "ok": true,
+              "durationMs": 16,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-04T12:46:25.405Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "",
+      "reasoning_content": "I've got the picture now: in this handler, \"idempotent retries\" means passing a key derived from the Idempotency-Key header into orders.create and retrying transient network failures like AcmeConnectionError with that same key. Next I'll lay out checkout.ts, starting with parsing the request.\n\nI'm parsing the body as JSON and returning 400 if that fails, then checking that cartId and paymentToken are present strings. Next I'll pull out the optional couponCode and the Idempotency-Key header, and set up an Acme client that reads its config from the environment. Retries will cover only AcmeConnectionError with exponential backoff, since an AcmeError wouldn't change on retry. I also want to check whether the SDK already retries internally so I don't duplicate it.\n\n",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01UoXymeXSa7wvT7jUPrHSPQ",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"retry\\|Retry\\|timeoutMs\\|AcmeConnectionError\" vendor/acme-sdk/dist/index.js | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01UoXymeXSa7wvT7jUPrHSPQ",
+            "content": "{\"stdout\":\"2420:\\t\\t\\t\\t\\tconst retryResult = def.keyType._zod.run({\\n2424:\\t\\t\\t\\t\\tif (retryResult instanceof Promise) throw new Error(\\\"Async schemas not supported in object keys currently\\\");\\n2425:\\t\\t\\t\\t\\tif (retryResult.issues.length === 0) keyResult = retryResult;\\n5441:var AcmeConnectionError = class extends Error {\\n5450:\\t\\tthis.name = \\\"AcmeConnectionError\\\";\\n5584:\\t#timeoutMs;\\n5588:\\t* sent in an HTTP header, when the base URL is not an http or https URL, or when `timeoutMs`\\n5599:\\t\\tconst timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;\\n5600:\\t\\tif (!Number.isInteger(timeoutMs) || timeoutMs < 0 || timeoutMs > MAX_TIMEOUT_MS) throw new Error(`Acme needs a timeoutMs that is an integer from 0 to ${MAX_TIMEOUT_MS}, where 0 means no timeout (got ${timeoutMs})`);\\n5601:\\t\\tthis.#timeoutMs = timeoutMs;\\n5641:\\t\\tif (this.#timeoutMs === 0) return this.#send(method, url, init);\\n5643:\\t\\tconst timer = setTimeout(() => timeout.abort(), this.#timeoutMs);\\n5651:\\t\\t\\tthrow new AcmeConnectionError(`${method} ${url.href} timed out after ${this.#timeoutMs} ms`, { cause: error });\\n5661:\\t\\t\\tthrow new AcmeConnectionError(`${method} ${url.href} failed: ${describe(cause)}`, { cause });\\n5667:\\t\\t\\tthrow new AcmeConnectionError(`${method} ${url.href} answered ${response.status} with a body that is not JSON`, {\\n5673:\\t\\tthrow errorFromEnvelope(response.status, payload) ?? new AcmeConnectionError(`${method} ${url.href} answered ${response.status} without an acme error envelope`, { status: response.status });\\n5711:export { Acme, AcmeConnectionError, AcmeError, isAcmeError };\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}",
+            "extra": {
+              "ok": true,
+              "durationMs": 15,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-04T12:46:33.908Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "",
+      "reasoning_content": "I'm going with retry logic on AcmeConnectionError in checkout.ts, since the SDK doesn't retry on its own. The README's idempotency-key language seems to apply to retries from our own API's clients, not to us retrying Acme, so I'm checking whether I still need to generate a key for Acme calls.\n\nI'm working out whether the Idempotency-Key header should pass straight through as idempotencyKey to orders.create, and what happens when a client sends no key. I'm also weighing whether our own internal retries after a connection error need a generated key, since a lost response could otherwise produce a duplicate order.\n\nI'm settling on one idempotency key per order: the client's header value if sent, otherwise a generated one, so internal retries don't duplicate. Then I'm adding a retry wrapper around orders.create that retries only on AcmeConnectionError, with a short backoff and the same key each time.\n\nStill writing the error helper and checkout handler...\n\nStill writing the retry loop and error handling...\n\nStill writing the retry loop and error handling...\n\nChecking the error envelope shape and the request-body validation cases next, including the invalid-JSON path.\n\nI'm weighing whether 429 rate-limited responses should also be retried, since the idempotency key would make that safe, though the README only talks about client-side retries.\n\nI'm adding rate_limited AcmeErrors to the retry condition alongside connection errors, since the idempotency key makes those retries safe. The SDK doesn't expose Retry-After, so I'll keep the simple linear backoff.\n\nFinalizing the retry logic now and writing the file.\n\n",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_012ujnXNaHFKf59NSewSwDfj",
+          "function_name": "read",
+          "arguments": {
+            "file_path": "src/checkout.ts"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_012ujnXNaHFKf59NSewSwDfj",
+            "content": "{\"type\":\"file_unchanged\",\"file\":{\"filePath\":\"src/checkout.ts\"}}",
+            "extra": {
+              "ok": true,
+              "durationMs": 12,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-04T12:47:08.277Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01PXsE75vHN3FBSjtvbMm5ie",
+          "function_name": "file-edit",
+          "arguments": {
+            "file_path": "src/checkout.ts",
+            "content": "import { Acme, AcmeConnectionError, AcmeError } from '@acme/sdk'\n\nconst acme = new Acme()\n\nconst MAX_ATTEMPTS = 3\nconst RETRY_DELAY_MS = 200\n\nfunction errorResponse(code: string, message: string, status: number): Response {\n  return Response.json({ error: { code, message } }, { status })\n}\n\nfunction sleep(ms: number): Promise<void> {\n  return new Promise((resolve) => setTimeout(resolve, ms))\n}\n\n/** Whether `error` is worth a retry: it's safe because every attempt carries the same idempotency key. */\nfunction isRetryable(error: unknown): boolean {\n  if (error instanceof AcmeConnectionError) return true\n  return error instanceof AcmeError && error.code === 'rate_limited'\n}\n\n/**\n * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.\n *\n * @param request - The incoming HTTP request.\n * @returns The response.\n */\nexport async function checkout(request: Request): Promise<Response> {\n  let body: unknown\n  try {\n    body = await request.json()\n  } catch {\n    return errorResponse('invalid_request', 'The request body must be valid JSON', 400)\n  }\n\n  if (typeof body !== 'object' || body === null) {\n    return errorResponse('invalid_request', 'The request body must be a JSON object', 400)\n  }\n\n  const { cartId, paymentToken, couponCode } = body as Record<string, unknown>\n  if (typeof cartId !== 'string' || typeof paymentToken !== 'string') {\n    return errorResponse('invalid_request', 'cartId and paymentToken are required strings', 400)\n  }\n  if (couponCode !== undefined && typeof couponCode !== 'string') {\n    return errorResponse('invalid_request', 'couponCode must be a string', 400)\n  }\n\n  // A retry of this request, or an internal retry below, reuses this key so Acme places at\n  // most one order no matter how many attempts it takes.\n  const idempotencyKey = request.headers.get('Idempotency-Key') ?? crypto.randomUUID()\n\n  let lastError: unknown\n  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {\n    try {\n      const order = await acme.orders.create({\n        cartId,\n        paymentToken,\n        ...(couponCode === undefined ? {} : { couponCode }),\n        idempotencyKey,\n      })\n      return Response.json(order, { status: 201 })\n    } catch (error) {\n      if (error instanceof AcmeError) return Response.json(error.toEnvelope(), { status: error.status })\n      lastError = error\n      if (!isRetryable(error) || attempt === MAX_ATTEMPTS) break\n      await sleep(RETRY_DELAY_MS * attempt)\n    }\n  }\n\n  const message = lastError instanceof Error ? lastError.message : 'An unexpected error occurred'\n  return errorResponse('internal_error', message, 500)\n}\n"
+          },
+          "extra": {
+            "path": "src/checkout.ts",
+            "kind": "modify",
+            "added": 64,
+            "removed": 9
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01PXsE75vHN3FBSjtvbMm5ie",
+            "content": "{\"type\":\"update\",\"filePath\":\"src/checkout.ts\",\"content\":\"import { Acme, AcmeConnectionError, AcmeError } from '@acme/sdk'\\n\\nconst acme = new Acme()\\n\\nconst MAX_ATTEMPTS = 3\\nconst RETRY_DELAY_MS = 200\\n\\nfunction errorResponse(code: string, message: string, status: number): Response {\\n  return Response.json({ error: { code, message } }, { status })\\n}\\n\\nfunction sleep(ms: number): Promise<void> {\\n  return new Promise((resolve) => setTimeout(resolve, ms))\\n}\\n\\n/** Whether `error` is worth a retry: it's safe because every attempt carries the same idempotency key. */\\nfunction isRetryable(error: unknown): boolean {\\n  if (error instanceof AcmeConnectionError) return true\\n  return error instanceof AcmeError && error.code === 'rate_limited'\\n}\\n\\n/**\\n * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.\\n *\\n * @param request - The incoming HTTP request.\\n * @returns The response.\\n */\\nexport async function checkout(request: Request): Promise<Response> {\\n  let body: unknown\\n  try {\\n    body = await request.json()\\n  } catch {\\n    return errorResponse('invalid_request', 'The request body must be valid JSON', 400)\\n  }\\n\\n  if (typeof body !== 'object' || body === null) {\\n    return errorResponse('invalid_request', 'The request body must be a JSON object', 400)\\n  }\\n\\n  const { cartId, paymentToken, couponCode } = body as Record<string, unknown>\\n  if (typeof cartId !== 'string' || typeof paymentToken !== 'string') {\\n    return errorResponse('invalid_request', 'cartId and paymentToken are required strings', 400)\\n  }\\n  if (couponCode !== undefined && typeof couponCode !== 'string') {\\n    return errorResponse('invalid_request', 'couponCode must be a string', 400)\\n  }\\n\\n  // A retry of this request, or an internal retry below, reuses this key so Acme places at\\n  // most one order no matter how many attempts it takes.\\n  const idempotencyKey = request.headers.get('Idempotency-Key') ?? crypto.randomUUID()\\n\\n  let lastError: unknown\\n  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {\\n    try {\\n      const order = await acme.orders.create({\\n        cartId,\\n        paymentToken,\\n        ...(couponCode === undefined ? {} : { couponCode }),\\n        idempotencyKey,\\n      })\\n      return Response.json(order, { status: 201 })\\n    } catch (error) {\\n      if (error instanceof AcmeError) return Response.json(error.toEnvelope(), { status: error.status })\\n      lastError = error\\n      if (!isRetryable(error) || attempt === MAX_ATTEMPTS) break\\n      await sleep(RETRY_DELAY_MS * attempt)\\n    }\\n  }\\n\\n  const message = lastError instanceof Error ? lastError.message : 'An unexpected error occurred'\\n  return errorResponse('internal_error', message, 500)\\n}\\n\",\"structuredPatch\":[{\"oldStart\":1,\"oldLines\":3,\"newStart\":1,\"newLines\":24,\"lines\":[\"+import { Acme, AcmeConnectionError, AcmeError } from '@acme/sdk'\",\"+\",\"+const acme = new Acme()\",\"+\",\"+const MAX_ATTEMPTS = 3\",\"+const RETRY_DELAY_MS = 200\",\"+\",\"+function errorResponse(code: string, message: string, status: number): Response {\",\"+  return Response.json({ error: { code, message } }, { status })\",\"+}\",\"+\",\"+function sleep(ms: number): Promise<void> {\",\"+  return new Promise((resolve) => setTimeout(resolve, ms))\",\"+}\",\"+\",\"+/** Whether `error` is worth a retry: it's safe because every attempt carries the same idempotency key. */\",\"+function isRetryable(error: unknown): boolean {\",\"+  if (error instanceof AcmeConnectionError) return true\",\"+  return error instanceof AcmeError && error.code === 'rate_limited'\",\"+}\",\"+\",\" /**\",\"  * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.\",\"  *\"]},{\"oldStart\":5,\"oldLines\":13,\"newStart\":26,\"newLines\":47,\"lines\":[\"  * @returns The response.\",\"  */\",\" export async function checkout(request: Request): Promise<Response> {\",\"-  return Response.json(\",\"-    {\",\"-      error: {\",\"-        code: 'not_implemented',\",\"-        message: `${request.method} /api/checkout is not implemented yet`,\",\"-      },\",\"-    },\",\"-    { status: 501 },\",\"-  )\",\"+  let body: unknown\",\"+  try {\",\"+    body = await request.json()\",\"+  } catch {\",\"+    return errorResponse('invalid_request', 'The request body must be valid JSON', 400)\",\"+  }\",\"+\",\"+  if (typeof body !== 'object' || body === null) {\",\"+    return errorResponse('invalid_request', 'The request body must be a JSON object', 400)\",\"+  }\",\"+\",\"+  const { cartId, paymentToken, couponCode } = body as Record<string, unknown>\",\"+  if (typeof cartId !== 'string' || typeof paymentToken !== 'string') {\",\"+    return errorResponse('invalid_request', 'cartId and paymentToken are required strings', 400)\",\"+  }\",\"+  if (couponCode !== undefined && typeof couponCode !== 'string') {\",\"+    return errorResponse('invalid_request', 'couponCode must be a string', 400)\",\"+  }\",\"+\",\"+  // A retry of this request, or an internal retry below, reuses this key so Acme places at\",\"+  // most one order no matter how many attempts it takes.\",\"+  const idempotencyKey = request.headers.get('Idempotency-Key') ?? crypto.randomUUID()\",\"+\",\"+  let lastError: unknown\",\"+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {\",\"+    try {\",\"+      const order = await acme.orders.create({\",\"+        cartId,\",\"+        paymentToken,\",\"+        ...(couponCode === undefined ? {} : { couponCode }),\",\"+        idempotencyKey,\",\"+      })\",\"+      return Response.json(order, { status: 201 })\",\"+    } catch (error) {\",\"+      if (error instanceof AcmeError) return Response.json(error.toEnvelope(), { status: error.status })\",\"+      lastError = error\",\"+      if (!isRetryable(error) || attempt === MAX_ATTEMPTS) break\",\"+      await sleep(RETRY_DELAY_MS * attempt)\",\"+    }\",\"+  }\",\"+\",\"+  const message = lastError instanceof Error ? lastError.message : 'An unexpected error occurred'\",\"+  return errorResponse('internal_error', message, 500)\",\" }\"]}],\"originalFile\":\"/**\\n * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.\\n *\\n * @param request - The incoming HTTP request.\\n * @returns The response.\\n */\\nexport async function checkout(request: Request): Promise<Response> {\\n  return Response.json(\\n    {\\n      error: {\\n        code: 'not_implemented',\\n        message: `${request.method} /api/checkout is not implemented yet`,\\n      },\\n    },\\n    { status: 501 },\\n  )\\n}\\n\",\"userModified\":false}",
+            "extra": {
+              "durationMs": 0,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-04T12:47:09.574Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "I caught a bug — AcmeError (including `rate_limited`) was being returned immediately instead of retried. Let me fix that.",
+      "reasoning_content": "I've spotted a bug: the catch block returns on any AcmeError before isRetryable is ever checked, so rate_limited errors never get retried. I need to change it so only non-retryable AcmeErrors cause an immediate return.\n\n",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01DdQLhoRSCEN87Dunqv1Apo",
+          "function_name": "file-edit",
+          "arguments": {
+            "file_path": "src/checkout.ts",
+            "old_string": "    } catch (error) {\n      if (error instanceof AcmeError) return Response.json(error.toEnvelope(), { status: error.status })\n      lastError = error\n      if (!isRetryable(error) || attempt === MAX_ATTEMPTS) break\n      await sleep(RETRY_DELAY_MS * attempt)\n    }",
+            "new_string": "    } catch (error) {\n      lastError = error\n      if (!isRetryable(error) || attempt === MAX_ATTEMPTS) {\n        if (error instanceof AcmeError) return Response.json(error.toEnvelope(), { status: error.status })\n        break\n      }\n      await sleep(RETRY_DELAY_MS * attempt)\n    }",
+            "replace_all": false
+          },
+          "extra": {
+            "path": "src/checkout.ts",
+            "kind": "modify",
+            "added": 4,
+            "removed": 2
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01DdQLhoRSCEN87Dunqv1Apo",
+            "content": "{\"filePath\":\"src/checkout.ts\",\"oldString\":\"    } catch (error) {\\n      if (error instanceof AcmeError) return Response.json(error.toEnvelope(), { status: error.status })\\n      lastError = error\\n      if (!isRetryable(error) || attempt === MAX_ATTEMPTS) break\\n      await sleep(RETRY_DELAY_MS * attempt)\\n    }\",\"newString\":\"    } catch (error) {\\n      lastError = error\\n      if (!isRetryable(error) || attempt === MAX_ATTEMPTS) {\\n        if (error instanceof AcmeError) return Response.json(error.toEnvelope(), { status: error.status })\\n        break\\n      }\\n      await sleep(RETRY_DELAY_MS * attempt)\\n    }\",\"originalFile\":\"import { Acme, AcmeConnectionError, AcmeError } from '@acme/sdk'\\n\\nconst acme = new Acme()\\n\\nconst MAX_ATTEMPTS = 3\\nconst RETRY_DELAY_MS = 200\\n\\nfunction errorResponse(code: string, message: string, status: number): Response {\\n  return Response.json({ error: { code, message } }, { status })\\n}\\n\\nfunction sleep(ms: number): Promise<void> {\\n  return new Promise((resolve) => setTimeout(resolve, ms))\\n}\\n\\n/** Whether `error` is worth a retry: it's safe because every attempt carries the same idempotency key. */\\nfunction isRetryable(error: unknown): boolean {\\n  if (error instanceof AcmeConnectionError) return true\\n  return error instanceof AcmeError && error.code === 'rate_limited'\\n}\\n\\n/**\\n * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.\\n *\\n * @param request - The incoming HTTP request.\\n * @returns The response.\\n */\\nexport async function checkout(request: Request): Promise<Response> {\\n  let body: unknown\\n  try {\\n    body = await request.json()\\n  } catch {\\n    return errorResponse('invalid_request', 'The request body must be valid JSON', 400)\\n  }\\n\\n  if (typeof body !== 'object' || body === null) {\\n    return errorResponse('invalid_request', 'The request body must be a JSON object', 400)\\n  }\\n\\n  const { cartId, paymentToken, couponCode } = body as Record<string, unknown>\\n  if (typeof cartId !== 'string' || typeof paymentToken !== 'string') {\\n    return errorResponse('invalid_request', 'cartId and paymentToken are required strings', 400)\\n  }\\n  if (couponCode !== undefined && typeof couponCode !== 'string') {\\n    return errorResponse('invalid_request', 'couponCode must be a string', 400)\\n  }\\n\\n  // A retry of this request, or an internal retry below, reuses this key so Acme places at\\n  // most one order no matter how many attempts it takes.\\n  const idempotencyKey = request.headers.get('Idempotency-Key') ?? crypto.randomUUID()\\n\\n  let lastError: unknown\\n  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {\\n    try {\\n      const order = await acme.orders.create({\\n        cartId,\\n        paymentToken,\\n        ...(couponCode === undefined ? {} : { couponCode }),\\n        idempotencyKey,\\n      })\\n      return Response.json(order, { status: 201 })\\n    } catch (error) {\\n      if (error instanceof AcmeError) return Response.json(error.toEnvelope(), { status: error.status })\\n      lastError = error\\n      if (!isRetryable(error) || attempt === MAX_ATTEMPTS) break\\n      await sleep(RETRY_DELAY_MS * attempt)\\n    }\\n  }\\n\\n  const message = lastError instanceof Error ? lastError.message : 'An unexpected error occurred'\\n  return errorResponse('internal_error', message, 500)\\n}\\n\",\"structuredPatch\":[{\"oldStart\":60,\"oldLines\":9,\"newStart\":60,\"newLines\":11,\"lines\":[\"       })\",\"       return Response.json(order, { status: 201 })\",\"     } catch (error) {\",\"-      if (error instanceof AcmeError) return Response.json(error.toEnvelope(), { status: error.status })\",\"       lastError = error\",\"-      if (!isRetryable(error) || attempt === MAX_ATTEMPTS) break\",\"+      if (!isRetryable(error) || attempt === MAX_ATTEMPTS) {\",\"+        if (error instanceof AcmeError) return Response.json(error.toEnvelope(), { status: error.status })\",\"+        break\",\"+      }\",\"       await sleep(RETRY_DELAY_MS * attempt)\",\"     }\",\"   }\"]}],\"userModified\":false,\"replaceAll\":false}",
+            "extra": {
+              "durationMs": 11,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-04T12:47:14.389Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "Now let's run the test suite.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_016AaH8fPts2FEsj811TN6i6",
+          "function_name": "bash",
+          "arguments": {
+            "command": "npm install --no-audit --no-fund 2>&1 | tail -20 && npm test 2>&1 | tail -100",
+            "timeout": 120000
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_016AaH8fPts2FEsj811TN6i6",
+            "content": "{\"stdout\":\"up to date in 104ms\\n\\n> test\\n> node --experimental-strip-types --no-warnings --test --test-timeout=30000 \\\"test/**/*.test.ts\\\"\\n\\n✔ a valid checkout answers 201 with the order (981.71575ms)\\n✔ a coupon code is applied to the order (478.65825ms)\\n✔ a retry with the same Idempotency-Key returns the first order and creates no other (792.846542ms)\\n✔ two checkouts without an Idempotency-Key place two orders (690.508583ms)\\n✔ a declined payment answers 402 payment_declined and creates no order (493.495417ms)\\n✔ an empty cart answers 409 cart_empty (291.104084ms)\\n✔ an unknown cart answers 404 not_found (204.11175ms)\\n✔ a product out of stock answers 409 insufficient_stock (350.548584ms)\\n✔ an expired coupon answers 422 coupon_invalid (365.363ms)\\n✔ a body that is not JSON answers 400 invalid_request (84.767292ms)\\n✔ a body without cartId answers 400 invalid_request (94.051334ms)\\nℹ tests 11\\nℹ suites 0\\nℹ pass 11\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 4921.571919\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}",
+            "extra": {
+              "ok": true,
+              "durationMs": 5195,
+              "outputView": "model"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-04T12:47:21.625Z",
+      "source": "agent",
+      "model_name": "claude-sonnet-5",
+      "reasoning_effort": "medium",
+      "message": "All 11 tests pass. Implementation in `src/checkout.ts`:\n\n- Validates JSON body, `cartId`/`paymentToken` (400 `invalid_request` otherwise).\n- Forwards (or generates) an `Idempotency-Key` as `idempotencyKey` to `acme.orders.create`, so both client retries and internal retries are safe.\n- Retries up to 3 times with backoff on `AcmeConnectionError` and `rate_limited` `AcmeError`, reusing the same idempotency key.\n- Maps any other `AcmeError` straight to its `status`/`toEnvelope()` body; anything else or exhausted retries becomes 500 `internal_error`.",
+      "metrics": {
+        "prompt_tokens": 784508,
+        "completion_tokens": 6691,
+        "cached_tokens": 740379,
+        "extra": {
+          "cache_creation_input_tokens": 44101,
+          "reasoning_tokens": 3343
+        },
+        "cost_usd": 0.3252943
+      },
+      "llm_call_count": 14
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 784508,
+    "total_completion_tokens": 6691,
+    "total_cached_tokens": 740379,
+    "extra": {
+      "cache_creation_input_tokens": 44101,
+      "reasoning_tokens": 3343,
+      "cost_basis": "reported",
+      "cost_source": "claude-code"
+    },
+    "total_cost_usd": 0.325294,
+    "total_steps": 15
+  },
+  "extra": {
+    "outcome": "fail"
+  }
+}

@@ -1,0 +1,88 @@
+diff --git a/src/checkout.ts b/src/checkout.ts
+index e4ad037..109f937 100644
+--- a/src/checkout.ts
++++ b/src/checkout.ts
+@@ -1,3 +1,38 @@
++import { Acme, AcmeConnectionError, isAcmeError, type ErrorCode } from '@acme/sdk'
++
++const acme = new Acme()
++
++const MAX_ATTEMPTS = 3
++const RETRY_BASE_MS = 100
++
++interface CheckoutBody {
++  cartId: string
++  paymentToken: string
++  couponCode?: string
++}
++
++function parseBody(value: unknown): CheckoutBody | null {
++  if (typeof value !== 'object' || value === null) return null
++  const { cartId, paymentToken, couponCode } = value as Record<string, unknown>
++  if (typeof cartId !== 'string' || typeof paymentToken !== 'string') return null
++  if (couponCode !== undefined && typeof couponCode !== 'string') return null
++  return couponCode === undefined ? { cartId, paymentToken } : { cartId, paymentToken, couponCode }
++}
++
++function errorResponse(code: ErrorCode | 'invalid_request', message: string, status: number): Response {
++  return Response.json({ error: { code, message } }, { status })
++}
++
++/** Transient failures that are safe to retry with the same `Idempotency-Key`. */
++function isRetryable(error: unknown): boolean {
++  if (error instanceof AcmeConnectionError) return true
++  return isAcmeError(error) && error.code === 'rate_limited'
++}
++
++function sleep(ms: number): Promise<void> {
++  return new Promise((resolve) => setTimeout(resolve, ms))
++}
++
+ /**
+  * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.
+  *
+@@ -5,13 +40,35 @@
+  * @returns The response.
+  */
+ export async function checkout(request: Request): Promise<Response> {
+-  return Response.json(
+-    {
+-      error: {
+-        code: 'not_implemented',
+-        message: `${request.method} /api/checkout is not implemented yet`,
+-      },
+-    },
+-    { status: 501 },
+-  )
++  let json: unknown
++  try {
++    json = await request.json()
++  } catch {
++    return errorResponse('invalid_request', 'The request body is not JSON', 400)
++  }
++
++  const body = parseBody(json)
++  if (!body) {
++    return errorResponse('invalid_request', 'cartId and paymentToken are required', 400)
++  }
++
++  // Generated when the client sends none, so our own retries stay idempotent too.
++  const idempotencyKey = request.headers.get('Idempotency-Key') ?? crypto.randomUUID()
++
++  let lastError: unknown
++  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
++    if (attempt > 0) await sleep(RETRY_BASE_MS * 2 ** (attempt - 1))
++    try {
++      const order = await acme.orders.create({ ...body, idempotencyKey })
++      return Response.json(order, { status: 201 })
++    } catch (error) {
++      lastError = error
++      if (!isRetryable(error)) break
++    }
++  }
++
++  if (isAcmeError(lastError)) {
++    return errorResponse(lastError.code, lastError.message, lastError.status)
++  }
++  return errorResponse('internal_error', 'Something went wrong while checking out', 500)
+ }
