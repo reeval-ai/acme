@@ -1,6 +1,6 @@
 // #region shared
-import { baseline } from './environments.ts'
+import { starter } from './environments.ts'
 
 /** The options the SDK evals share: the starter project and the `sdk` tag. */
-export const shared = { environment: baseline, tags: ['sdk'] }
+export const shared = { environment: starter, tags: ['sdk'] }
 // #endregion

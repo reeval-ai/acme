@@ -1,13 +1,13 @@
 // #region config
 import { defineConfig, defineSuite } from 'reeval'
 import { claudeCode } from 'reeval/agent'
-import { baseline } from './evals/environments.ts'
+import { starter } from './evals/environments.ts'
 
 export default defineConfig(({ ci, suite }) => ({
   include: ['evals/**/*.eval.ts'],
   agents: claudeCode({ model: 'claude-sonnet-5' }),
   judge: { model: 'anthropic/claude-sonnet-5' },
-  environment: baseline,
+  environment: starter,
   explain: {
     model: 'anthropic/claude-sonnet-5',
     instructions: 'Fewer tool calls count as a win. The SDK under test is @acme/sdk.',

@@ -95,7 +95,7 @@ eval installs or starts a local server. Each `acme_test_` key has its own data, 
 the seed and persists across runs, so every trial uses a new key:
 `acme_test_${crypto.randomUUID()}`. Never share a key between trials.
 
-- `baseline`: the starter project, with `@acme/sdk` 2.0.0 in `vendor/`. `withSdkFix` extends it
+- `starter`: the starter project, with `@acme/sdk` 2.0.0 in `vendor/`. `withSdkFix` extends it
   with `@acme/sdk` 2.1.0. Its tests make a new key for each test file with
   `test/helpers/acme.ts`, on `ACME_BASE_URL` or the deployed API.
 - `acmeCli`: `acme` installed in `node_modules`. `pnpm evals:artifacts` writes the package to
@@ -113,7 +113,7 @@ the seed and persists across runs, so every trial uses a new key:
   `{ allow: ['acme-api.invertase.workers.dev'] }`.
 - A region writes the API URL and host as literals, not as `ACME_BASE_URL`, so it reads alone
   (rule 11). Code outside regions imports `ACME_BASE_URL`.
-- `shared` in `evals/shared.ts`: `{ environment: baseline, tags: ['sdk'] }`, for the SDK evals.
+- `shared` in `evals/shared.ts`: `{ environment: starter, tags: ['sdk'] }`, for the SDK evals.
 
 ## Definition of done
 

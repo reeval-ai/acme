@@ -4,10 +4,10 @@ import { hasFile, succeeded } from 'reeval/graders'
 import { checkoutContract } from './checkout-route/graders.ts'
 // #docs-hide
 import { keyAsOption, reference, unknownErrorTo500 } from './checkout-route/oracles.ts'
-import { baseline } from './environments.ts'
+import { starter } from './environments.ts'
 
 export default defineEval({
-  environment: baseline,
+  environment: starter,
   trials: 10,
   gate: allPass(),
   // #docs-hide

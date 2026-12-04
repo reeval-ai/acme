@@ -1,8 +1,8 @@
-// #region baseline-environment
+// #region starter-environment
 import { defineEnvironment } from 'reeval'
 
 /** The starter project, with `@acme/sdk` 2.0.0 installed. */
-export const baseline = defineEnvironment('baseline', ({ directory }) => ({
+export const starter = defineEnvironment('starter', ({ directory }) => ({
   files: {
     ...directory('./fixtures/starter'),
     // directory() leaves out dist/ by default, and dist/ is the whole package here.
@@ -13,8 +13,8 @@ export const baseline = defineEnvironment('baseline', ({ directory }) => ({
 }))
 // #endregion
 
-/** The baseline with `@acme/sdk` 2.1.0, which refuses a second argument to `orders.create`. */
-export const withSdkFix = baseline.extend('with-sdk-fix', ({ directory }) => ({
+/** `starter` with `@acme/sdk` 2.1.0, which refuses a second argument to `orders.create`. */
+export const withSdkFix = starter.extend('with-sdk-fix', ({ directory }) => ({
   files: directory('./vendor/acme-sdk-fixed', { into: 'vendor/acme-sdk', defaultIgnores: false }),
 }))
 

@@ -1,8 +1,8 @@
 // #region docs-environments
-import { baseline } from '../environments.ts'
+import { starter } from '../environments.ts'
 
 /** The starter project with the listing tests, and no `rules`. */
-export const plain = baseline.extend('plain', ({ file }) => ({
+export const plain = starter.extend('plain', ({ file }) => ({
   files: {
     'package.json': file('./fixtures/package.json'),
     'test/listing.test.ts': file('./fixtures/listing.test.ts'),

@@ -1,8 +1,8 @@
 // #region skill-environments
-import { baseline } from '../environments.ts'
+import { starter } from '../environments.ts'
 
 /** The starter project with a failing `test/catalog.test.ts` and no `GET /api/catalog` yet. */
-export const catalog = baseline.extend('catalog', ({ file }) => ({
+export const catalog = starter.extend('catalog', ({ file }) => ({
   files: {
     'src/app.ts': file('./fixtures/catalog/app.ts'),
     'src/catalog.ts': file('./fixtures/catalog/catalog.ts'),
