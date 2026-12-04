@@ -14,7 +14,7 @@ export const cliEnv = defineEnvironment('acme-cli', ({ directory }) => ({
 // #endregion
 
 // #region mcp-environment
-/** An empty project and the acme MCP server `acme`. */
+/** An environment with only the acme MCP server, as `acme`. */
 export const acmeMcp = defineEnvironment('acme-mcp-server', ({ file, mcp }) => ({
   files: { 'mcp/acme.mjs': file('./vendor/acme-mcp.mjs') },
   mcp: { acme: mcp.stdio('node', ['mcp/acme.mjs']) },
