@@ -3,13 +3,12 @@ import type { Agent } from 'reeval/agent'
 import { codex, cursor, fakeAgent } from 'reeval/agent'
 import { fakeExplain, fakeJudge } from 'reeval/judge'
 import { docker, fakeSandbox } from 'reeval/sandbox'
-import { explain } from './explain.ts'
 
 const inDocker = (agent: Agent, judge: string): Partial<ReevalConfig> => ({
   agents: agent,
   sandbox: docker(),
   judge: { model: judge },
-  explain: { ...explain, model: judge },
+  explain: { model: judge },
   record: 'always',
 })
 
@@ -43,7 +42,7 @@ export function runMode(name = process.env.REEVAL_AGENT): Partial<ReevalConfig> 
       agents: neutral,
       sandbox: fakeSandbox(),
       judge: { model: fakeJudge({ score: 1 }) },
-      explain: { ...explain, model: fakeExplain({}) },
+      explain: { model: fakeExplain({}) },
     }
   }
   const preset = AGENTS[name]
