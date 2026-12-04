@@ -254,9 +254,28 @@ interface ImportRewrite {
   resolved: string[]
 }
 
+/** Whether an acme file exists and exports every name, so a docs import of it means that file. */
+function acmeExportsAll(path: string, names: string[]): boolean {
+  if (!existsSync(path)) return false
+  const text = readFileSync(path, 'utf8')
+  const listed = [...text.matchAll(/export\s*\{([^}]*)\}/g)].flatMap((m) =>
+    (m[1] ?? '').split(',').map((part) =>
+      part
+        .trim()
+        .split(/\s+as\s+/)
+        .at(-1)
+        ?.trim(),
+    ),
+  )
+  const declared = (name: string) =>
+    new RegExp(`export\\s+(?:const|let|function|class|type|interface)\\s+${name}\\b`).test(text)
+  return names.every((name) => listed.includes(name) || declared(name))
+}
+
 /**
  * Points each relative import at the generated file of the block it names, else at the acme file
- * it names (the docs blocks come from acme's evals), else at a stub.
+ * it names when that file exports every name (the docs blocks come from acme's evals), else at a
+ * stub.
  */
 function rewriteImports(block: Block, all: Block[]): ImportRewrite {
   const stubs: { spec: string; names: string[] }[] = []
@@ -272,7 +291,7 @@ function rewriteImports(block: Block, all: Block[]): ImportRewrite {
         return `${lead}${quote}${importPath(self, blockFile(target, 'module'))}${quote}`
       }
       const acmePath = posix.normalize(posix.join(posix.dirname(block.title ?? 'evals/x.ts'), spec))
-      if (existsSync(join(root, acmePath))) {
+      if (acmeExportsAll(join(root, acmePath), names)) {
         resolved.push(`${spec} -> acme ${acmePath}`)
         return `${lead}${quote}${importPath(self, join(root, acmePath))}${quote}`
       }
