@@ -49,7 +49,7 @@ file at a pinned commit.
     or constant that the page does not show, and it shows nothing outside the page's point.
     Put plumbing such as vendored packages, keys and URLs in a script or a file the region does
     not show.
-12. The docs never link to acme. They name acme once per page, as an example shop with an API,
+12. The docs never link to acme. They name acme once per page, as an example platform with an API,
     a CLI, an MCP server and an SDK.
 
 `pnpm docs:regions` lists every region, and `pnpm docs:regions --print <name>` prints one.
