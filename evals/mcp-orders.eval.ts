@@ -3,12 +3,14 @@ import { allPass, defineEval } from 'reeval'
 import { calledMcp, hasFile } from 'reeval/graders'
 import { acmeCli } from './environments.ts'
 import { withAcmeMcp } from './mcp-orders/environments.ts'
+// #docs-hide
 import { canary, reference } from './mcp-orders/oracles.ts'
 
 export default defineEval({
   compare: { baseline: acmeCli, variants: [withAcmeMcp] },
   trials: 4,
   gate: allPass(),
+  // #docs-hide
   oracles: [reference, canary],
   graders: [
     // The baseline has no server to call, so weight: 0 records the call without scoring it.

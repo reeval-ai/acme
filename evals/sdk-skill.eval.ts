@@ -2,6 +2,7 @@
 import { allPass, defineEval, minLift } from 'reeval'
 import { hasFile, succeeded, usedSkill } from 'reeval/graders'
 import { catalog, withSkill } from './sdk-skill/environments.ts'
+// #docs-hide
 import { canary, reference } from './sdk-skill/oracles.ts'
 
 export default defineEval({
@@ -9,6 +10,7 @@ export default defineEval({
   trials: 4,
   gate: [allPass(), minLift(0.2)],
   pin: ['compare', 'trials'],
+  // #docs-hide
   oracles: [reference, canary],
   graders: [
     succeeded('npm test'),

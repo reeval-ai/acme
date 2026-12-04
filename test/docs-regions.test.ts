@@ -96,7 +96,7 @@ test('the repository has valid regions, and --print writes one', () => {
 
   const print = run('--print', 'config')
   assert.equal(print.status, 0, print.stderr)
-  assert.match(print.stdout, /^import \{ defineConfig \} from 'reeval'\n/)
+  assert.match(print.stdout, /^import \{ defineConfig, defineSuite \} from 'reeval'\n/)
   assert.doesNotMatch(print.stdout, /#(?:end)?region/)
 })
 
@@ -104,4 +104,39 @@ test('--print fails on an unknown region', () => {
   const r = run('--print', 'no-such-region')
   assert.equal(r.status, 1)
   assert.match(r.stderr, /No region "no-such-region"/)
+})
+
+test('prints a region without each #docs-hide line and the line after it', () => {
+  const [region] = scanRegions([
+    file(
+      'a.ts',
+      '// #region one',
+      "import { a } from 'a'",
+      '// #docs-hide',
+      "import { oracles } from './oracles.ts'",
+      'export default {',
+      '  a,',
+      '  // #docs-hide',
+      '  oracles,',
+      '}',
+      '// #endregion',
+    ),
+  ]).regions
+  assert.ok(region)
+  assert.equal(regionText(region), "import { a } from 'a'\nexport default {\n  a,\n}\n")
+})
+
+test('refuses a #docs-hide that does not precede one whole line', () => {
+  assert.deepEqual(
+    messages([
+      file('a.ts', '// #region one', 'x', '// #docs-hide', 'f({', '})', '// #endregion'),
+      file('b.ts', '// #region two', 'x', '// #docs-hide', '// #endregion'),
+      file('c.ts', '// #region three', 'x', '// #docs-hide', '', 'y', '// #endregion'),
+    ]),
+    [
+      'a.ts:3: #docs-hide must precede one whole line: f({',
+      'b.ts:3: #docs-hide must precede one whole line: (end of region)',
+      'c.ts:3: #docs-hide must precede one whole line: (blank)',
+    ],
+  )
 })

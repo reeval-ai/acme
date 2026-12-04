@@ -2,6 +2,7 @@
 import { allPass, defineEval } from 'reeval'
 import { judge } from 'reeval/graders'
 import { exactTotal } from './coupon-cases/graders.ts'
+// #docs-hide
 import { canary, reference } from './coupon-cases/oracles.ts'
 import { cliEnv, mcpEnv } from './environments.ts'
 
@@ -37,6 +38,7 @@ export default defineEval({
   where: ({ case: item, environment }) =>
     item.surfaces.some((surface) => surface === environment.traits.surface),
   gate: allPass(),
+  // #docs-hide
   oracles: [reference, canary],
   graders: [
     exactTotal,

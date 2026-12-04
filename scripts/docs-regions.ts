@@ -3,7 +3,9 @@
  * duplicate marker. A region is the lines between `// #region <name>` and `// #endregion`.
  *
  * Usage: `node --experimental-strip-types scripts/docs-regions.ts [--print <name>]`. `--print`
- * writes the region's text, without its marker lines and dedented, ready to paste.
+ * writes the region's text, without its marker lines and dedented, ready to paste. A
+ * `// #docs-hide` line hides itself and the line after it from the printed text, for test
+ * plumbing such as oracles that a docs page does not show.
  */
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -31,6 +33,43 @@ const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const OPEN = /^\s*\/\/ #region (\S+)$/
 const CLOSE = /^\s*\/\/ #endregion$/
 const MARKER_LIKE = /^\s*\/\/\s*#\s*(?:end)?region\b/
+const HIDE = /^\s*\/\/ #docs-hide$/
+
+/** Whether a line closes every bracket it opens, so hiding it leaves valid code. */
+function isWholeLine(line: string): boolean {
+  let depth = 0
+  for (const char of line.replace(/(['"`])(?:\\.|(?!\1).)*\1/g, '')) {
+    if ('([{'.includes(char)) depth++
+    else if (')]}'.includes(char)) depth--
+    if (depth < 0) return false
+  }
+  return depth === 0
+}
+
+/** The problems of a region's `#docs-hide` lines: each must precede one whole, non-blank line. */
+function hideProblems(region: Region): Problem[] {
+  const problems: Problem[] = []
+  region.body.forEach((content, index) => {
+    if (!HIDE.test(content)) return
+    const next = region.body[index + 1]
+    const reason =
+      next === undefined
+        ? '(end of region)'
+        : next.trim() === ''
+          ? '(blank)'
+          : HIDE.test(next) || !isWholeLine(next)
+            ? next.trim()
+            : undefined
+    if (reason !== undefined) {
+      problems.push({
+        file: region.file,
+        line: region.line + 1 + index,
+        message: `#docs-hide must precede one whole line: ${reason}`,
+      })
+    }
+  })
+  return problems
+}
 
 /** Reads the regions of the given files, and the problems of their markers. */
 export function scanRegions(files: { path: string; text: string }[]): {
@@ -62,6 +101,7 @@ export function scanRegions(files: { path: string; text: string }[]): {
         if (open.body.every((body) => body.trim() === '')) {
           problems.push({ file: path, line: open.line, message: `#region ${open.name} is empty` })
         }
+        problems.push(...hideProblems(open))
         regions.push(open)
         open = undefined
       } else if (MARKER_LIKE.test(content)) {
@@ -97,7 +137,9 @@ export function scanRegions(files: { path: string; text: string }[]): {
 
 /** A region's body without its leading and trailing blank lines, dedented by its least indent. */
 export function regionText(region: Region): string {
-  const lines = [...region.body]
+  const lines = region.body.filter(
+    (line, index) => !HIDE.test(line) && !HIDE.test(region.body[index - 1] ?? ''),
+  )
   while (lines.length > 0 && lines[0]?.trim() === '') lines.shift()
   while (lines.length > 0 && lines.at(-1)?.trim() === '') lines.pop()
   const indents = lines

@@ -4,6 +4,7 @@ import { claudeCode, codex, cursor } from 'reeval/agent'
 import { hasFile, succeeded } from 'reeval/graders'
 import { docker } from 'reeval/sandbox'
 import { checkoutContract } from './checkout-route/graders.ts'
+// #docs-hide
 import { keyAsOption, reference } from './checkout-route/oracles.ts'
 import { shared } from './shared.ts'
 
@@ -20,6 +21,7 @@ export default defineEval({
   trials: 4,
   timeout: '20m',
   gate: allPass(),
+  // #docs-hide
   oracles: [reference, keyAsOption],
   graders: [
     succeeded('npm test'),

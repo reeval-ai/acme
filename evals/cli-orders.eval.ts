@@ -2,11 +2,13 @@
 import { allPass, defineEval, EvalError, shellCommands } from 'reeval'
 import { observed, ran } from 'reeval/graders'
 import { orders } from './cli-orders/environments.ts'
+// #docs-hide
 import { canary, reference } from './cli-orders/oracles.ts'
 
 export default defineEval({
   environment: orders,
   gate: allPass(),
+  // #docs-hide
   oracles: [reference, canary],
   graders: [
     observed('count', (out) => out === '2'),

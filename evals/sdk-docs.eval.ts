@@ -3,6 +3,7 @@ import { allPass, defineEval } from 'reeval'
 import { succeeded } from 'reeval/graders'
 import { plain, withDocs, withRules } from './sdk-docs/environments.ts'
 import { usesSdk } from './sdk-docs/graders.ts'
+// #docs-hide
 import { canary, reference } from './sdk-docs/oracles.ts'
 
 const helpers = [
@@ -17,6 +18,7 @@ export default defineEval({
   questions: [{ question: 'Which helper handles a failed request more clearly?', pairwise: true }],
   trials: 4,
   gate: allPass(),
+  // #docs-hide
   oracles: [reference, canary],
   graders: [succeeded('npm test'), usesSdk],
   task: async (c, { key, ask }) => {
