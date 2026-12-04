@@ -1,0 +1,4 @@
+# Recorded runs: GitHub collapses them in a pull request's diff.
+/[0-9]*T[0-9]*Z_*.json linguist-generated=true
+/[0-9]*T[0-9]*Z_*/** linguist-generated=true
+/[0-9]*T[0-9]*Z_*.zip binary linguist-generated=true
