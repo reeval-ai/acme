@@ -18,4 +18,4 @@ export const withSdkFix = baseline.extend('with-sdk-fix', ({ directory }) => ({
   files: directory('./vendor/acme-sdk-fixed', { into: 'vendor/acme-sdk', defaultIgnores: false }),
 }))
 
-export { cliEnv, mcpEnv } from './surfaces.ts'
+export { acmeCli, acmeMcp, cliEnv, mcpEnv } from './surfaces.ts'

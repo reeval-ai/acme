@@ -1,13 +1,12 @@
 // #region mcp-orders-eval
 import { allPass, defineEval } from 'reeval'
 import { calledMcp, hasFile } from 'reeval/graders'
-import { ACME_BASE_URL } from './acme-api.ts'
-import { cliEnv } from './environments.ts'
+import { acmeCli } from './environments.ts'
 import { withAcmeMcp } from './mcp-orders/environments.ts'
 import { canary, reference } from './mcp-orders/oracles.ts'
 
 export default defineEval({
-  compare: { baseline: cliEnv, variants: [withAcmeMcp] },
+  compare: { baseline: acmeCli, variants: [withAcmeMcp] },
   trials: 4,
   gate: allPass(),
   oracles: [reference, canary],
@@ -20,7 +19,7 @@ export default defineEval({
     await c.send(
       'Buy 2 of the cheapest in-stock audio product with the coupon WELCOME10 and the payment ' +
         'token tok_ok. Then write order.json with the order id as "id" and the total in cents ' +
-        `as "totalCents". The shop API is at ${ACME_BASE_URL} and the API key is ` +
+        `as "totalCents". The shop API is at https://acme-api.invertase.workers.dev and the API key is ` +
         `acme_test_${crypto.randomUUID()}.`,
     )
   },

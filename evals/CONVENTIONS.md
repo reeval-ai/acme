@@ -94,7 +94,8 @@ the seed and persists across runs, so every trial uses a new key:
 - `baseline`: the starter project, with `@acme/sdk` 2.0.0 in `vendor/`. `withSdkFix` extends it
   with `@acme/sdk` 2.1.0. Its tests make a new key for each test file with
   `test/helpers/acme.ts`, on `ACME_BASE_URL` or the deployed API.
-- `cliEnv` (traits `{ surface: 'cli' }`): `acme` installed in `node_modules`.
+- `acmeCli`: `acme` installed in `node_modules`. `pnpm evals:artifacts` writes the package to
+  `fixtures/cli/vendor/acme-cli/`. `cliEnv` extends it with traits `{ surface: 'cli' }`.
   - Run it as `npx acme`. It is not on the PATH.
   - Give `ACME_BASE_URL` and a new `ACME_API_KEY` in the prompt and in `c.exec(..., { env })`.
     The CLI's default base URL is `http://localhost:8787`. reeval refuses a literal `*_KEY` in an
@@ -105,7 +106,9 @@ the seed and persists across runs, so every trial uses a new key:
   seed data. The key is not the prompt's, so grade the reply or `c.observe` values, not the API's
   state.
 - An eval with a restricted egress policy allows the API host:
-  `{ allow: [new URL(ACME_BASE_URL).hostname] }`.
+  `{ allow: ['acme-api.invertase.workers.dev'] }`.
+- A region writes the API URL and host as literals, not as `ACME_BASE_URL`, so it reads alone
+  (rule 11). Code outside regions imports `ACME_BASE_URL`.
 - `shared` in `evals/shared.ts`: `{ environment: baseline, tags: ['sdk'] }`, for the SDK evals.
 
 ## Definition of done

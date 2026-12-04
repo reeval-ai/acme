@@ -1,7 +1,6 @@
 // #region cli-orders-eval
 import { allPass, defineEval, EvalError, shellCommands } from 'reeval'
 import { observed, ran } from 'reeval/graders'
-import { ACME_BASE_URL } from './acme-api.ts'
 import { orders } from './cli-orders/environments.ts'
 import { canary, reference } from './cli-orders/oracles.ts'
 
@@ -18,7 +17,10 @@ export default defineEval({
     if ((await c.exec('jq --version')).exitCode !== 0) {
       throw new EvalError({ reason: 'the image has no jq' })
     }
-    const env = { ACME_BASE_URL, ACME_API_KEY: `acme_test_${crypto.randomUUID()}` }
+    const env = {
+      ACME_BASE_URL: 'https://acme-api.invertase.workers.dev',
+      ACME_API_KEY: `acme_test_${crypto.randomUUID()}`,
+    }
 
     await c.send(
       'The acme CLI is installed in this project. ' +

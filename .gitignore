@@ -5,6 +5,7 @@ dist/
 worker-configuration.d.ts
 *.tsbuildinfo
 evals/vendor/
+evals/fixtures/cli/vendor/
 .reeval/
 .env*
 docs-snippets/.generated/

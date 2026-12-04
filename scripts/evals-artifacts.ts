@@ -35,12 +35,6 @@ const manifests: Record<string, object> = {
     types: './dist/index.d.ts',
     exports: sdkExports,
   },
-  'acme-cli/package.json': {
-    name: '@acme/cli',
-    version: '1.0.0',
-    type: 'module',
-    bin: { acme: './dist/bin.mjs' },
-  },
 }
 
 /** Artifact path to its built source, relative to the repository root. */
@@ -49,12 +43,13 @@ const copies: Record<string, string> = {
   'acme-sdk/dist/index.d.ts': 'packages/sdk/dist/index.d.ts',
   'acme-sdk-fixed/dist/index.js': 'packages/sdk/dist/fixed/index.js',
   'acme-sdk-fixed/dist/index.d.ts': 'packages/sdk/dist/fixed/index.d.ts',
-  'acme-cli/dist/bin.mjs': 'packages/cli/dist/bin.mjs',
 }
+
+const cliBin = 'packages/cli/dist/bin.mjs'
 
 const mcpBin = 'packages/mcp/dist/bin.mjs'
 
-const missing = [...Object.values(copies), mcpBin].filter(
+const missing = [...Object.values(copies), cliBin, mcpBin].filter(
   (source) => !existsSync(join(root, source)),
 )
 if (missing.length > 0) {
@@ -81,6 +76,22 @@ for (const [path, source] of Object.entries(copies)) {
   if (path.endsWith('.mjs')) chmodSync(target, 0o755)
   written.push(path)
 }
+
+// The CLI fixture installs this package from its own vendor/ folder, so a plain directory() copies
+// both. bin.mjs sits outside dist/, which directory() leaves out by default.
+const cliOut = join(root, 'evals', 'fixtures', 'cli', 'vendor', 'acme-cli')
+rmSync(cliOut, { recursive: true, force: true })
+mkdirSync(cliOut, { recursive: true })
+writeFileSync(
+  join(cliOut, 'package.json'),
+  `${JSON.stringify({ name: '@acme/cli', version: '1.0.0', type: 'module', bin: { acme: './bin.mjs' } }, null, 2)}\n`,
+)
+copyFileSync(join(root, cliBin), join(cliOut, 'bin.mjs'))
+chmodSync(join(cliOut, 'bin.mjs'), 0o755)
+written.push(
+  '../fixtures/cli/vendor/acme-cli/package.json',
+  '../fixtures/cli/vendor/acme-cli/bin.mjs',
+)
 
 // The bundle imports only node: builtins, so the prelude runs before acme-mcp reads its env.
 const prelude = [

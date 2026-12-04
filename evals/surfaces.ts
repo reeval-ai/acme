@@ -2,16 +2,14 @@ import { defineEnvironment } from 'reeval'
 
 // #region cli-environment
 /** A project with the `acme` CLI installed in `node_modules`. */
-export const cliEnv = defineEnvironment('acme-cli', ({ directory }) => ({
-  files: {
-    ...directory('./fixtures/cli'),
-    ...directory('./vendor/acme-cli', { into: 'vendor/acme-cli', defaultIgnores: false }),
-    '.gitignore': 'node_modules/\n',
-  },
+export const acmeCli = defineEnvironment('acme-cli-project', ({ directory }) => ({
+  files: { ...directory('./fixtures/cli'), '.gitignore': 'node_modules/\n' },
   setup: ['npm install --offline'],
-  traits: { surface: 'cli' },
 }))
 // #endregion
+
+/** `acmeCli`, as the CLI surface of the coupon cases. */
+export const cliEnv = acmeCli.extend('acme-cli', { traits: { surface: 'cli' } })
 
 // #region mcp-environment
 /** An environment with only the acme MCP server, as `acme`. */

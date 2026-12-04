@@ -1,12 +1,11 @@
 // #region checkout-contract-grader
 import { defineGrader } from 'reeval'
 import { docker } from 'reeval/sandbox'
-import { ACME_BASE_URL } from '../acme-api.ts'
 
 /** Runs the hidden contract test against the agent's `src/checkout.ts`, in a sandbox of its own. */
 export const checkoutContract = defineGrader('checkout-contract', ({ file }) => ({
   env: docker(),
-  egress: { allow: [new URL(ACME_BASE_URL).hostname] },
+  egress: { allow: ['acme-api.invertase.workers.dev'] },
   required: true,
   files: ['src/**', 'test/helpers/**', 'vendor/**', 'package.json'],
   data: { test: file('./hidden/contract.test.ts') },
