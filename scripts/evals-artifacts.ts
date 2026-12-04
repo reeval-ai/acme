@@ -1,10 +1,19 @@
 /**
- * Assembles `evals/vendor/`: the package folders and bins the evals copy into their sandboxes.
+ * Assembles `evals/vendor/`: the package folders and scripts the evals copy into their sandboxes.
  * Run after `pnpm build`.
  */
-import { chmodSync, copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ACME_BASE_URL } from '../evals/acme-api.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const out = join(root, 'evals', 'vendor')
@@ -32,12 +41,6 @@ const manifests: Record<string, object> = {
     type: 'module',
     bin: { acme: './dist/bin.mjs' },
   },
-  'acme-mcp/package.json': {
-    name: '@acme/mcp',
-    version: '1.0.0',
-    type: 'module',
-    bin: { 'acme-mcp': './dist/bin.mjs' },
-  },
 }
 
 /** Artifact path to its built source, relative to the repository root. */
@@ -47,10 +50,13 @@ const copies: Record<string, string> = {
   'acme-sdk-fixed/dist/index.js': 'packages/sdk/dist/fixed/index.js',
   'acme-sdk-fixed/dist/index.d.ts': 'packages/sdk/dist/fixed/index.d.ts',
   'acme-cli/dist/bin.mjs': 'packages/cli/dist/bin.mjs',
-  'acme-mcp/dist/bin.mjs': 'packages/mcp/dist/bin.mjs',
 }
 
-const missing = Object.values(copies).filter((source) => !existsSync(join(root, source)))
+const mcpBin = 'packages/mcp/dist/bin.mjs'
+
+const missing = [...Object.values(copies), mcpBin].filter(
+  (source) => !existsSync(join(root, source)),
+)
 if (missing.length > 0) {
   console.error(`Missing build output:\n${missing.map((m) => `  ${m}`).join('\n')}`)
   console.error('Run `pnpm build` first.')
@@ -75,6 +81,19 @@ for (const [path, source] of Object.entries(copies)) {
   if (path.endsWith('.mjs')) chmodSync(target, 0o755)
   written.push(path)
 }
+
+// The bundle imports only node: builtins, so the prelude runs before acme-mcp reads its env.
+const prelude = [
+  '#!/usr/bin/env node',
+  '// acme-mcp on stdio, on the hosted API with a new acme_test_ key: each MCP session starts from the seed data.',
+  `process.env.ACME_BASE_URL ??= ${JSON.stringify(ACME_BASE_URL)}`,
+  "process.env.ACME_API_KEY = 'acme_test_' + crypto.randomUUID()",
+]
+const bundle = readFileSync(join(root, mcpBin), 'utf8').replace(/^#!.*\n/, '')
+const mcpScript = join(out, 'acme-mcp.mjs')
+writeFileSync(mcpScript, `${prelude.join('\n')}\n${bundle}`)
+chmodSync(mcpScript, 0o755)
+written.push('acme-mcp.mjs')
 
 console.log(`Wrote evals/vendor/ (${written.length} files):`)
 for (const path of written.sort()) console.log(`  ${path}`)

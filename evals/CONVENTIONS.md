@@ -93,8 +93,9 @@ the seed and persists across runs, so every trial uses a new key:
   - Give `ACME_BASE_URL` and a new `ACME_API_KEY` in the prompt and in `c.exec(..., { env })`.
     The CLI's default base URL is `http://localhost:8787`. reeval refuses a literal `*_KEY` in an
     environment's `env`.
-- `mcpEnv` (traits `{ surface: 'mcp' }`): the MCP server `acme` (`mcp/acme.mjs`), the stdio
-  `acme-mcp` on `ACME_BASE_URL`. Each MCP session makes its own new key, so it starts from the
+- `mcpEnv` (traits `{ surface: 'mcp' }`) extends `acmeMcp`: the MCP server `acme`
+  (`mcp/acme.mjs`). `pnpm evals:artifacts` writes it to `vendor/acme-mcp.mjs` as one file: the
+  `acme-mcp` bundle on the deployed API. Each MCP session makes its own new key, so it starts from the
   seed data. The key is not the prompt's, so grade the reply or `c.observe` values, not the API's
   state.
 - An eval with a restricted egress policy allows the API host:

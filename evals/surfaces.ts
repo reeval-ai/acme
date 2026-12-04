@@ -1,5 +1,4 @@
 import { defineEnvironment } from 'reeval'
-import { ACME_BASE_URL } from './acme-api.ts'
 
 // #region cli-environment
 /** A project with the `acme` CLI installed in `node_modules`. */
@@ -15,13 +14,12 @@ export const cliEnv = defineEnvironment('acme-cli', ({ directory }) => ({
 // #endregion
 
 // #region mcp-environment
-/** An empty project and the acme MCP server `acme`, on the deployed API with a new key. */
-export const mcpEnv = defineEnvironment('acme-mcp', ({ directory, file, mcp }) => ({
-  files: {
-    'mcp/acme.mjs': file('./fixtures/mcp/acme.mjs'),
-    ...directory('./vendor/acme-mcp', { into: 'vendor/acme-mcp', defaultIgnores: false }),
-  },
-  mcp: { acme: mcp.stdio('node', ['mcp/acme.mjs'], { env: { ACME_BASE_URL } }) },
-  traits: { surface: 'mcp' },
+/** An empty project and the acme MCP server `acme`. */
+export const acmeMcp = defineEnvironment('acme-mcp-server', ({ file, mcp }) => ({
+  files: { 'mcp/acme.mjs': file('./vendor/acme-mcp.mjs') },
+  mcp: { acme: mcp.stdio('node', ['mcp/acme.mjs']) },
 }))
 // #endregion
+
+/** `acmeMcp`, as the MCP surface of the coupon cases. */
+export const mcpEnv = acmeMcp.extend('acme-mcp', { traits: { surface: 'mcp' } })
