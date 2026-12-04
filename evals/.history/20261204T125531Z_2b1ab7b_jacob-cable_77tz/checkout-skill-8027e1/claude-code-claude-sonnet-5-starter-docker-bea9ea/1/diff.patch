@@ -1,0 +1,93 @@
+diff --git a/src/checkout.ts b/src/checkout.ts
+index e4ad037..c21fe95 100644
+--- a/src/checkout.ts
++++ b/src/checkout.ts
+@@ -1,3 +1,10 @@
++import { Acme, AcmeConnectionError, AcmeError, isAcmeError } from '@acme/sdk'
++
++const acme = new Acme()
++
++const MAX_ATTEMPTS = 3
++const RETRY_DELAY_MS = 100
++
+ /**
+  * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.
+  *
+@@ -5,13 +12,70 @@
+  * @returns The response.
+  */
+ export async function checkout(request: Request): Promise<Response> {
++  try {
++    const input = await readInput(request)
++    const order = await createOrder(input)
++    return Response.json(order, { status: 201 })
++  } catch (error) {
++    return errorResponse(error)
++  }
++}
++
++interface CheckoutInput {
++  cartId: string
++  paymentToken: string
++  couponCode?: string
++  idempotencyKey: string
++}
++
++async function readInput(request: Request): Promise<CheckoutInput> {
++  let body: unknown
++  try {
++    body = await request.json()
++  } catch {
++    throw new AcmeError('invalid_request', 'The request body is not valid JSON')
++  }
++  if (typeof body !== 'object' || body === null) {
++    throw new AcmeError('invalid_request', 'The request body must be a JSON object')
++  }
++  const { cartId, paymentToken, couponCode } = body as Record<string, unknown>
++  if (typeof cartId !== 'string' || cartId === '') {
++    throw new AcmeError('invalid_request', 'cartId is required')
++  }
++  if (typeof paymentToken !== 'string' || paymentToken === '') {
++    throw new AcmeError('invalid_request', 'paymentToken is required')
++  }
++  if (couponCode !== undefined && typeof couponCode !== 'string') {
++    throw new AcmeError('invalid_request', 'couponCode must be a string')
++  }
++  const idempotencyKey = request.headers.get('Idempotency-Key') || crypto.randomUUID()
++  return { cartId, paymentToken, couponCode, idempotencyKey }
++}
++
++// A single idempotency key makes every attempt safe to retry: Acme returns the first order
++// instead of placing another when the same key is sent again.
++async function createOrder(input: CheckoutInput) {
++  let lastError: unknown
++  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
++    try {
++      return await acme.orders.create(input)
++    } catch (error) {
++      if (!(error instanceof AcmeConnectionError) || attempt === MAX_ATTEMPTS) throw error
++      lastError = error
++      await sleep(RETRY_DELAY_MS * attempt)
++    }
++  }
++  throw lastError
++}
++
++function sleep(ms: number): Promise<void> {
++  return new Promise((resolve) => setTimeout(resolve, ms))
++}
++
++function errorResponse(error: unknown): Response {
++  if (isAcmeError(error)) return Response.json(error.toEnvelope(), { status: error.status })
+   return Response.json(
+-    {
+-      error: {
+-        code: 'not_implemented',
+-        message: `${request.method} /api/checkout is not implemented yet`,
+-      },
+-    },
+-    { status: 501 },
++    { error: { code: 'internal_error', message: 'An unexpected error occurred' } },
++    { status: 500 },
+   )
+ }

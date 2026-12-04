@@ -1,0 +1,75 @@
+diff --git a/src/checkout.ts b/src/checkout.ts
+index e4ad037..2dafddb 100644
+--- a/src/checkout.ts
++++ b/src/checkout.ts
+@@ -1,3 +1,28 @@
++import { randomUUID } from 'node:crypto'
++import { Acme, AcmeConnectionError, isAcmeError } from '@acme/sdk'
++
++const acme = new Acme()
++
++const MAX_ATTEMPTS = 3
++
++function errorResponse(status: number, code: string, message: string): Response {
++  return Response.json({ error: { code, message } }, { status })
++}
++
++interface CheckoutBody {
++  cartId: string
++  paymentToken: string
++  couponCode?: string
++}
++
++function parseBody(value: unknown): CheckoutBody | null {
++  if (typeof value !== 'object' || value === null) return null
++  const { cartId, paymentToken, couponCode } = value as Record<string, unknown>
++  if (typeof cartId !== 'string' || typeof paymentToken !== 'string') return null
++  if (couponCode !== undefined && typeof couponCode !== 'string') return null
++  return { cartId, paymentToken, ...(couponCode !== undefined && { couponCode }) }
++}
++
+ /**
+  * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.
+  *
+@@ -5,13 +30,32 @@
+  * @returns The response.
+  */
+ export async function checkout(request: Request): Promise<Response> {
+-  return Response.json(
+-    {
+-      error: {
+-        code: 'not_implemented',
+-        message: `${request.method} /api/checkout is not implemented yet`,
+-      },
+-    },
+-    { status: 501 },
+-  )
++  let json: unknown
++  try {
++    json = JSON.parse(await request.text())
++  } catch {
++    return errorResponse(400, 'invalid_request', 'The request body is not valid JSON')
++  }
++
++  const body = parseBody(json)
++  if (!body) {
++    return errorResponse(
++      400,
++      'invalid_request',
++      'The request body must have a string cartId and paymentToken',
++    )
++  }
++
++  const idempotencyKey = request.headers.get('Idempotency-Key') ?? randomUUID()
++
++  for (let attempt = 1; ; attempt++) {
++    try {
++      const order = await acme.orders.create({ ...body, idempotencyKey })
++      return Response.json(order, { status: 201 })
++    } catch (error) {
++      if (isAcmeError(error)) return Response.json(error.toEnvelope(), { status: error.status })
++      if (error instanceof AcmeConnectionError && attempt < MAX_ATTEMPTS) continue
++      return errorResponse(500, 'internal_error', 'Acme could not be reached')
++    }
++  }
+ }

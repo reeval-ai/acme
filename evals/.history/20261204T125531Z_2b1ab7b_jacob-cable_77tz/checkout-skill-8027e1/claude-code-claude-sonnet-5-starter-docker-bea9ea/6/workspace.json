@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97",
+      "bytes": 14
+    },
+    {
+      "path": "README.md",
+      "sha256": "e16e257039d13bde2f7fb9cd2680d73de3b7da8c91edb08923914c8d3ce020e9",
+      "bytes": 1898
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "ab26780f88c2be79a763a6e1eda53ad98c9d9c1068d6f82dbdbc73247bba8dd9",
+      "bytes": 397
+    },
+    {
+      "path": "package.json",
+      "sha256": "2894a20ad46db0ebd58d43697fc1b6bd5b4c955bc5336cf2f35dcc7b4d10d32f",
+      "bytes": 265
+    },
+    {
+      "path": "src/app.ts",
+      "sha256": "11a89e9c09336ed6791d08ae2d2083a342c7c1b9b9bc2bd1c70370c7c77105ac",
+      "bytes": 617
+    },
+    {
+      "path": "src/checkout.ts",
+      "sha256": "0688fe98df5db0e74d28cbb1f136a8fdc99a1b2be731e342ce4cda0e541033c5",
+      "bytes": 2635
+    },
+    {
+      "path": "test/checkout.test.ts",
+      "sha256": "230e093467dc97814a764a8caa634fd1291389bff070c97d0c98495c2ab74834",
+      "bytes": 7253
+    },
+    {
+      "path": "test/helpers/acme.ts",
+      "sha256": "f4fa03d851f4e03d359807620bcbd836f082033291d903bb37e308dbc1ce3058",
+      "bytes": 774
+    },
+    {
+      "path": "test/helpers/app.ts",
+      "sha256": "b053aec408f686519258a0709db37c47cd44ba075df861230268c613e06f7126",
+      "bytes": 846
+    },
+    {
+      "path": "vendor/acme-sdk/dist/index.d.ts",
+      "sha256": "fc2339ab8bb57f91d8478b0eb82576e6bc946f49f524630a0f4bb671c82f1a62",
+      "bytes": 110002
+    },
+    {
+      "path": "vendor/acme-sdk/dist/index.js",
+      "sha256": "4d4efc0fa04fa7c616f1c1a5064739b423209ae5c4b79681b0d7259bd2b4085f",
+      "bytes": 187704
+    },
+    {
+      "path": "vendor/acme-sdk/package.json",
+      "sha256": "35d8869edcd6718279251a074e055ca126231233ccf299a5f104d6c5db28b82a",
+      "bytes": 208
+    }
+  ]
+}

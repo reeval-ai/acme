@@ -1,0 +1,3105 @@
+{
+  "reportVersion": 6,
+  "runId": "20261204T125531Z_2b1ab7b_jacob-cable_77tz",
+  "single": true,
+  "header": {
+    "title": "checkout-skill",
+    "status": "complete",
+    "startedAt": "2026-12-04T12:55:31.990Z",
+    "author": "jacob-cable",
+    "reeval": "0.0.0-preview-e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9",
+    "suite": null,
+    "scope": {
+      "suite": null,
+      "subset": true,
+      "configKey": "b225b27bb4cac06860b96f17509e3d6fee5369b6d87bff0ad9c78ce7ed165b85"
+    },
+    "trialsPerCell": 10,
+    "wall": {
+      "value": 211661,
+      "text": "3m 32s"
+    },
+    "tally": {
+      "counted": 0,
+      "passed": 0,
+      "failed": 0,
+      "ungated": {
+        "passed": 20,
+        "failed": 0
+      },
+      "infraError": 0,
+      "reclassified": 0,
+      "skipped": 0
+    },
+    "tokens": {
+      "total": {
+        "value": 9734519,
+        "text": "9,735k"
+      },
+      "cacheRead": {
+        "value": 8681006,
+        "text": "8,681k"
+      }
+    },
+    "cost": {
+      "agent": {
+        "value": 4.965737,
+        "text": "$4.97"
+      },
+      "judge": null,
+      "total": null,
+      "basis": "reported"
+    },
+    "git": {
+      "sha": "2b1ab7bdc16748c1e23cc1ca7641b1807fc41bd3",
+      "branch": "main",
+      "dirty": true,
+      "repo": "acme"
+    }
+  },
+  "integrity": [
+    {
+      "kind": "dirty-worktree",
+      "severity": "warn",
+      "text": "The worktree was dirty; an exact rerun needs the saved worktree patch.",
+      "evalId": null,
+      "cites": []
+    }
+  ],
+  "rollup": null,
+  "roster": [],
+  "evals": [
+    {
+      "id": "checkout-skill",
+      "anchor": "checkout-skill",
+      "name": "checkout-skill",
+      "file": "evals/checkout-skill.eval.ts",
+      "shapes": [
+        "ab"
+      ],
+      "design": "1 coding harness, 2 environments, 20 trials",
+      "headline": {
+        "task": "checkout-skill",
+        "kicker": "starter-skill against the starter baseline",
+        "fairness": "within-noise",
+        "primary": {
+          "kind": "lift",
+          "baseline": {
+            "id": "sha256:b107782fd8dee758e5381a5bc4b5bf9386970f971aed06c7d235a4f71e939c64",
+            "label": "starter"
+          },
+          "variant": {
+            "id": "sha256:3f37f61fc80962b50e515885c434d48670ce5800420ee009da4dfa1f3d3e844a",
+            "label": "starter-skill"
+          },
+          "points": {
+            "value": 0,
+            "unit": "pts",
+            "text": "±0 pts"
+          },
+          "interval": {
+            "lo": -0.2775328030260579,
+            "hi": 0.2775328030260579,
+            "text": "-28 pts to +28 pts"
+          },
+          "baselineRate": {
+            "k": 10,
+            "n": 10,
+            "rate": 1,
+            "text": "100%",
+            "interval": {
+              "lo": 0.7224671969739421,
+              "hi": 0.9999999999999999,
+              "text": "+72 pts to +100 pts"
+            }
+          },
+          "variantRate": {
+            "k": 10,
+            "n": 10,
+            "rate": 1,
+            "text": "100%",
+            "interval": {
+              "lo": 0.7224671969739421,
+              "hi": 0.9999999999999999,
+              "text": "+72 pts to +100 pts"
+            }
+          },
+          "others": []
+        },
+        "foot": "n = 10 vs 10 counted trials. 95% CI -28 pts to +28 pts. The interval spans 0: within noise."
+      },
+      "insights": [],
+      "primary": {
+        "kind": "comparison",
+        "environments": [
+          {
+            "id": "sha256:b107782fd8dee758e5381a5bc4b5bf9386970f971aed06c7d235a4f71e939c64",
+            "label": "starter",
+            "environment": "starter",
+            "environmentDigest": "sha256:b107782fd8dee758e5381a5bc4b5bf9386970f971aed06c7d235a4f71e939c64",
+            "role": "baseline",
+            "change": null,
+            "prompts": [
+              "p4efeeb30"
+            ]
+          },
+          {
+            "id": "sha256:3f37f61fc80962b50e515885c434d48670ce5800420ee009da4dfa1f3d3e844a",
+            "label": "starter-skill",
+            "environment": "starter-skill",
+            "environmentDigest": "sha256:3f37f61fc80962b50e515885c434d48670ce5800420ee009da4dfa1f3d3e844a",
+            "role": "variant",
+            "change": "starter-skill",
+            "prompts": [
+              "p4efeeb30"
+            ]
+          }
+        ],
+        "uniformLead": null,
+        "summary": [
+          {
+            "environment": "starter",
+            "rate": {
+              "k": 10,
+              "n": 10,
+              "rate": 1,
+              "text": "100%",
+              "interval": {
+                "lo": 0.7224671969739421,
+                "hi": 0.9999999999999999,
+                "text": "+72 pts to +100 pts"
+              }
+            },
+            "lift": null,
+            "interval": null,
+            "verdict": "baseline",
+            "verdictScope": "pass-rate",
+            "measures": {
+              "tokens": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 519281,
+                    "text": "519k"
+                  },
+                  "q1": {
+                    "value": 501451.5,
+                    "text": "501k"
+                  },
+                  "q3": {
+                    "value": 611157.5,
+                    "text": "611k"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "toolCalls": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 14,
+                    "text": "14"
+                  },
+                  "q1": {
+                    "value": 13,
+                    "text": "13"
+                  },
+                  "q3": {
+                    "value": 16.75,
+                    "text": "16.8"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "turns": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q1": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q3": {
+                    "value": 1,
+                    "text": "1"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "costUsd": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 0.327553,
+                    "text": "$0.33"
+                  },
+                  "q1": {
+                    "value": 0.28233375,
+                    "text": "$0.28"
+                  },
+                  "q3": {
+                    "value": 0.34241875,
+                    "text": "$0.34"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "agentMs": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 63563.5,
+                    "text": "1m 04s"
+                  },
+                  "q1": {
+                    "value": 53021.5,
+                    "text": "53s"
+                  },
+                  "q3": {
+                    "value": 69640.75,
+                    "text": "1m 10s"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "filesChanged": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q1": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q3": {
+                    "value": 1,
+                    "text": "1"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "linesAdded": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 62,
+                    "text": "62"
+                  },
+                  "q1": {
+                    "value": 54.25,
+                    "text": "54.3"
+                  },
+                  "q3": {
+                    "value": 68.75,
+                    "text": "68.8"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "linesRemoved": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 9,
+                    "text": "9"
+                  },
+                  "q1": {
+                    "value": 9,
+                    "text": "9"
+                  },
+                  "q3": {
+                    "value": 9,
+                    "text": "9"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              }
+            }
+          },
+          {
+            "environment": "starter-skill",
+            "rate": {
+              "k": 10,
+              "n": 10,
+              "rate": 1,
+              "text": "100%",
+              "interval": {
+                "lo": 0.7224671969739421,
+                "hi": 0.9999999999999999,
+                "text": "+72 pts to +100 pts"
+              }
+            },
+            "lift": {
+              "value": 0,
+              "unit": "pts",
+              "text": "±0 pts"
+            },
+            "interval": {
+              "lo": -0.2775328030260579,
+              "hi": 0.2775328030260579,
+              "text": "-28 pts to +28 pts"
+            },
+            "verdict": "within-noise",
+            "verdictScope": "pass-rate",
+            "measures": {
+              "tokens": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 447951.5,
+                    "text": "448k"
+                  },
+                  "q1": {
+                    "value": 293808,
+                    "text": "294k"
+                  },
+                  "q3": {
+                    "value": 497044.5,
+                    "text": "497k"
+                  }
+                },
+                "delta": {
+                  "value": -0.13736204482736708,
+                  "unit": "pct",
+                  "text": "-14%"
+                },
+                "lower": null
+              },
+              "toolCalls": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 12,
+                    "text": "12"
+                  },
+                  "q1": {
+                    "value": 11,
+                    "text": "11"
+                  },
+                  "q3": {
+                    "value": 14,
+                    "text": "14"
+                  }
+                },
+                "delta": {
+                  "value": -0.14285714285714285,
+                  "unit": "pct",
+                  "text": "-14%"
+                },
+                "lower": null
+              },
+              "turns": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q1": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q3": {
+                    "value": 1,
+                    "text": "1"
+                  }
+                },
+                "delta": {
+                  "value": 0,
+                  "unit": "pct",
+                  "text": "±0%"
+                },
+                "lower": null
+              },
+              "costUsd": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 0.21453850000000002,
+                    "text": "$0.21"
+                  },
+                  "q1": {
+                    "value": 0.12171575000000001,
+                    "text": "$0.12"
+                  },
+                  "q3": {
+                    "value": 0.2306095,
+                    "text": "$0.23"
+                  }
+                },
+                "delta": {
+                  "value": -0.34502660638125726,
+                  "unit": "pct",
+                  "text": "-35%"
+                },
+                "lower": null
+              },
+              "agentMs": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 35941.5,
+                    "text": "36s"
+                  },
+                  "q1": {
+                    "value": 28425.5,
+                    "text": "28s"
+                  },
+                  "q3": {
+                    "value": 36995.25,
+                    "text": "37s"
+                  }
+                },
+                "delta": {
+                  "value": -0.43455756841583615,
+                  "unit": "pct",
+                  "text": "-43%"
+                },
+                "lower": null
+              },
+              "filesChanged": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q1": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q3": {
+                    "value": 1,
+                    "text": "1"
+                  }
+                },
+                "delta": {
+                  "value": 0,
+                  "unit": "pct",
+                  "text": "±0%"
+                },
+                "lower": null
+              },
+              "linesAdded": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 50.5,
+                    "text": "50.5"
+                  },
+                  "q1": {
+                    "value": 48,
+                    "text": "48"
+                  },
+                  "q3": {
+                    "value": 54.5,
+                    "text": "54.5"
+                  }
+                },
+                "delta": {
+                  "value": -0.1854838709677419,
+                  "unit": "pct",
+                  "text": "-19%"
+                },
+                "lower": null
+              },
+              "linesRemoved": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 9,
+                    "text": "9"
+                  },
+                  "q1": {
+                    "value": 9,
+                    "text": "9"
+                  },
+                  "q3": {
+                    "value": 9,
+                    "text": "9"
+                  }
+                },
+                "delta": {
+                  "value": 0,
+                  "unit": "pct",
+                  "text": "±0%"
+                },
+                "lower": null
+              }
+            }
+          }
+        ],
+        "assertionsByEnvironment": [],
+        "behavior": [],
+        "contrasts": [],
+        "effortByHarness": [
+          {
+            "harness": "claude-code:claude-sonnet-5",
+            "environment": "starter",
+            "rate": {
+              "k": 10,
+              "n": 10,
+              "rate": 1,
+              "text": "100%",
+              "interval": {
+                "lo": 0.7224671969739421,
+                "hi": 0.9999999999999999,
+                "text": "+72 pts to +100 pts"
+              }
+            },
+            "measures": {
+              "tokens": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 519281,
+                    "text": "519k"
+                  },
+                  "q1": {
+                    "value": 501451.5,
+                    "text": "501k"
+                  },
+                  "q3": {
+                    "value": 611157.5,
+                    "text": "611k"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "toolCalls": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 14,
+                    "text": "14"
+                  },
+                  "q1": {
+                    "value": 13,
+                    "text": "13"
+                  },
+                  "q3": {
+                    "value": 16.75,
+                    "text": "16.8"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "turns": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q1": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q3": {
+                    "value": 1,
+                    "text": "1"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "costUsd": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 0.327553,
+                    "text": "$0.33"
+                  },
+                  "q1": {
+                    "value": 0.28233375,
+                    "text": "$0.28"
+                  },
+                  "q3": {
+                    "value": 0.34241875,
+                    "text": "$0.34"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "agentMs": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 63563.5,
+                    "text": "1m 04s"
+                  },
+                  "q1": {
+                    "value": 53021.5,
+                    "text": "53s"
+                  },
+                  "q3": {
+                    "value": 69640.75,
+                    "text": "1m 10s"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "filesChanged": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q1": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q3": {
+                    "value": 1,
+                    "text": "1"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "linesAdded": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 62,
+                    "text": "62"
+                  },
+                  "q1": {
+                    "value": 54.25,
+                    "text": "54.3"
+                  },
+                  "q3": {
+                    "value": 68.75,
+                    "text": "68.8"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              },
+              "linesRemoved": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 9,
+                    "text": "9"
+                  },
+                  "q1": {
+                    "value": 9,
+                    "text": "9"
+                  },
+                  "q3": {
+                    "value": 9,
+                    "text": "9"
+                  }
+                },
+                "delta": null,
+                "lower": null
+              }
+            }
+          },
+          {
+            "harness": "claude-code:claude-sonnet-5",
+            "environment": "starter-skill",
+            "rate": {
+              "k": 10,
+              "n": 10,
+              "rate": 1,
+              "text": "100%",
+              "interval": {
+                "lo": 0.7224671969739421,
+                "hi": 0.9999999999999999,
+                "text": "+72 pts to +100 pts"
+              }
+            },
+            "measures": {
+              "tokens": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 447951.5,
+                    "text": "448k"
+                  },
+                  "q1": {
+                    "value": 293808,
+                    "text": "294k"
+                  },
+                  "q3": {
+                    "value": 497044.5,
+                    "text": "497k"
+                  }
+                },
+                "delta": {
+                  "value": -0.13736204482736708,
+                  "unit": "pct",
+                  "text": "-14%"
+                },
+                "lower": null
+              },
+              "toolCalls": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 12,
+                    "text": "12"
+                  },
+                  "q1": {
+                    "value": 11,
+                    "text": "11"
+                  },
+                  "q3": {
+                    "value": 14,
+                    "text": "14"
+                  }
+                },
+                "delta": {
+                  "value": -0.14285714285714285,
+                  "unit": "pct",
+                  "text": "-14%"
+                },
+                "lower": null
+              },
+              "turns": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q1": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q3": {
+                    "value": 1,
+                    "text": "1"
+                  }
+                },
+                "delta": {
+                  "value": 0,
+                  "unit": "pct",
+                  "text": "±0%"
+                },
+                "lower": null
+              },
+              "costUsd": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 0.21453850000000002,
+                    "text": "$0.21"
+                  },
+                  "q1": {
+                    "value": 0.12171575000000001,
+                    "text": "$0.12"
+                  },
+                  "q3": {
+                    "value": 0.2306095,
+                    "text": "$0.23"
+                  }
+                },
+                "delta": {
+                  "value": -0.34502660638125726,
+                  "unit": "pct",
+                  "text": "-35%"
+                },
+                "lower": null
+              },
+              "agentMs": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 35941.5,
+                    "text": "36s"
+                  },
+                  "q1": {
+                    "value": 28425.5,
+                    "text": "28s"
+                  },
+                  "q3": {
+                    "value": 36995.25,
+                    "text": "37s"
+                  }
+                },
+                "delta": {
+                  "value": -0.43455756841583615,
+                  "unit": "pct",
+                  "text": "-43%"
+                },
+                "lower": null
+              },
+              "filesChanged": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q1": {
+                    "value": 1,
+                    "text": "1"
+                  },
+                  "q3": {
+                    "value": 1,
+                    "text": "1"
+                  }
+                },
+                "delta": {
+                  "value": 0,
+                  "unit": "pct",
+                  "text": "±0%"
+                },
+                "lower": null
+              },
+              "linesAdded": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 50.5,
+                    "text": "50.5"
+                  },
+                  "q1": {
+                    "value": 48,
+                    "text": "48"
+                  },
+                  "q3": {
+                    "value": 54.5,
+                    "text": "54.5"
+                  }
+                },
+                "delta": {
+                  "value": -0.1854838709677419,
+                  "unit": "pct",
+                  "text": "-19%"
+                },
+                "lower": null
+              },
+              "linesRemoved": {
+                "value": {
+                  "n": 10,
+                  "median": {
+                    "value": 9,
+                    "text": "9"
+                  },
+                  "q1": {
+                    "value": 9,
+                    "text": "9"
+                  },
+                  "q3": {
+                    "value": 9,
+                    "text": "9"
+                  }
+                },
+                "delta": {
+                  "value": 0,
+                  "unit": "pct",
+                  "text": "±0%"
+                },
+                "lower": null
+              }
+            }
+          }
+        ]
+      },
+      "choices": [],
+      "discovery": [],
+      "judgments": null,
+      "qualitative": [],
+      "captures": null,
+      "failures": null,
+      "minScore": 1,
+      "gated": false,
+      "gates": [],
+      "cells": [
+        {
+          "key": "claude-code:claude-sonnet-5/starter/docker",
+          "label": "starter",
+          "role": "baseline",
+          "agent": {
+            "id": "claude-code:claude-sonnet-5",
+            "harness": "claude-code",
+            "model": "claude-sonnet-5"
+          },
+          "environment": "starter",
+          "sandbox": "docker",
+          "outcome": "pass",
+          "gated": false,
+          "trials": 10,
+          "passed": 10,
+          "failed": 0,
+          "infraError": 0,
+          "skipped": 0,
+          "metrics": {
+            "passRate": {
+              "value": 1,
+              "text": "100%"
+            },
+            "passAtK": {
+              "1": {
+                "value": 1,
+                "text": "100%"
+              },
+              "3": {
+                "value": 1,
+                "text": "100%"
+              },
+              "5": {
+                "value": 1,
+                "text": "100%"
+              },
+              "10": {
+                "value": 1,
+                "text": "100%"
+              }
+            },
+            "passHatK": {
+              "value": 1,
+              "text": "100%"
+            },
+            "steps": {
+              "value": 10.5,
+              "text": "10.5"
+            },
+            "passingSteps": {
+              "value": 10.5,
+              "text": "10.5"
+            },
+            "toolCalls": {
+              "value": 14,
+              "text": "14"
+            },
+            "passingToolCalls": {
+              "value": 14,
+              "text": "14"
+            },
+            "durationMs": {
+              "value": 76017,
+              "text": "1m 16s"
+            },
+            "passingDurationMs": {
+              "value": 76017,
+              "text": "1m 16s"
+            },
+            "costUsd": {
+              "value": 0.309695,
+              "text": "$0.31"
+            },
+            "costPerSuccess": {
+              "value": 0.309695,
+              "text": "$0.31"
+            }
+          }
+        },
+        {
+          "key": "claude-code:claude-sonnet-5/starter-skill/docker",
+          "label": "starter-skill",
+          "role": "variant",
+          "agent": {
+            "id": "claude-code:claude-sonnet-5",
+            "harness": "claude-code",
+            "model": "claude-sonnet-5"
+          },
+          "environment": "starter-skill",
+          "sandbox": "docker",
+          "outcome": "pass",
+          "gated": false,
+          "trials": 10,
+          "passed": 10,
+          "failed": 0,
+          "infraError": 0,
+          "skipped": 0,
+          "metrics": {
+            "passRate": {
+              "value": 1,
+              "text": "100%"
+            },
+            "passAtK": {
+              "1": {
+                "value": 1,
+                "text": "100%"
+              },
+              "3": {
+                "value": 1,
+                "text": "100%"
+              },
+              "5": {
+                "value": 1,
+                "text": "100%"
+              },
+              "10": {
+                "value": 1,
+                "text": "100%"
+              }
+            },
+            "passHatK": {
+              "value": 1,
+              "text": "100%"
+            },
+            "steps": {
+              "value": 9.5,
+              "text": "9.5"
+            },
+            "passingSteps": {
+              "value": 9.5,
+              "text": "9.5"
+            },
+            "toolCalls": {
+              "value": 12,
+              "text": "12"
+            },
+            "passingToolCalls": {
+              "value": 12,
+              "text": "12"
+            },
+            "durationMs": {
+              "value": 45907,
+              "text": "46s"
+            },
+            "passingDurationMs": {
+              "value": 45907,
+              "text": "46s"
+            },
+            "costUsd": {
+              "value": 0.186878,
+              "text": "$0.19"
+            },
+            "costPerSuccess": {
+              "value": 0.186878,
+              "text": "$0.19"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [],
+  "provenance": {
+    "rows": [
+      {
+        "field": "Executed at",
+        "value": "2b1ab7bdc167 on main, dirty (the commit that adds this record is later)"
+      },
+      {
+        "field": "Uncommitted",
+        "value": "worktree.patch, 1832 bytes, sha256 bdc3f2cb24d0"
+      },
+      {
+        "field": "Lockfiles",
+        "value": "pnpm-lock.yaml a0f6d6b3b919"
+      },
+      {
+        "field": "Images",
+        "value": "reeval-sandbox:claude-code-1.0.176-patch.3b2ddb94 · id 7cb9c2f6073c · no registry digest (built locally) · CLI 2.1.290 (Claude Code)"
+      },
+      {
+        "field": "Agents",
+        "value": "claude-code:claude-sonnet-5 (model claude-sonnet-5, reasoning effort medium, served claude-sonnet-5)"
+      },
+      {
+        "field": "Resources",
+        "value": "docker 2 vCPU 4.0 GiB: 20 trials · CPU 72.4 s (avg 0.06, peak 0.54 cores) · memory peak 333 MiB"
+      },
+      {
+        "field": "Environments",
+        "value": "starter b107782fd8de; starter-skill 3f37f61fc809 · skills acme-sdk"
+      },
+      {
+        "field": "Judge",
+        "value": "anthropic/claude-sonnet-5 · threshold 0.8 · version a296dac3c0c6"
+      },
+      {
+        "field": "Packages",
+        "value": "jiti 2.7.0 · @reeval/harness-antigravity 0.1.17 · @reeval/harness-opencode 0.2.16 · @reeval/harness-goose 0.1.17 · @reeval/harness-pi 0.2.10 · @reeval/harness-cursor-sdk 0.1.9 · @ai-sdk/harness-claude-code 1.0.176-patch.3b2ddb94 · @reeval/harness-codex 0.1.14 · @reeval/harness-fx 0.1.14 · @reeval/harness-grok-build 0.1.13 · ai 7.0.161 · @ai-sdk/harness 1.0.172 · @ai-sdk/anthropic 4.0.95 · @ai-sdk/google 4.0.110 · @ai-sdk/openai 4.0.107 · @ai-sdk/typesafe-ai 3.0.32"
+      },
+      {
+        "field": "reeval",
+        "value": "0.0.0-preview-e7b79d3bd22d7ed2aa76d5eaeb09170a0cbdc3b9 · node 24.9.0 · typescript evals · darwin/arm64"
+      },
+      {
+        "field": "Runner",
+        "value": "local · jacob-cable"
+      }
+    ],
+    "context": {
+      "count": 3,
+      "files": [
+        {
+          "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+          "sha256": "5ddf48ce4d7015c17873d3c8b1c02e421c433763e17d96c4ef377bbddabb44fe"
+        },
+        {
+          "path": "~/.claude/skills/.ai-sdk-harness-skills.json",
+          "sha256": "9c01ace0b19aa6d5072c91ffe65e4e34adcdf8f76d506f949f9eef0cb5c05c5d"
+        },
+        {
+          "path": "~/.claude/skills/acme-sdk/SKILL.md",
+          "sha256": "c75ab008b85c7bd9ae2d201c1e31ce6c1dbca39ace3fc3da78c4245c7231dfbe"
+        }
+      ]
+    },
+    "artifacts": "evidence",
+    "record": "../20261204T125531Z_2b1ab7b_jacob-cable_77tz.json",
+    "warnings": [
+      "Image reeval-sandbox:claude-code-1.0.176-patch.3b2ddb94 isn't pushed, so an exact rerun needs this machine's image (id 7cb9c2f6073c)."
+    ]
+  },
+  "trials": [
+    {
+      "id": "A1",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter/docker#1",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 449161,
+        "text": "449k"
+      },
+      "agentMs": {
+        "value": 51006,
+        "text": "51s"
+      },
+      "durationMs": {
+        "value": 62799,
+        "text": "1m 03s"
+      },
+      "toolCalls": {
+        "value": 10,
+        "text": "10"
+      },
+      "steps": {
+        "value": 12,
+        "text": "12"
+      },
+      "costUsd": {
+        "value": 0.227589,
+        "text": "$0.23"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.253375ms)\\n✔ an Acme error with no case of its own keeps its status and code (672.950459ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 0,
+          "weight": 0,
+          "required": false,
+          "grade": "false",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 71,
+          "removed": 7,
+          "text": "1 files, +71 / -7"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/1/diff.patch"
+    },
+    {
+      "id": "A2",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter/docker#2",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 579419,
+        "text": "579k"
+      },
+      "agentMs": {
+        "value": 65988,
+        "text": "1m 06s"
+      },
+      "durationMs": {
+        "value": 78067,
+        "text": "1m 18s"
+      },
+      "toolCalls": {
+        "value": 14,
+        "text": "14"
+      },
+      "steps": {
+        "value": 11,
+        "text": "11"
+      },
+      "costUsd": {
+        "value": 0.32613,
+        "text": "$0.33"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.108625ms)\\n✔ an Acme error with no case of its own keeps its status and code (609.467584ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 0,
+          "weight": 0,
+          "required": false,
+          "grade": "false",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 69,
+          "removed": 9,
+          "text": "1 files, +69 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/2/diff.patch"
+    },
+    {
+      "id": "A3",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter/docker#3",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 621737,
+        "text": "622k"
+      },
+      "agentMs": {
+        "value": 79665,
+        "text": "1m 20s"
+      },
+      "durationMs": {
+        "value": 94225,
+        "text": "1m 34s"
+      },
+      "toolCalls": {
+        "value": 17,
+        "text": "17"
+      },
+      "steps": {
+        "value": 11,
+        "text": "11"
+      },
+      "costUsd": {
+        "value": 0.356119,
+        "text": "$0.36"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.270042ms)\\n✔ an Acme error with no case of its own keeps its status and code (760.680334ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 0,
+          "weight": 0,
+          "required": false,
+          "grade": "false",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 71,
+          "removed": 9,
+          "text": "1 files, +71 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/3/diff.patch"
+    },
+    {
+      "id": "A4",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter/docker#4",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 448427,
+        "text": "448k"
+      },
+      "agentMs": {
+        "value": 61139,
+        "text": "1m 01s"
+      },
+      "durationMs": {
+        "value": 73967,
+        "text": "1m 14s"
+      },
+      "toolCalls": {
+        "value": 13,
+        "text": "13"
+      },
+      "steps": {
+        "value": 9,
+        "text": "9"
+      },
+      "costUsd": {
+        "value": 0.296265,
+        "text": "$0.3"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.192042ms)\\n✔ an Acme error with no case of its own keeps its status and code (695.854167ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 0,
+          "weight": 0,
+          "required": false,
+          "grade": "false",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 58,
+          "removed": 9,
+          "text": "1 files, +58 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/4/diff.patch"
+    },
+    {
+      "id": "A5",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter/docker#5",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 517277,
+        "text": "517k"
+      },
+      "agentMs": {
+        "value": 70109,
+        "text": "1m 10s"
+      },
+      "durationMs": {
+        "value": 82684,
+        "text": "1m 23s"
+      },
+      "toolCalls": {
+        "value": 17,
+        "text": "17"
+      },
+      "steps": {
+        "value": 10,
+        "text": "10"
+      },
+      "costUsd": {
+        "value": 0.328976,
+        "text": "$0.33"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.498834ms)\\n✔ an Acme error with no case of its own keeps its status and code (790.954042ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 0,
+          "weight": 0,
+          "required": false,
+          "grade": "false",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 62,
+          "removed": 9,
+          "text": "1 files, +62 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/5/diff.patch"
+    },
+    {
+      "id": "A6",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter/docker#6",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 641726,
+        "text": "642k"
+      },
+      "agentMs": {
+        "value": 68236,
+        "text": "1m 08s"
+      },
+      "durationMs": {
+        "value": 80962,
+        "text": "1m 21s"
+      },
+      "toolCalls": {
+        "value": 16,
+        "text": "16"
+      },
+      "steps": {
+        "value": 12,
+        "text": "12"
+      },
+      "costUsd": {
+        "value": 0.340429,
+        "text": "$0.34"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.213292ms)\\n✔ an Acme error with no case of its own keeps its status and code (645.721ms)\\n✔ a retry of a declined…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 0,
+          "weight": 0,
+          "required": false,
+          "grade": "false",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 62,
+          "removed": 9,
+          "text": "1 files, +62 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/6/diff.patch"
+    },
+    {
+      "id": "A7",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter/docker#7",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 521285,
+        "text": "521k"
+      },
+      "agentMs": {
+        "value": 43412,
+        "text": "43s"
+      },
+      "durationMs": {
+        "value": 55455,
+        "text": "55s"
+      },
+      "toolCalls": {
+        "value": 12,
+        "text": "12"
+      },
+      "steps": {
+        "value": 8,
+        "text": "8"
+      },
+      "costUsd": {
+        "value": 0.345828,
+        "text": "$0.35"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.128208ms)\\n✔ an Acme error with no case of its own keeps its status and code (629.68525ms)\\n✔ a retry of a declin…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 0,
+          "weight": 0,
+          "required": false,
+          "grade": "false",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 47,
+          "removed": 9,
+          "text": "1 files, +47 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/7/diff.patch"
+    },
+    {
+      "id": "A8",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter/docker#8",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 501312,
+        "text": "501k"
+      },
+      "agentMs": {
+        "value": 40815,
+        "text": "41s"
+      },
+      "durationMs": {
+        "value": 52905,
+        "text": "53s"
+      },
+      "toolCalls": {
+        "value": 13,
+        "text": "13"
+      },
+      "steps": {
+        "value": 10,
+        "text": "10"
+      },
+      "costUsd": {
+        "value": 0.27769,
+        "text": "$0.28"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (2.9995ms)\\n✔ an Acme error with no case of its own keeps its status and code (755.233542ms)\\n✔ a retry of a decline…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 0,
+          "weight": 0,
+          "required": false,
+          "grade": "false",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 37,
+          "removed": 9,
+          "text": "1 files, +37 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/8/diff.patch"
+    },
+    {
+      "id": "A9",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter-skill/docker#1",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter-skill",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 450560,
+        "text": "451k"
+      },
+      "agentMs": {
+        "value": 36442,
+        "text": "36s"
+      },
+      "durationMs": {
+        "value": 49585,
+        "text": "50s"
+      },
+      "toolCalls": {
+        "value": 12,
+        "text": "12"
+      },
+      "steps": {
+        "value": 9,
+        "text": "9"
+      },
+      "costUsd": {
+        "value": 0.219538,
+        "text": "$0.22"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.099875ms)\\n✔ an Acme error with no case of its own keeps its status and code (778.234875ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 0,
+          "required": false,
+          "grade": "true",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 59,
+          "removed": 9,
+          "text": "1 files, +59 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/1/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/1/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/1/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/1/diff.patch"
+    },
+    {
+      "id": "A10",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter-skill/docker#2",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter-skill",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 241412,
+        "text": "241k"
+      },
+      "agentMs": {
+        "value": 28634,
+        "text": "29s"
+      },
+      "durationMs": {
+        "value": 38571,
+        "text": "39s"
+      },
+      "toolCalls": {
+        "value": 10,
+        "text": "10"
+      },
+      "steps": {
+        "value": 7,
+        "text": "7"
+      },
+      "costUsd": {
+        "value": 0.093631,
+        "text": "$0.094"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.281042ms)\\n✔ an Acme error with no case of its own keeps its status and code (639.692041ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 0,
+          "required": false,
+          "grade": "true",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 52,
+          "removed": 9,
+          "text": "1 files, +52 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/2/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/2/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/2/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/2/diff.patch"
+    },
+    {
+      "id": "A11",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter-skill/docker#3",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter-skill",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 498734,
+        "text": "499k"
+      },
+      "agentMs": {
+        "value": 36756,
+        "text": "37s"
+      },
+      "durationMs": {
+        "value": 46404,
+        "text": "46s"
+      },
+      "toolCalls": {
+        "value": 14,
+        "text": "14"
+      },
+      "steps": {
+        "value": 10,
+        "text": "10"
+      },
+      "costUsd": {
+        "value": 0.229147,
+        "text": "$0.23"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.177375ms)\\n✔ an Acme error with no case of its own keeps its status and code (604.646376ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 0,
+          "required": false,
+          "grade": "true",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 62,
+          "removed": 9,
+          "text": "1 files, +62 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/3/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/3/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/3/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/3/diff.patch"
+    },
+    {
+      "id": "A12",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter-skill/docker#4",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter-skill",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 237842,
+        "text": "238k"
+      },
+      "agentMs": {
+        "value": 27559,
+        "text": "28s"
+      },
+      "durationMs": {
+        "value": 37515,
+        "text": "38s"
+      },
+      "toolCalls": {
+        "value": 9,
+        "text": "9"
+      },
+      "steps": {
+        "value": 7,
+        "text": "7"
+      },
+      "costUsd": {
+        "value": 0.09707,
+        "text": "$0.097"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (4.620792ms)\\n✔ an Acme error with no case of its own keeps its status and code (758.133542ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 0,
+          "required": false,
+          "grade": "true",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 48,
+          "removed": 9,
+          "text": "1 files, +48 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/4/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/4/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/4/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/4/diff.patch"
+    },
+    {
+      "id": "A13",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter-skill/docker#5",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter-skill",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 633350,
+        "text": "633k"
+      },
+      "agentMs": {
+        "value": 50715,
+        "text": "51s"
+      },
+      "durationMs": {
+        "value": 60918,
+        "text": "1m 01s"
+      },
+      "toolCalls": {
+        "value": 16,
+        "text": "16"
+      },
+      "steps": {
+        "value": 12,
+        "text": "12"
+      },
+      "costUsd": {
+        "value": 0.266744,
+        "text": "$0.27"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.206209ms)\\n✔ an Acme error with no case of its own keeps its status and code (762.541167ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 0,
+          "required": false,
+          "grade": "true",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 53,
+          "removed": 9,
+          "text": "1 files, +53 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/5/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/5/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/5/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/5/diff.patch"
+    },
+    {
+      "id": "A14",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter-skill/docker#6",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter-skill",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 445343,
+        "text": "445k"
+      },
+      "agentMs": {
+        "value": 35441,
+        "text": "35s"
+      },
+      "durationMs": {
+        "value": 45410,
+        "text": "45s"
+      },
+      "toolCalls": {
+        "value": 12,
+        "text": "12"
+      },
+      "steps": {
+        "value": 9,
+        "text": "9"
+      },
+      "costUsd": {
+        "value": 0.209539,
+        "text": "$0.21"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.385ms)\\n✔ an Acme error with no case of its own keeps its status and code (615.677792ms)\\n✔ a retry of a declined…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 0,
+          "required": false,
+          "grade": "true",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 55,
+          "removed": 9,
+          "text": "1 files, +55 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/6/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/6/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/6/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/6/diff.patch"
+    },
+    {
+      "id": "A15",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter-skill/docker#7",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter-skill",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 244691,
+        "text": "245k"
+      },
+      "agentMs": {
+        "value": 27439,
+        "text": "27s"
+      },
+      "durationMs": {
+        "value": 38378,
+        "text": "38s"
+      },
+      "toolCalls": {
+        "value": 11,
+        "text": "11"
+      },
+      "steps": {
+        "value": 7,
+        "text": "7"
+      },
+      "costUsd": {
+        "value": 0.099528,
+        "text": "$0.1"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.150125ms)\\n✔ an Acme error with no case of its own keeps its status and code (822.588959ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 0,
+          "required": false,
+          "grade": "true",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 47,
+          "removed": 9,
+          "text": "1 files, +47 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/7/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/7/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/7/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/7/diff.patch"
+    },
+    {
+      "id": "A16",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter-skill/docker#8",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter-skill",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 548080,
+        "text": "548k"
+      },
+      "agentMs": {
+        "value": 37075,
+        "text": "37s"
+      },
+      "durationMs": {
+        "value": 47322,
+        "text": "47s"
+      },
+      "toolCalls": {
+        "value": 14,
+        "text": "14"
+      },
+      "steps": {
+        "value": 11,
+        "text": "11"
+      },
+      "costUsd": {
+        "value": 0.231097,
+        "text": "$0.23"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.910167ms)\\n✔ an Acme error with no case of its own keeps its status and code (635.589084ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 0,
+          "required": false,
+          "grade": "true",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 48,
+          "removed": 9,
+          "text": "1 files, +48 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/8/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/8/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/8/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/8/diff.patch"
+    },
+    {
+      "id": "A17",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter/docker#9",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 719158,
+        "text": "719k"
+      },
+      "agentMs": {
+        "value": 59068,
+        "text": "59s"
+      },
+      "durationMs": {
+        "value": 70273,
+        "text": "1m 10s"
+      },
+      "toolCalls": {
+        "value": 17,
+        "text": "17"
+      },
+      "steps": {
+        "value": 10,
+        "text": "10"
+      },
+      "costUsd": {
+        "value": 0.343082,
+        "text": "$0.34"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.993875ms)\\n✔ an Acme error with no case of its own keeps its status and code (747.549792ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 0,
+          "weight": 0,
+          "required": false,
+          "grade": "false",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 68,
+          "removed": 9,
+          "text": "1 files, +68 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/9/diff.patch"
+    },
+    {
+      "id": "A18",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter-skill/docker#9",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter-skill",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 491976,
+        "text": "492k"
+      },
+      "agentMs": {
+        "value": 45396,
+        "text": "45s"
+      },
+      "durationMs": {
+        "value": 55900,
+        "text": "56s"
+      },
+      "toolCalls": {
+        "value": 14,
+        "text": "14"
+      },
+      "steps": {
+        "value": 10,
+        "text": "10"
+      },
+      "costUsd": {
+        "value": 0.23421,
+        "text": "$0.23"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.599708ms)\\n✔ an Acme error with no case of its own keeps its status and code (579.506417ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 0,
+          "required": false,
+          "grade": "true",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 49,
+          "removed": 9,
+          "text": "1 files, +49 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/9/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/9/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/9/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/9/diff.patch"
+    },
+    {
+      "id": "A19",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter/docker#10",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 501870,
+        "text": "502k"
+      },
+      "agentMs": {
+        "value": 89404,
+        "text": "1m 29s"
+      },
+      "durationMs": {
+        "value": 100132,
+        "text": "1m 40s"
+      },
+      "toolCalls": {
+        "value": 14,
+        "text": "14"
+      },
+      "steps": {
+        "value": 11,
+        "text": "11"
+      },
+      "costUsd": {
+        "value": 0.254846,
+        "text": "$0.25"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.246708ms)\\n✔ an Acme error with no case of its own keeps its status and code (631.837708ms)\\n✔ a retry of a decli…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 0,
+          "weight": 0,
+          "required": false,
+          "grade": "false",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 53,
+          "removed": 9,
+          "text": "1 files, +53 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-docker-bea9ea/10/diff.patch"
+    },
+    {
+      "id": "A20",
+      "key": "checkout-skill # claude-code:claude-sonnet-5/starter-skill/docker#10",
+      "evalId": "checkout-skill",
+      "agent": {
+        "id": "claude-code:claude-sonnet-5",
+        "harness": "claude-code",
+        "model": "claude-sonnet-5"
+      },
+      "harness": "claude-code:claude-sonnet-5",
+      "environment": "starter-skill",
+      "case": null,
+      "outcome": "pass",
+      "reclassified": false,
+      "turnError": null,
+      "whatHappened": "",
+      "tokens": {
+        "value": 441159,
+        "text": "441k"
+      },
+      "agentMs": {
+        "value": 28356,
+        "text": "28s"
+      },
+      "durationMs": {
+        "value": 38974,
+        "text": "39s"
+      },
+      "toolCalls": {
+        "value": 11,
+        "text": "11"
+      },
+      "steps": {
+        "value": 10,
+        "text": "10"
+      },
+      "costUsd": {
+        "value": 0.188279,
+        "text": "$0.19"
+      },
+      "score": 1,
+      "grades": [
+        {
+          "grader": "succeeded:npm test",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "0",
+          "error": null
+        },
+        {
+          "grader": "uses-the-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 1,
+          "required": false,
+          "grade": "true",
+          "error": null
+        },
+        {
+          "grader": "checkout-contract",
+          "kind": "code",
+          "score": 1,
+          "weight": 1,
+          "required": true,
+          "grade": "{\"exitCode\":0,\"output\":\"✔ a body that is not an object answers 400 invalid_request (3.519ms)\\n✔ an Acme error with no case of its own keeps its status and code (636.768584ms)\\n✔ a retry of a declined…",
+          "error": null
+        },
+        {
+          "grader": "used-skill:acme-sdk",
+          "kind": "builtin",
+          "score": 1,
+          "weight": 0,
+          "required": false,
+          "grade": "true",
+          "error": null
+        }
+      ],
+      "finalState": {
+        "diff": {
+          "files": 1,
+          "added": 44,
+          "removed": 9,
+          "text": "1 files, +44 / -9"
+        },
+        "files": {
+          "trajectory": null,
+          "diff": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/10/diff.patch",
+          "execs": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/10/execs.jsonl",
+          "workspace": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/10/workspace.tar.gz",
+          "questions": []
+        },
+        "artifacts": []
+      },
+      "href": "./checkout-skill-8027e1/claude-code-claude-sonnet-5-starter-skill-docker-bfbfd5/10/diff.patch"
+    }
+  ]
+}

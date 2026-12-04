@@ -1,0 +1,78 @@
+diff --git a/evals/.artifacts/cli/package.json b/evals/.artifacts/cli/package.json
+new file mode 100644
+index 0000000..75e3a3b
+--- /dev/null
++++ b/evals/.artifacts/cli/package.json
+@@ -0,0 +1,8 @@
++{
++  "name": "@acme/cli",
++  "version": "1.0.0",
++  "type": "module",
++  "bin": {
++    "acme": "./dist/bin.mjs"
++  }
++}
+diff --git a/evals/.artifacts/mcp/package.json b/evals/.artifacts/mcp/package.json
+new file mode 100644
+index 0000000..0165ab4
+--- /dev/null
++++ b/evals/.artifacts/mcp/package.json
+@@ -0,0 +1,8 @@
++{
++  "name": "@acme/mcp",
++  "version": "1.0.0",
++  "type": "module",
++  "bin": {
++    "acme-mcp": "./dist/bin.mjs"
++  }
++}
+diff --git a/evals/.artifacts/sdk-fixed/package.json b/evals/.artifacts/sdk-fixed/package.json
+new file mode 100644
+index 0000000..8636a5a
+--- /dev/null
++++ b/evals/.artifacts/sdk-fixed/package.json
+@@ -0,0 +1,12 @@
++{
++  "name": "@acme/sdk",
++  "version": "2.1.0",
++  "type": "module",
++  "types": "./dist/index.d.ts",
++  "exports": {
++    ".": {
++      "types": "./dist/index.d.ts",
++      "default": "./dist/index.js"
++    }
++  }
++}
+diff --git a/evals/.artifacts/sdk/package.json b/evals/.artifacts/sdk/package.json
+new file mode 100644
+index 0000000..be0db0e
+--- /dev/null
++++ b/evals/.artifacts/sdk/package.json
+@@ -0,0 +1,12 @@
++{
++  "name": "@acme/sdk",
++  "version": "2.0.0",
++  "type": "module",
++  "types": "./dist/index.d.ts",
++  "exports": {
++    ".": {
++      "types": "./dist/index.d.ts",
++      "default": "./dist/index.js"
++    }
++  }
++}
+diff --git a/evals/.artifacts/server/package.json b/evals/.artifacts/server/package.json
+new file mode 100644
+index 0000000..be270d6
+--- /dev/null
++++ b/evals/.artifacts/server/package.json
+@@ -0,0 +1,8 @@
++{
++  "name": "@acme/server",
++  "version": "1.0.0",
++  "type": "module",
++  "bin": {
++    "acme-server": "./dist/node.mjs"
++  }
++}

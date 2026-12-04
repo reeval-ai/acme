@@ -1,0 +1,80 @@
+diff --git a/src/checkout.ts b/src/checkout.ts
+index e4ad037..0abdead 100644
+--- a/src/checkout.ts
++++ b/src/checkout.ts
+@@ -1,3 +1,18 @@
++import { Acme, AcmeConnectionError, isAcmeError } from '@acme/sdk'
++
++const acme = new Acme()
++
++const MAX_ATTEMPTS = 3
++const RETRY_DELAY_MS = 200
++
++function sleep(ms: number): Promise<void> {
++  return new Promise((resolve) => setTimeout(resolve, ms))
++}
++
++function errorResponse(code: string, message: string, status: number): Response {
++  return Response.json({ error: { code, message } }, { status })
++}
++
+ /**
+  * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.
+  *
+@@ -5,13 +20,47 @@
+  * @returns The response.
+  */
+ export async function checkout(request: Request): Promise<Response> {
+-  return Response.json(
+-    {
+-      error: {
+-        code: 'not_implemented',
+-        message: `${request.method} /api/checkout is not implemented yet`,
+-      },
+-    },
+-    { status: 501 },
+-  )
++  let body: unknown
++  try {
++    body = await request.json()
++  } catch {
++    return errorResponse('invalid_request', 'The request body is not valid JSON.', 400)
++  }
++
++  if (typeof body !== 'object' || body === null) {
++    return errorResponse('invalid_request', 'The request body must be a JSON object.', 400)
++  }
++  const { cartId, paymentToken, couponCode } = body as Record<string, unknown>
++  if (typeof cartId !== 'string' || typeof paymentToken !== 'string') {
++    return errorResponse('invalid_request', 'cartId and paymentToken are required.', 400)
++  }
++  if (couponCode !== undefined && typeof couponCode !== 'string') {
++    return errorResponse('invalid_request', 'couponCode must be a string.', 400)
++  }
++
++  // A key generated here, not just one the client sends, lets our own retries on connection
++  // failures stay safe: Acme dedupes by this key, so a retried attempt can never double-place
++  // the order the first attempt may have already placed.
++  const idempotencyKey = request.headers.get('Idempotency-Key') ?? crypto.randomUUID()
++
++  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
++    try {
++      const order = await acme.orders.create({
++        cartId,
++        paymentToken,
++        ...(couponCode !== undefined ? { couponCode } : {}),
++        idempotencyKey,
++      })
++      return Response.json(order, { status: 201 })
++    } catch (error) {
++      if (isAcmeError(error)) return errorResponse(error.code, error.message, error.status)
++      if (error instanceof AcmeConnectionError && attempt < MAX_ATTEMPTS) {
++        await sleep(RETRY_DELAY_MS * attempt)
++        continue
++      }
++      return errorResponse('internal_error', 'The order could not be placed.', 500)
++    }
++  }
++
++  return errorResponse('internal_error', 'The order could not be placed.', 500)
+ }

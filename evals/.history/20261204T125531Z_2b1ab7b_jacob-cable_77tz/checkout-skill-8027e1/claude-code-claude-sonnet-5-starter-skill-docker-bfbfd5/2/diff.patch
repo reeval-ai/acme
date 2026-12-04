@@ -1,0 +1,74 @@
+diff --git a/src/checkout.ts b/src/checkout.ts
+index e4ad037..96bac81 100644
+--- a/src/checkout.ts
++++ b/src/checkout.ts
+@@ -1,3 +1,24 @@
++import { randomUUID } from 'node:crypto'
++import { Acme, AcmeConnectionError, isAcmeError } from '@acme/sdk'
++
++const acme = new Acme()
++
++interface CheckoutBody {
++  cartId: string
++  paymentToken: string
++  couponCode?: string
++}
++
++function errorResponse(status: number, code: string, message: string): Response {
++  return Response.json({ error: { code, message } }, { status })
++}
++
++function isCheckoutBody(value: unknown): value is CheckoutBody {
++  if (typeof value !== 'object' || value === null) return false
++  const body = value as Record<string, unknown>
++  return typeof body.cartId === 'string' && typeof body.paymentToken === 'string'
++}
++
+ /**
+  * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.
+  *
+@@ -5,13 +26,35 @@
+  * @returns The response.
+  */
+ export async function checkout(request: Request): Promise<Response> {
+-  return Response.json(
+-    {
+-      error: {
+-        code: 'not_implemented',
+-        message: `${request.method} /api/checkout is not implemented yet`,
+-      },
+-    },
+-    { status: 501 },
+-  )
++  let parsed: unknown
++  try {
++    parsed = await request.json()
++  } catch {
++    return errorResponse(400, 'invalid_request', 'The request body is not valid JSON')
++  }
++
++  if (!isCheckoutBody(parsed)) {
++    return errorResponse(
++      400,
++      'invalid_request',
++      'The request body must include cartId and paymentToken as strings',
++    )
++  }
++
++  const { cartId, paymentToken, couponCode } = parsed
++  const idempotencyKey = request.headers.get('Idempotency-Key') ?? randomUUID()
++
++  for (let attempt = 1; ; attempt++) {
++    try {
++      const order = await acme.orders.create({ cartId, paymentToken, couponCode, idempotencyKey })
++      return Response.json(order, { status: 201 })
++    } catch (error) {
++      if (isAcmeError(error)) {
++        return errorResponse(error.status, error.code, error.message)
++      }
++      if (!(error instanceof AcmeConnectionError) || attempt === 3) {
++        return errorResponse(500, 'internal_error', 'Acme could not be reached')
++      }
++    }
++  }
+ }

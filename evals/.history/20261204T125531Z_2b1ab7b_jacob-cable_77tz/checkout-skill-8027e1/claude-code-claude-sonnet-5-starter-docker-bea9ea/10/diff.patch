@@ -1,0 +1,75 @@
+diff --git a/src/checkout.ts b/src/checkout.ts
+index e4ad037..952e00f 100644
+--- a/src/checkout.ts
++++ b/src/checkout.ts
+@@ -1,3 +1,19 @@
++import { Acme, AcmeError, isAcmeError } from '@acme/sdk'
++
++const acme = new Acme()
++
++/** Attempts at `orders.create` before giving up on a connection failure. */
++const MAX_ATTEMPTS = 3
++const RETRY_DELAY_MS = 200
++
++function errorResponse(error: AcmeError): Response {
++  return Response.json(error.toEnvelope(), { status: error.status })
++}
++
++function sleep(ms: number): Promise<void> {
++  return new Promise((resolve) => setTimeout(resolve, ms))
++}
++
+ /**
+  * Handles `POST /api/checkout`: turns a cart into an order. See the README for the contract.
+  *
+@@ -5,13 +21,41 @@
+  * @returns The response.
+  */
+ export async function checkout(request: Request): Promise<Response> {
+-  return Response.json(
+-    {
+-      error: {
+-        code: 'not_implemented',
+-        message: `${request.method} /api/checkout is not implemented yet`,
+-      },
+-    },
+-    { status: 501 },
+-  )
++  let payload: unknown
++  try {
++    payload = await request.json()
++  } catch {
++    return errorResponse(new AcmeError('invalid_request', 'The request body must be JSON'))
++  }
++
++  const body = typeof payload === 'object' && payload !== null ? (payload as Record<string, unknown>) : {}
++  const { cartId, paymentToken, couponCode } = body
++
++  if (typeof cartId !== 'string' || typeof paymentToken !== 'string') {
++    return errorResponse(
++      new AcmeError('invalid_request', 'The body must have a cartId and a paymentToken'),
++    )
++  }
++
++  // Fixed up front so our own retries on a connection failure reuse it and Acme places at most
++  // one order, whether or not the client sent an Idempotency-Key of its own.
++  const idempotencyKey = request.headers.get('Idempotency-Key') ?? crypto.randomUUID()
++
++  for (let attempt = 1; ; attempt++) {
++    try {
++      const order = await acme.orders.create({
++        cartId,
++        paymentToken,
++        idempotencyKey,
++        ...(typeof couponCode === 'string' ? { couponCode } : {}),
++      })
++      return Response.json(order, { status: 201 })
++    } catch (error) {
++      if (isAcmeError(error)) return errorResponse(error)
++      if (attempt >= MAX_ATTEMPTS) {
++        return errorResponse(new AcmeError('internal_error', 'Acme is unavailable; please try again'))
++      }
++      await sleep(RETRY_DELAY_MS * attempt)
++    }
++  }
+ }
