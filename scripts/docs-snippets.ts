@@ -254,7 +254,10 @@ interface ImportRewrite {
   resolved: string[]
 }
 
-/** Points each relative import at the generated file of the block it names, or at a stub. */
+/**
+ * Points each relative import at the generated file of the block it names, else at the acme file
+ * it names (the docs blocks come from acme's evals), else at a stub.
+ */
 function rewriteImports(block: Block, all: Block[]): ImportRewrite {
   const stubs: { spec: string; names: string[] }[] = []
   const resolved: string[] = []
@@ -268,6 +271,11 @@ function rewriteImports(block: Block, all: Block[]): ImportRewrite {
         resolved.push(`${spec} -> ${docsLabel}/${target.page}:${target.startLine}`)
         return `${lead}${quote}${importPath(self, blockFile(target, 'module'))}${quote}`
       }
+      const acmePath = posix.normalize(posix.join(posix.dirname(block.title ?? 'evals/x.ts'), spec))
+      if (existsSync(join(root, acmePath))) {
+        resolved.push(`${spec} -> acme ${acmePath}`)
+        return `${lead}${quote}${importPath(self, join(root, acmePath))}${quote}`
+      }
       stubs.push({ spec, names })
       return `${lead}${quote}./${basename(blockFile(block, `stub${stubs.length}`))}${quote}`
     },
@@ -276,8 +284,9 @@ function rewriteImports(block: Block, all: Block[]): ImportRewrite {
 }
 
 /**
- * Every module the docs import without showing it exports environments, so a stub types each
- * name as `Environment`. A wrong guess surfaces as an error rather than hiding one, as `any` would.
+ * A module the docs import without showing it, and that acme lacks, most often exports
+ * environments, so a stub types each name as `Environment`. A wrong guess surfaces as an error
+ * rather than hiding one, as `any` would.
  */
 const stubSource = (names: string[]): string =>
   [

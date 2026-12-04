@@ -10,7 +10,8 @@ Each TypeScript snippet in the reeval docs should come from an acme eval that pa
 ## The two hard rules
 
 - **Readers cannot open acme.** acme is private. The docs and the reeval PR never link to acme. The page names acme once, in the page intro, as "an example platform with an API, a CLI and an MCP server" (add "and an SDK" when the page uses it).
-- **A block reads alone.** It uses no local path, helper or constant that the page does not show, and it shows nothing outside the page's point. If the region breaks this, fix the region in acme first.
+- **A block reads alone.** It shows nothing outside the page's point, and it uses no local path, helper or constant that the page does not show. It may import an environment or a grader from another file when the page says in one sentence what it is. If the region breaks this, fix the region in acme first.
+- **No oracles in the docs.** `--print` already leaves out lines marked `// #docs-hide`. Do not add them back.
 
 ## Steps
 
@@ -18,6 +19,8 @@ Each TypeScript snippet in the reeval docs should come from an acme eval that pa
 2. **Check the region reads alone.** Common problems:
    - A constant from a local file, such as `ACME_BASE_URL` from `./acme-api.ts`.
    - A helper such as `useSurface(c)`.
+   - Pinned lines that use a parent environment defined above them in the same file. Show the whole region instead.
+   - Oracles in a whole-eval region without `// #docs-hide` (CONVENTIONS rule 13).
    - Plumbing: vendored package folders, `into`/`defaultIgnores`, per-trial keys, URLs, `traits` that only another eval needs.
 
    Fix it in acme: move plumbing into `scripts/evals-artifacts.ts` (for example one bundled script in `evals/vendor/`), a file outside the region, or an `.extend()` below the region. Then run, from the acme root: `pnpm lint`, `pnpm typecheck`, `npx reeval run --oracle` (every oracle as expected), `pnpm docs:regions`, `pnpm test`. Commit and push to acme main.
@@ -34,7 +37,9 @@ Each TypeScript snippet in the reeval docs should come from an acme eval that pa
 
 ## Gotchas
 
-- `docs:snippets` types every unshown relative import as `Environment`. A constant import then fails with errors such as `Type '"environment"' is not assignable to type '"secret"'`. It resolves an import to an earlier block on the same page whose `title` matches the path, but prefer to fix the region so it needs no such block.
+- `docs:snippets` resolves a relative import to an earlier block on the same page whose `title` matches the path, else to the acme file at that path (relative to the block's `title`), else to a stub typed `Environment`. So give each block the `title` of its acme file, or a path whose imports resolve the same way.
+- No `// ...` in a block (CONVENTIONS rule 3). Show whole regions or pinned lines.
+- Do not invent run output. Take output blocks from a real `reeval run` in acme (`--oracle` or `--dry-run`), or keep the page's old block and say so in the report.
 - `gh` resolves the repo from the current directory. From acme, pass `-R reeval-ai/reeval` for the PR.
 - An eval with `cases` needs `npx reeval run "<name>*"`: a bare name matches nothing.
 - The evals call the hosted acme API. A new `acme_test_<uuid>` key starts from the seed data, so never share a key between trials.

@@ -45,12 +45,16 @@ file at a pinned commit.
    `// weight: 0 records the grade without scoring it: an oracle makes no tool calls, so it cannot pass this.`
 10. A comment in a region states a reeval rule the reader needs. Build notes and keyless notes go
     in this file.
-11. The docs readers cannot open acme. A region must read alone: it uses no local path, helper
-    or constant that the page does not show, and it shows nothing outside the page's point.
-    Put plumbing such as vendored packages, keys and URLs in a script or a file the region does
-    not show.
+11. The docs readers cannot open acme. A region must read alone: it shows nothing outside the
+    page's point, and it uses no local path, helper or constant the page does not show. It may
+    import an environment or a grader from another file when the page says in one sentence what
+    it is. Put plumbing such as vendored packages, keys and URLs in a script or a file the region
+    does not show.
 12. The docs never link to acme. They name acme once per page, as an example platform with an API,
     a CLI, an MCP server and an SDK.
+13. Oracles are test plumbing. In a whole-eval region, put `// #docs-hide` on its own line above
+    the oracle import and above the `oracles:` line. `pnpm docs:regions --print` leaves out each
+    `// #docs-hide` line and the line after it, which must be one whole line.
 
 `pnpm docs:regions` lists every region, and `pnpm docs:regions --print <name>` prints one.
 
@@ -126,8 +130,7 @@ Run from the repository root. Each step must pass.
 Edit only `evals/<name>.eval.ts` and `evals/<name>/`. Everything else is shared, including:
 
 - `reeval.config.ts`, `reeval.project.config.ts`, `evals/agents.ts`, `evals/acme-api.ts`,
-  `evals/environments.ts`, `evals/surfaces.ts`, `evals/shared.ts`, `evals/suites.ts`,
-  `evals/explain.ts` and this file
+  `evals/environments.ts`, `evals/surfaces.ts`, `evals/shared.ts` and this file
 - `evals/fixtures/**` and other evals
 - `scripts/**`, `test/**`, `packages/**`, `package.json` and `pnpm-lock.yaml`
 - `README.md`, `biome.json` and the `tsconfig` files
